@@ -434,8 +434,8 @@ Bright and collectible. The card is the interface.
     mid-opening ends it. Skipped entirely under reduced motion.
   - Star Trek eggs: warp streaks, red alert (edges pulse red three times), a
     visible card beams away and back, and the Vulcan salute with "Live long and
-    prosper." One at a time, first after 30-55 s then every 45-110 s, never the
-    same twice in a row, only while the tab is visible, no cutscene is playing
+    prosper." One at a time, one every 20 s (the first 20 s after the theme
+    loads; club's request 2026-11-29), never the same twice in a row, only while the tab is visible, no cutscene is playing
     and no officer is editing (.adm-bar). Never under reduced motion. Nothing
     flashes more than three times a second. All are aria-hidden and ignore the
     pointer. Stopped when another theme is chosen.
@@ -457,7 +457,7 @@ Bright and collectible. The card is the interface.
     the animations' own events; a 7 s safety skip always reveals and cleans up.
     A press or any key skips it. After it, no transform, class or --oy is left
     (checked), and the scroll position does not move.
-  - Rifts: every 35-80 s (first after 20-35 s) a jagged window opens in a visible
+  - Rifts: with the 20 s beat shared by every theme's eggs (see Egg timing below), a jagged window opens in a visible
     section and shows a copy of that section in the CLUB'S ORIGINAL look, then
     stitches itself shut (about 4.2 s). The copy is a clone of the section,
     placed over it at the same page position, outside <main>, so none of the
@@ -472,6 +472,13 @@ Bright and collectible. The card is the interface.
     Hidden: the Konami code turns the colors inside out for a moment; pressing
     the club mark in the nav three times calls Jace. The eggs obey the same
     conditions as the Star Trek ones and never overlap.
+  - Egg timing: every theme's scheduled eggs play every 20 s (EGG_EVERY_MS in
+    src/ui/extras/timing.ts, the first one 20 s after the theme loads). If the
+    moment is wrong (hidden tab, shuffle playing, officer editing, another egg
+    still on screen) it looks again after EGG_RETRY_MS (2 s) instead of waiting a
+    whole beat. Any new theme's eggs should import both constants. Measured
+    2026-11-29: Star Trek, Reality Fracture and The Hobbit each start an egg at
+    ~20, 40 and 60 s.
   - Test: `?set=fra&intro`, `?set=fra&egg=rift` (or jace, alt, mirror); in dev,
     `window.__fraEgg('rift')`.
   - The Hobbit (src/ui/extras/hob.ts, src/styles/hob.css; lazy chunk with the

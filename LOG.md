@@ -16,6 +16,32 @@ decided, what is next.
   players understand the references. Not started; a proposal is awaiting the
   club's choices.
 
+## 2026-11-29 (Sun) - Easter eggs every 20 seconds
+
+The club asked for the eggs of the different sets to actually occur every 20
+seconds (they were random, 35-110 s apart, so a short visit rarely showed one).
+
+**Done**
+- One shared beat, src/ui/extras/timing.ts: `EGG_EVERY_MS` = 20 s and
+  `EGG_RETRY_MS` = 2 s. Star Trek, Reality Fracture and The Hobbit use it; the
+  first egg comes 20 s after the theme loads, then one every 20 s. The choice
+  of egg is still random and never the same twice in a row.
+- If the moment is wrong (hidden tab, the shuffle playing, an officer editing, or a
+  rift or other egg still on screen) the next look is 2 s later, so the beat is
+  not lost for a whole cycle.
+- Only these three sets have eggs so far; the other eleven have none to schedule.
+  Any later theme should use the same two constants.
+
+**Checked** (dev server, headless Chrome, no `?egg=` switch, 75 s per theme)
+- Star Trek eggs began at 19.3, 39.3 and 59.3 s; The Hobbit at 19.3, 39.4 and
+  59.4 s; Reality Fracture at 17.7, 37.7 and 57.7 s (measured from a few seconds
+  before the theme finished loading, hence the offsets). Type-check passes.
+
+**Not verified**
+- Reduced motion still skips eggs (code path unchanged, not re-run today).
+- How the 20 s beat feels in a long visit; the hidden-tab retry was reasoned
+  about, not timed. If it feels like too much, change the one constant.
+
 ## 2026-11-22 (Sun) - Magic-coded: turn tracker and real-card details
 
 The club asked for the site to feel "very magic coded" for real players. Step one

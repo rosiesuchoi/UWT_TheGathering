@@ -19,6 +19,7 @@
 // Test switch: ?set=fra&egg=rift (or jace, alt, mirror) a moment after load.
 import '../../styles/fra.css';
 import type { Extras } from '../themes';
+import { EGG_EVERY_MS, EGG_RETRY_MS } from './timing';
 
 const div = (className: string, html = ''): HTMLDivElement => {
   const node = document.createElement('div');
@@ -343,18 +344,17 @@ function startEggs(): () => void {
   let stopped = false;
   let last: Egg | null = null;
 
-  const schedule = (minSeconds: number, maxSeconds: number): void => {
-    timer = window.setTimeout(tick, (minSeconds + Math.random() * (maxSeconds - minSeconds)) * 1000);
+  const schedule = (ms: number): void => {
+    timer = window.setTimeout(tick, ms);
   };
   const tick = (): void => {
     if (stopped) return;
-    if (canPlay()) {
-      const pool: Egg[] = ['rift', 'rift', 'jace', 'jace', 'alt'];
-      const choices = pool.filter((e) => e !== last);
-      last = choices[Math.floor(Math.random() * choices.length)]!;
-      play(last);
-    }
-    schedule(35, 80);
+    if (!canPlay()) return schedule(EGG_RETRY_MS);
+    const pool: Egg[] = ['rift', 'rift', 'jace', 'jace', 'alt'];
+    const choices = pool.filter((e) => e !== last);
+    last = choices[Math.floor(Math.random() * choices.length)]!;
+    play(last);
+    schedule(EGG_EVERY_MS);
   };
 
   // Hidden ways in.
@@ -383,7 +383,7 @@ function startEggs(): () => void {
 
   const wanted = new URLSearchParams(window.location.search).get('egg');
   if (wanted && ['rift', 'jace', 'alt', 'mirror'].includes(wanted)) timer = window.setTimeout(() => play(wanted as Egg), 1500);
-  else schedule(20, 35);
+  else schedule(EGG_EVERY_MS);
 
   return () => {
     stopped = true;
