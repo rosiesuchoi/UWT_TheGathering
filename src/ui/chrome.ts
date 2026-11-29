@@ -1,6 +1,6 @@
 // Nav, footer and the small content hooks shared by every section.
 import { club, members } from '../content';
-import { artName, memberArt } from '../content/art';
+import { artName, shownArt } from '../content/art';
 
 /** Fill in every element that shows the club name or links to Discord. */
 export function applyClubContent(): void {
@@ -28,7 +28,7 @@ export function applyClubContent(): void {
 }
 
 /** Credit for every piece of card art currently on a member card (Scryfall asks that artists stay credited). */
-function applyArtCredits(): void {
+export function applyArtCredits(): void {
   const box = document.getElementById('artCredits');
   const list = document.getElementById('artCreditList');
   if (!box || !list) return;
@@ -36,7 +36,7 @@ function applyArtCredits(): void {
   const items: HTMLLIElement[] = [];
   for (const m of members) {
     if (m.photo) continue; // a photo replaces the art
-    const art = memberArt(m, members);
+    const art = shownArt(m, members);
     if (seen.has(art.id)) continue;
     seen.add(art.id);
     const li = document.createElement('li');

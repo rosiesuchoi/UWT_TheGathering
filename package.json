@@ -9,6 +9,7 @@
     "preview": "vite preview --port 4174 --strictPort",
     "typecheck": "tsc --noEmit",
     "art": "node scripts/fetch-commander-art.mjs",
+    "set-art": "node scripts/fetch-set-art.mjs",
     "sets": "node scripts/fetch-sets.mjs",
     "contrast": "node scripts/check-contrast.mjs"
   },

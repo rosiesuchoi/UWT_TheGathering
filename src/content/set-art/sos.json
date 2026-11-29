@@ -1,0 +1,92 @@
+[
+  {
+    "id": "472a4348-a1cc-4fb7-a801-9ac1d0f3eb05",
+    "name": "Prismari, the Inspiration",
+    "artist": "Wayne Reynolds",
+    "set": "sos",
+    "setName": "Secrets of Strixhaven",
+    "art": "https://cards.scryfall.io/art_crop/front/4/7/472a4348-a1cc-4fb7-a801-9ac1d0f3eb05.jpg?1783903609",
+    "page": "https://scryfall.com/card/sos/285/prismari-the-inspiration?utm_source=api"
+  },
+  {
+    "id": "cc22696c-a9ef-48b7-a74a-7dd0a9c3d1bb",
+    "name": "Witherbloom, the Balancer",
+    "artist": "Kev Walker",
+    "set": "sos",
+    "setName": "Secrets of Strixhaven",
+    "art": "https://cards.scryfall.io/art_crop/front/c/c/cc22696c-a9ef-48b7-a74a-7dd0a9c3d1bb.jpg?1783903609",
+    "page": "https://scryfall.com/card/sos/288/witherbloom-the-balancer?utm_source=api"
+  },
+  {
+    "id": "015afe31-af3c-4c9b-9997-d7c33b915a33",
+    "name": "Quandrix, the Proof",
+    "artist": "Lucas Graciano",
+    "set": "sos",
+    "setName": "Secrets of Strixhaven",
+    "art": "https://cards.scryfall.io/art_crop/front/0/1/015afe31-af3c-4c9b-9997-d7c33b915a33.jpg?1783903635",
+    "page": "https://scryfall.com/card/sos/218/quandrix-the-proof?utm_source=api"
+  },
+  {
+    "id": "44fe9413-99a6-40e9-85b6-f9ba9bd4de86",
+    "name": "Lorehold, the Historian",
+    "artist": "Raymond Swanland",
+    "set": "sos",
+    "setName": "Secrets of Strixhaven",
+    "art": "https://cards.scryfall.io/art_crop/front/4/4/44fe9413-99a6-40e9-85b6-f9ba9bd4de86.jpg?1783903609",
+    "page": "https://scryfall.com/card/sos/284/lorehold-the-historian?utm_source=api"
+  },
+  {
+    "id": "1742c9cd-5ba0-4335-9999-acc7f9d4f73c",
+    "name": "Silverquill, the Disputant",
+    "artist": "Antonio José Manzanedo",
+    "set": "sos",
+    "setName": "Secrets of Strixhaven",
+    "art": "https://cards.scryfall.io/art_crop/front/1/7/1742c9cd-5ba0-4335-9999-acc7f9d4f73c.jpg?1783903631",
+    "page": "https://scryfall.com/card/sos/226/silverquill-the-disputant?utm_source=api"
+  },
+  {
+    "id": "76b6c35a-bb92-4ad3-8f85-88b9bafc6266",
+    "name": "Killian, Decisive Mentor",
+    "artist": "Billy Christian",
+    "set": "soc",
+    "setName": "Secrets of Strixhaven Commander",
+    "art": "https://cards.scryfall.io/art_crop/front/7/6/76b6c35a-bb92-4ad3-8f85-88b9bafc6266.jpg?1783903867",
+    "page": "https://scryfall.com/card/soc/4/killian-decisive-mentor?utm_source=api"
+  },
+  {
+    "id": "605afac4-d2e5-4e68-97d2-3ac2ead5f3a9",
+    "name": "Zimone, Infinite Analyst",
+    "artist": "Carly Milligan",
+    "set": "soc",
+    "setName": "Secrets of Strixhaven Commander",
+    "art": "https://cards.scryfall.io/art_crop/front/6/0/605afac4-d2e5-4e68-97d2-3ac2ead5f3a9.jpg?1783903866",
+    "page": "https://scryfall.com/card/soc/10/zimone-infinite-analyst?utm_source=api"
+  },
+  {
+    "id": "7a451985-37e1-44d8-839b-dc1e88df5c96",
+    "name": "The Dawning Archaic",
+    "artist": "Josu Solano",
+    "set": "sos",
+    "setName": "Secrets of Strixhaven",
+    "art": "https://cards.scryfall.io/art_crop/front/7/a/7a451985-37e1-44d8-839b-dc1e88df5c96.jpg?1783903709",
+    "page": "https://scryfall.com/card/sos/1/the-dawning-archaic?utm_source=api"
+  },
+  {
+    "id": "9fe237b8-c02c-41ea-9fc4-b771b91d2157",
+    "name": "Dina, Essence Brewer",
+    "artist": "Pauline Voss",
+    "set": "soc",
+    "setName": "Secrets of Strixhaven Commander",
+    "art": "https://cards.scryfall.io/art_crop/front/9/f/9fe237b8-c02c-41ea-9fc4-b771b91d2157.jpg?1783903869",
+    "page": "https://scryfall.com/card/soc/1/dina-essence-brewer?utm_source=api"
+  },
+  {
+    "id": "a2d14b99-15e2-4e96-89a2-7e0ee5dc059f",
+    "name": "Primo, the Unbounded",
+    "artist": "Aldo Domínguez",
+    "set": "soc",
+    "setName": "Secrets of Strixhaven Commander",
+    "art": "https://cards.scryfall.io/art_crop/front/a/2/a2d14b99-15e2-4e96-89a2-7e0ee5dc059f.jpg?1783903867",
+    "page": "https://scryfall.com/card/soc/6/primo-the-unbounded?utm_source=api"
+  }
+]

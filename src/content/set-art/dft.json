@@ -1,0 +1,92 @@
+[
+  {
+    "id": "36bd51bd-e451-4f1d-af19-bb777ec1a85c",
+    "name": "The Speed Demon",
+    "artist": "CatDirty",
+    "set": "dft",
+    "setName": "Aetherdrift",
+    "art": "https://cards.scryfall.io/art_crop/front/3/6/36bd51bd-e451-4f1d-af19-bb777ec1a85c.jpg?1783907758",
+    "page": "https://scryfall.com/card/dft/538/the-speed-demon?utm_source=api"
+  },
+  {
+    "id": "2ef555b1-666d-4386-8983-0e88f9b6cdec",
+    "name": "Sab-Sunen, Luxa Embodied",
+    "artist": "Valera Lutfullina",
+    "set": "dft",
+    "setName": "Aetherdrift",
+    "art": "https://cards.scryfall.io/art_crop/front/2/e/2ef555b1-666d-4386-8983-0e88f9b6cdec.jpg?1783907852",
+    "page": "https://scryfall.com/card/dft/221/sab-sunen-luxa-embodied?utm_source=api"
+  },
+  {
+    "id": "05bbbcb2-822f-4729-872b-20638e7ad155",
+    "name": "Hazoret, Godseeker",
+    "artist": "Chris Rallis",
+    "set": "dft",
+    "setName": "Aetherdrift",
+    "art": "https://cards.scryfall.io/art_crop/front/0/5/05bbbcb2-822f-4729-872b-20638e7ad155.jpg?1783907780",
+    "page": "https://scryfall.com/card/dft/462/hazoret-godseeker?utm_source=api"
+  },
+  {
+    "id": "40d45912-7b8d-416e-893b-1d103492a5a1",
+    "name": "Mu Yanling, Wind Rider",
+    "artist": "Justyna Dura",
+    "set": "dft",
+    "setName": "Aetherdrift",
+    "art": "https://cards.scryfall.io/art_crop/front/4/0/40d45912-7b8d-416e-893b-1d103492a5a1.jpg?1783907785",
+    "page": "https://scryfall.com/card/dft/437/mu-yanling-wind-rider?utm_source=api"
+  },
+  {
+    "id": "0957c90f-e10d-40f8-a4be-9e9ef623dd43",
+    "name": "Captain Howler, Sea Scourge",
+    "artist": "Mirko Failoni",
+    "set": "dft",
+    "setName": "Aetherdrift",
+    "art": "https://cards.scryfall.io/art_crop/front/0/9/0957c90f-e10d-40f8-a4be-9e9ef623dd43.jpg?1783907861",
+    "page": "https://scryfall.com/card/dft/194/captain-howler-sea-scourge?utm_source=api"
+  },
+  {
+    "id": "21ed5dd3-e67b-4425-bb98-6b07db1e9d1f",
+    "name": "Gonti, Night Minister",
+    "artist": "Scott M. Fischer",
+    "set": "dft",
+    "setName": "Aetherdrift",
+    "art": "https://cards.scryfall.io/art_crop/front/2/1/21ed5dd3-e67b-4425-bb98-6b07db1e9d1f.jpg?1783907782",
+    "page": "https://scryfall.com/card/dft/450/gonti-night-minister?utm_source=api"
+  },
+  {
+    "id": "0a17ef59-177c-4c39-8cbb-efa8ab7ac24a",
+    "name": "Daretti, Rocketeer Engineer",
+    "artist": "Borja Pindado",
+    "set": "dft",
+    "setName": "Aetherdrift",
+    "art": "https://cards.scryfall.io/art_crop/front/0/a/0a17ef59-177c-4c39-8cbb-efa8ab7ac24a.jpg?1783907780",
+    "page": "https://scryfall.com/card/dft/458/daretti-rocketeer-engineer?utm_source=api"
+  },
+  {
+    "id": "71074080-d83d-4b4a-b385-f918186530b4",
+    "name": "Aatchik, Emerald Radian",
+    "artist": "Loïc Canavaggia",
+    "set": "dft",
+    "setName": "Aetherdrift",
+    "art": "https://cards.scryfall.io/art_crop/front/7/1/71074080-d83d-4b4a-b385-f918186530b4.jpg?1783907776",
+    "page": "https://scryfall.com/card/dft/473/aatchik-emerald-radian?utm_source=api"
+  },
+  {
+    "id": "1688041b-a654-493e-bfac-247fdca68b22",
+    "name": "Ketramose, the New Dawn",
+    "artist": "Florian Bertmer",
+    "set": "dft",
+    "setName": "Aetherdrift",
+    "art": "https://cards.scryfall.io/art_crop/front/1/6/1688041b-a654-493e-bfac-247fdca68b22.jpg?1783907754",
+    "page": "https://scryfall.com/card/dft/549/ketramose-the-new-dawn?utm_source=api"
+  },
+  {
+    "id": "c0629894-0b72-4abe-9771-03becfdb241c",
+    "name": "Temmet, Naktamun's Will",
+    "artist": "Douglas Shuler",
+    "set": "drc",
+    "setName": "Aetherdrift Commander",
+    "art": "https://cards.scryfall.io/art_crop/front/c/0/c0629894-0b72-4abe-9771-03becfdb241c.jpg?1783907753",
+    "page": "https://scryfall.com/card/drc/4/temmet-naktamuns-will?utm_source=api"
+  }
+]

@@ -1,0 +1,92 @@
+[
+  {
+    "id": "dc8eb325-75c9-4331-830d-3f7d62d77290",
+    "name": "Zurgo Stormrender",
+    "artist": "Lie Setiawan",
+    "set": "tdc",
+    "setName": "Tarkir: Dragonstorm Commander",
+    "art": "https://cards.scryfall.io/art_crop/front/d/c/dc8eb325-75c9-4331-830d-3f7d62d77290.jpg?1783907186",
+    "page": "https://scryfall.com/card/tdc/10/zurgo-stormrender?utm_source=api"
+  },
+  {
+    "id": "f54ecbf1-83df-4486-bd6a-7d1f173b6863",
+    "name": "Ureni of the Unwritten",
+    "artist": "Valera Lutfullina",
+    "set": "tdc",
+    "setName": "Tarkir: Dragonstorm Commander",
+    "art": "https://cards.scryfall.io/art_crop/front/f/5/f54ecbf1-83df-4486-bd6a-7d1f173b6863.jpg?1783907187",
+    "page": "https://scryfall.com/card/tdc/9/ureni-of-the-unwritten?utm_source=api"
+  },
+  {
+    "id": "b5d1955a-9ff0-4f8b-9af8-341371957299",
+    "name": "Teval, the Balanced Scale",
+    "artist": "Chris Rahn",
+    "set": "tdc",
+    "setName": "Tarkir: Dragonstorm Commander",
+    "art": "https://cards.scryfall.io/art_crop/front/b/5/b5d1955a-9ff0-4f8b-9af8-341371957299.jpg?1783907184",
+    "page": "https://scryfall.com/card/tdc/8/teval-the-balanced-scale?utm_source=api"
+  },
+  {
+    "id": "7c8cf348-7db8-4f93-8f83-8b1f2035ed4e",
+    "name": "Betor, Kin to All",
+    "artist": "Anna Podedworna",
+    "set": "tdm",
+    "setName": "Tarkir: Dragonstorm",
+    "art": "https://cards.scryfall.io/art_crop/front/7/c/7c8cf348-7db8-4f93-8f83-8b1f2035ed4e.jpg?1783907229",
+    "page": "https://scryfall.com/card/tdm/353/betor-kin-to-all?utm_source=api"
+  },
+  {
+    "id": "9dc53504-0eab-4ed2-b498-d8a5267bd40f",
+    "name": "Neriv, Heart of the Storm",
+    "artist": "Michael Walsh",
+    "set": "tdm",
+    "setName": "Tarkir: Dragonstorm",
+    "art": "https://cards.scryfall.io/art_crop/front/9/d/9dc53504-0eab-4ed2-b498-d8a5267bd40f.jpg?1783907247",
+    "page": "https://scryfall.com/card/tdm/314/neriv-heart-of-the-storm?utm_source=api"
+  },
+  {
+    "id": "227802c0-4ff6-43a8-a850-ed0f546dc5ac",
+    "name": "Ureni, the Song Unending",
+    "artist": "Alexander Ostrowski",
+    "set": "tdm",
+    "setName": "Tarkir: Dragonstorm",
+    "art": "https://cards.scryfall.io/art_crop/front/2/2/227802c0-4ff6-43a8-a850-ed0f546dc5ac.jpg?1783907290",
+    "page": "https://scryfall.com/card/tdm/233/ureni-the-song-unending?utm_source=api"
+  },
+  {
+    "id": "57c03255-e3dc-44c2-982b-7efa188280df",
+    "name": "Sarkhan, Dragon Ascendant",
+    "artist": "DZO",
+    "set": "tdm",
+    "setName": "Tarkir: Dragonstorm",
+    "art": "https://cards.scryfall.io/art_crop/front/5/7/57c03255-e3dc-44c2-982b-7efa188280df.jpg?1783907251",
+    "page": "https://scryfall.com/card/tdm/302/sarkhan-dragon-ascendant?utm_source=api"
+  },
+  {
+    "id": "0ea8c278-781d-4c9c-9f1c-99d799384a29",
+    "name": "Taigam, Master Opportunist",
+    "artist": "Jeremy Chong",
+    "set": "tdm",
+    "setName": "Tarkir: Dragonstorm",
+    "art": "https://cards.scryfall.io/art_crop/front/0/e/0ea8c278-781d-4c9c-9f1c-99d799384a29.jpg?1783907237",
+    "page": "https://scryfall.com/card/tdm/335/taigam-master-opportunist?utm_source=api"
+  },
+  {
+    "id": "ff9aa863-8773-452d-946c-ae334c632e11",
+    "name": "Eshki, Temur's Roar",
+    "artist": "Billy Christian",
+    "set": "tdc",
+    "setName": "Tarkir: Dragonstorm Commander",
+    "art": "https://cards.scryfall.io/art_crop/front/f/f/ff9aa863-8773-452d-946c-ae334c632e11.jpg?1790528795",
+    "page": "https://scryfall.com/card/tdc/3/eshki-temurs-roar?utm_source=api"
+  },
+  {
+    "id": "7a1689bb-f7a4-4b53-8473-75b7ce7b496d",
+    "name": "Tersa Lightshatter",
+    "artist": "Tomas Duchek",
+    "set": "tdm",
+    "setName": "Tarkir: Dragonstorm",
+    "art": "https://cards.scryfall.io/art_crop/front/7/a/7a1689bb-f7a4-4b53-8473-75b7ce7b496d.jpg?1783907233",
+    "page": "https://scryfall.com/card/tdm/345/tersa-lightshatter?utm_source=api"
+  }
+]

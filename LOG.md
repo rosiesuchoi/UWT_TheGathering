@@ -16,6 +16,61 @@ decided, what is next.
   players understand the references. Not started; a proposal is awaiting the
   club's choices.
 
+## 2026-11-29 (Sun) - Officer cards wear commanders from the picked set
+
+The club asked that the "Who is at the table" pictures be popular commanders from
+the set a visitor picks (Smaug for The Hobbit, the Borg Queen for Star Trek, the
+Fantastic Four for Marvel Super Heroes, and so on). Built on the Marvel theme
+commit and committed locally; nothing is pushed.
+
+**Decision recorded**
+- This reverses part of the 2026-11-21 rule that left crossover (Universes Beyond)
+  cards out: their art shows other companies' characters, which the Fan Content
+  Policy does not cover. The club chose it anyway. It is still member profile
+  pictures only; every artist stays credited, and a new footer notice says the
+  Universes Beyond art belongs to other companies and the club is not affiliated
+  with them (shown only while such a set is picked). The CLAUDE.md exception and
+  the "content still owed" list record it, with how to take it back out.
+
+**Done**
+- scripts/fetch-set-art.mjs (`npm run set-art`): ten popular legendary creatures
+  per set, hand-picked and then verified against Scryfall for that set and its
+  Commander deck (14 sets, all 140 names checked out, none dropped), written to
+  src/content/set-art/<code>.json.
+- While a set is picked, each officer without a photo wears a commander from that
+  set: the same one every time, different for each member. Examples seen: Gandalf,
+  Thorin, Smaug and Bard (The Hobbit); Picard, Janeway, the Borg Queen and Seven
+  of Nine (Star Trek); Doctor Doom, Galactus, The Fantastic Four and Iron Man
+  (Marvel Super Heroes). Resetting brings the general stand-ins back. A member's
+  own photo still wins, and the officer panel still edits the general stand-in.
+- The binder's note names the set ("the pictures are commanders from The
+  Hobbit..."), the footer credits list the shown cards, and the notice about other
+  companies' art appears for the seven crossover sets only.
+- Cost: nothing for a visitor who never picks a set; a pick downloads one ~5 kB
+  list. The site still never calls Scryfall (0 API calls in every test).
+
+**Checked** (dev build, headless Chrome)
+- Type-check passes. All 14 sets plus "none": the four officer cards show that
+  set's commanders, every image loads from cards.scryfall.io, the credits and note
+  follow, the notice shows for exactly the seven crossover sets, and one list file
+  loads per set. A live pick through the drop-down (with the opening) changes the
+  pictures and the reset brings the old ones back. No page errors.
+- Frames of the binder for The Hobbit, Star Trek and Marvel Super Heroes, and the
+  footer with the notice.
+
+**Not verified**
+- Phone width of this change (the binder is unchanged), Safari, Firefox, a screen
+  reader. After a reset the old pictures were still loading when I read them
+  1.5 s later (names were right); not re-read.
+- The picks are my choice of recognisable names; the club may prefer others (edit
+  PICKS and run `npm run set-art`). Some Hobbit cards print their title inside the
+  art, so the name shows twice.
+- The club has not yet confirmed it is comfortable with the crossover art.
+
+**Next**
+- Club's call on the crossover art, then pushing this, or the next theme (Teenage
+  Mutant Ninja Turtles).
+
 ## 2026-11-29 (Sun) - Marvel Super Heroes: printed-comic look, comic-cover opening, hammer
 
 Next theme in reverse date order. The club asked for a comic-book page layout

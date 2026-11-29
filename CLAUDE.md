@@ -61,6 +61,10 @@ obvious placeholders and list them under "Content still owed" below.
   (the Videos tab has a box for it), the venues allow filming (Iruda Cafe and
   Silver King Games & Hobby), any music in replays is cleared, and intros have
   captions. A club-owned account, not a personal one, should run the channel.
+- Crossover card art as stand-in pictures (decided 2026-11-29): the club should
+  confirm it is comfortable with showing Marvel, Star Trek, Final Fantasy, Avatar,
+  Ninja Turtles, Spider-Man and Hobbit art through Scryfall, which the Fan Content
+  Policy does not cover.
 - Favorite sets: the club should confirm that Reality Fracture is a Magic-only
   (in-universe) set, say whether The Zeta Set (2026-09-02, Scryfall "box")
   belongs in the list, and confirm that naming the crossover sets in the
@@ -83,9 +87,19 @@ obvious placeholders and list them under "Content still owed" below.
   profile pictures only. Each artist is credited in a collapsed "Card art
   credits" list in the footer; the legal notice names Wizards as the
   trademark owner; the binder's note says the pictures are stand-ins and not
-  anyone's favorite commander. Crossover (Universes Beyond) cards are left
-  out on purpose: they carry other companies' art and marks, which the Fan
-  Content Policy does not cover. Everything else stays original.
+  anyone's favorite commander. Everything else stays original.
+  Extended by the club's decision on 2026-11-29: while a visitor has a favorite
+  set picked, the stand-in pictures come from that set's popular commanders,
+  CROSSOVER (Universes Beyond) SETS INCLUDED (Smaug, the Borg Queen, the
+  Fantastic Four...). Before this, crossover cards were left out on purpose: their
+  art shows other companies' characters, which the Fan Content Policy does not
+  cover, so this is a risk the club chose to take (the same kind as the Mutant
+  Menace box photos). It is still member profile pictures only. Every artist stays
+  credited in the footer, and a footer notice (#ubNotice) says that Universes
+  Beyond art belongs to other companies and that the club is not affiliated with
+  them; it shows only while a Universes Beyond set is picked. To take it back out:
+  delete src/content/set-art.ts's use in art.ts (shownArt) or the
+  universes-beyond files in src/content/set-art/.
 - Favorite-set themes (2026-11-22): original palettes and abstract motion
   only. No official set symbols (Scryfall's icons are Wizards marks and its docs
   say not to hotlink them), no card art as backgrounds, and no logos,
@@ -361,6 +375,24 @@ Bright and collectible. The card is the interface.
     card's drawing if the picture cannot load. Footer credits come from
     ui/chrome.ts (applyArtCredits) and follow the panel's live preview.
   - Cost: the pool is part of the main bundle (about +15 kB, +5 kB gzip).
+  - Set commanders (club request, 2026-11-29). scripts/fetch-set-art.mjs (run
+    `npm run set-art` by hand; same Scryfall rules as above, one request per
+    name, 500 ms apart) checks a hand-picked list of ten popular legendary
+    creatures per set (PICKS in the script, recognised characters first) and writes
+    src/content/set-art/<code>.json, one file per set (14 files, 10 cards each, all
+    verified against Scryfall). A name that does not check out is dropped and
+    reported; if fewer than 8 remain the rest comes from Scryfall's ranking of the
+    set's own legendary creatures. The files are lazy chunks, loaded one at a time
+    with `import.meta.glob` only when that set is shown (src/content/set-art.ts), so
+    a visitor who never picks a set downloads none.
+  - How it shows: themes.ts announces every change with a `mtguwt:set` window
+    event; src/ui/setart.ts loads that set's list, then redraws the binder
+    (refreshMembers), the footer credits (applyArtCredits) and the notice.
+    `shownArt()` in src/content/art.ts picks for each member without a photo, in
+    member order, the same card every time and a different one each while the list
+    lasts. A photo still wins. The stored `art` on a member is untouched, so
+    resetting the set brings the general stand-ins back, and the officer panel
+    still edits that one (memberArt). The binder's note names the set.
 - Watch section (src/sections/video.ts, src/styles/video.css, #watch in
   index.html, nav link "Watch"). One 16:9 player and the club's videos as
   5:7 cards beneath it. Built from src/content/videos.json (replays and

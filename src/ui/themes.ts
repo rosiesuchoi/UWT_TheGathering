@@ -47,6 +47,11 @@ const extras: Record<string, () => Promise<Extras>> = {
 const SCOPE = ':is(.nav, main, .foot, .tally, .phases, #themeFx)';
 const STYLE_ID = 'setTheme';
 
+/** Tell the rest of the page which set is shown (the member pictures follow it; see src/ui/setart.ts). */
+function announce(code: string | null): void {
+  window.dispatchEvent(new CustomEvent('mtguwt:set', { detail: code }));
+}
+
 /** Set the colors, or clear them for the club's own. */
 function paint(code: string | null): void {
   const root = document.documentElement;
@@ -56,6 +61,7 @@ function paint(code: string | null): void {
     root.removeAttribute('data-set');
     root.removeAttribute('data-fx');
     style?.remove();
+    announce(null);
     return;
   }
   const declarations = Object.entries(deriveTokens(theme.palette))
@@ -68,6 +74,7 @@ function paint(code: string | null): void {
   if (!style) document.head.append(sheet);
   root.dataset.set = code;
   root.dataset.fx = theme.fx;
+  announce(code);
 }
 
 let run = 0;

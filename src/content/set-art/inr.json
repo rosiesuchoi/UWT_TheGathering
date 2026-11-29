@@ -1,0 +1,92 @@
+[
+  {
+    "id": "74e5dcec-ef1d-4461-bb23-61d98ff082dd",
+    "name": "Avacyn, Angel of Hope",
+    "artist": "Jason Chan",
+    "set": "inr",
+    "setName": "Innistrad Remastered",
+    "art": "https://cards.scryfall.io/art_crop/front/7/4/74e5dcec-ef1d-4461-bb23-61d98ff082dd.jpg?1783907976",
+    "page": "https://scryfall.com/card/inr/477/avacyn-angel-of-hope?utm_source=api"
+  },
+  {
+    "id": "8d096941-2de7-4654-bb00-e877b75b678f",
+    "name": "The Gitrog Monster",
+    "artist": "Jason Kang",
+    "set": "inr",
+    "setName": "Innistrad Remastered",
+    "art": "https://cards.scryfall.io/art_crop/front/8/d/8d096941-2de7-4654-bb00-e877b75b678f.jpg?1783907998",
+    "page": "https://scryfall.com/card/inr/431/the-gitrog-monster?utm_source=api"
+  },
+  {
+    "id": "3183897e-4f86-4020-b149-cc4c2451a6c0",
+    "name": "Emrakul, the Promised End",
+    "artist": "Jaime Jones",
+    "set": "inr",
+    "setName": "Innistrad Remastered",
+    "art": "https://cards.scryfall.io/art_crop/front/3/1/3183897e-4f86-4020-b149-cc4c2451a6c0.jpg?1783908032",
+    "page": "https://scryfall.com/card/inr/330/emrakul-the-promised-end?utm_source=api"
+  },
+  {
+    "id": "089b6e6f-c178-4612-866f-da9cbc01b442",
+    "name": "Edgar Markov",
+    "artist": "Betty Jiang",
+    "set": "inr",
+    "setName": "Innistrad Remastered",
+    "art": "https://cards.scryfall.io/art_crop/front/0/8/089b6e6f-c178-4612-866f-da9cbc01b442.jpg?1783908040",
+    "page": "https://scryfall.com/card/inr/328/edgar-markov?utm_source=api"
+  },
+  {
+    "id": "561d616c-df11-4144-acec-f9fe47efa5c7",
+    "name": "Olivia Voldaren",
+    "artist": "Eric Deschamps",
+    "set": "inr",
+    "setName": "Innistrad Remastered",
+    "art": "https://cards.scryfall.io/art_crop/front/5/6/561d616c-df11-4144-acec-f9fe47efa5c7.jpg?1783908076",
+    "page": "https://scryfall.com/card/inr/246/olivia-voldaren?utm_source=api"
+  },
+  {
+    "id": "6dc3b172-9724-4d8f-9aa0-b84524989db4",
+    "name": "Sigarda, Host of Herons",
+    "artist": "Chris Rahn",
+    "set": "inr",
+    "setName": "Innistrad Remastered",
+    "art": "https://cards.scryfall.io/art_crop/front/6/d/6dc3b172-9724-4d8f-9aa0-b84524989db4.jpg?1783907997",
+    "page": "https://scryfall.com/card/inr/434/sigarda-host-of-herons?utm_source=api"
+  },
+  {
+    "id": "04506bad-3856-4184-8dda-941ded60f41a",
+    "name": "Gisela, the Broken Blade",
+    "artist": "Clint Cearley",
+    "set": "inr",
+    "setName": "Innistrad Remastered",
+    "art": "https://cards.scryfall.io/art_crop/front/0/4/04506bad-3856-4184-8dda-941ded60f41a.jpg?1783908181",
+    "page": "https://scryfall.com/card/inr/24/gisela-the-broken-blade?utm_source=api"
+  },
+  {
+    "id": "60b4478f-bef5-4678-ab6b-cbca8e5b1af6",
+    "name": "Thalia, Heretic Cathar",
+    "artist": "Magali Villeneuve",
+    "set": "inr",
+    "setName": "Innistrad Remastered",
+    "art": "https://cards.scryfall.io/art_crop/front/6/0/60b4478f-bef5-4678-ab6b-cbca8e5b1af6.jpg?1783908024",
+    "page": "https://scryfall.com/card/inr/351/thalia-heretic-cathar?utm_source=api"
+  },
+  {
+    "id": "6fccdb60-5fce-4a6e-a709-b986f9a4b653",
+    "name": "Bruna, the Fading Light",
+    "artist": "Clint Cearley",
+    "set": "inr",
+    "setName": "Innistrad Remastered",
+    "art": "https://cards.scryfall.io/art_crop/front/6/f/6fccdb60-5fce-4a6e-a709-b986f9a4b653.jpg?1783908189",
+    "page": "https://scryfall.com/card/inr/14/bruna-the-fading-light?utm_source=api"
+  },
+  {
+    "id": "106b6b43-1881-417b-97f5-f5b050eb98fd",
+    "name": "Liesa, Forgotten Archangel",
+    "artist": "Dmitry Burmak",
+    "set": "inr",
+    "setName": "Innistrad Remastered",
+    "art": "https://cards.scryfall.io/art_crop/front/1/0/106b6b43-1881-417b-97f5-f5b050eb98fd.jpg?1783908075",
+    "page": "https://scryfall.com/card/inr/243/liesa-forgotten-archangel?utm_source=api"
+  }
+]

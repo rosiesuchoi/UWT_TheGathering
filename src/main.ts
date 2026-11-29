@@ -35,6 +35,7 @@ import { initWatch } from './sections/video';
 import { applyClubContent, initNav } from './ui/chrome';
 import { applyTextEdits } from './ui/edits';
 import { initDotsParallax, initOffscreenPause, initReveals } from './ui/motion';
+import { initSetArt } from './ui/setart';
 import { initSetPicker, initTheme } from './ui/setpick';
 import { initTracker } from './ui/tracker';
 import { initPhases } from './ui/phases';
@@ -54,6 +55,7 @@ initEvents();
 initWatch();
 initJoin();
 initSetPicker();
+initSetArt();
 // Reveals go last: they number the pieces each section has just built.
 initReveals();
 initDotsParallax();

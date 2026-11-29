@@ -1,0 +1,92 @@
+[
+  {
+    "id": "6f7c63ae-5df3-410f-8643-b8c69133ca9d",
+    "name": "Haliya, Guided by Light",
+    "artist": "Kieran Yanner",
+    "set": "eoe",
+    "setName": "Edge of Eternities",
+    "art": "https://cards.scryfall.io/art_crop/front/6/f/6f7c63ae-5df3-410f-8643-b8c69133ca9d.jpg?1783905996",
+    "page": "https://scryfall.com/card/eoe/19/haliya-guided-by-light?utm_source=api"
+  },
+  {
+    "id": "89b61123-b10f-4bcf-b5f9-1f302f9b22d1",
+    "name": "Szarel, Genesis Shepherd",
+    "artist": "Matt Stewart",
+    "set": "eoc",
+    "setName": "Edge of Eternities Commander",
+    "art": "https://cards.scryfall.io/art_crop/front/8/9/89b61123-b10f-4bcf-b5f9-1f302f9b22d1.jpg?1783906067",
+    "page": "https://scryfall.com/card/eoc/4/szarel-genesis-shepherd?utm_source=api"
+  },
+  {
+    "id": "968fb6d4-f4b9-4c8d-b296-fea002a8c003",
+    "name": "Sami, Wildcat Captain",
+    "artist": "Ashley Mackenzie",
+    "set": "eoe",
+    "setName": "Edge of Eternities",
+    "art": "https://cards.scryfall.io/art_crop/front/9/6/968fb6d4-f4b9-4c8d-b296-fea002a8c003.jpg?1783905899",
+    "page": "https://scryfall.com/card/eoe/301/sami-wildcat-captain?utm_source=api"
+  },
+  {
+    "id": "44607ed3-9523-40ac-9f61-0edd011cf762",
+    "name": "Tannuk, Steadfast Second",
+    "artist": "Raymond Swanland",
+    "set": "eoe",
+    "setName": "Edge of Eternities",
+    "art": "https://cards.scryfall.io/art_crop/front/4/4/44607ed3-9523-40ac-9f61-0edd011cf762.jpg?1783905946",
+    "page": "https://scryfall.com/card/eoe/162/tannuk-steadfast-second?utm_source=api"
+  },
+  {
+    "id": "307a859e-eb80-4af6-b731-92e4767b5100",
+    "name": "Kilo, Apogee Mind",
+    "artist": "Tuan Duong Chu",
+    "set": "eoc",
+    "setName": "Edge of Eternities Commander",
+    "art": "https://cards.scryfall.io/art_crop/front/3/0/307a859e-eb80-4af6-b731-92e4767b5100.jpg?1783906067",
+    "page": "https://scryfall.com/card/eoc/3/kilo-apogee-mind?utm_source=api"
+  },
+  {
+    "id": "49554198-549b-4066-86ce-77a03fda0a2f",
+    "name": "Syr Vondam, Sunstar Exemplar",
+    "artist": "Ryan Pancoast",
+    "set": "eoe",
+    "setName": "Edge of Eternities",
+    "art": "https://cards.scryfall.io/art_crop/front/4/9/49554198-549b-4066-86ce-77a03fda0a2f.jpg?1783905923",
+    "page": "https://scryfall.com/card/eoe/231/syr-vondam-sunstar-exemplar?utm_source=api"
+  },
+  {
+    "id": "53bd9149-e157-4f0b-becf-0b64f47dbad3",
+    "name": "Mm'menon, the Right Hand",
+    "artist": "Dominik Mayer",
+    "set": "eoe",
+    "setName": "Edge of Eternities",
+    "art": "https://cards.scryfall.io/art_crop/front/5/3/53bd9149-e157-4f0b-becf-0b64f47dbad3.jpg?1783905901",
+    "page": "https://scryfall.com/card/eoe/290/mmmenon-the-right-hand?utm_source=api"
+  },
+  {
+    "id": "33063d26-37f7-4e35-8da2-5770dfabdc41",
+    "name": "Alpharael, Stonechosen",
+    "artist": "Kieran Yanner",
+    "set": "eoe",
+    "setName": "Edge of Eternities",
+    "art": "https://cards.scryfall.io/art_crop/front/3/3/33063d26-37f7-4e35-8da2-5770dfabdc41.jpg?1783905971",
+    "page": "https://scryfall.com/card/eoe/87/alpharael-stonechosen?utm_source=api"
+  },
+  {
+    "id": "98e7fb9e-44c2-4fa6-8d81-895f909ea9b7",
+    "name": "Xu-Ifit, Osteoharmonist",
+    "artist": "Ashley Mackenzie",
+    "set": "eoe",
+    "setName": "Edge of Eternities",
+    "art": "https://cards.scryfall.io/art_crop/front/9/8/98e7fb9e-44c2-4fa6-8d81-895f909ea9b7.jpg?1783905898",
+    "page": "https://scryfall.com/card/eoe/294/xu-ifit-osteoharmonist?utm_source=api"
+  },
+  {
+    "id": "011374c3-f69d-4573-8c32-5bd0fe083d6a",
+    "name": "Ragost, Deft Gastronaut",
+    "artist": "Zack Stella",
+    "set": "eoe",
+    "setName": "Edge of Eternities",
+    "art": "https://cards.scryfall.io/art_crop/front/0/1/011374c3-f69d-4573-8c32-5bd0fe083d6a.jpg?1783905925",
+    "page": "https://scryfall.com/card/eoe/224/ragost-deft-gastronaut?utm_source=api"
+  }
+]

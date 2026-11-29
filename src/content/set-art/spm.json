@@ -1,0 +1,92 @@
+[
+  {
+    "id": "d5c53af9-7150-4e78-8771-2de7980aa307",
+    "name": "Norman Osborn // Green Goblin",
+    "artist": "Scott M. Fischer",
+    "set": "spm",
+    "setName": "Marvel's Spider-Man",
+    "art": "https://cards.scryfall.io/art_crop/front/d/5/d5c53af9-7150-4e78-8771-2de7980aa307.jpg?1783905356",
+    "page": "https://scryfall.com/card/spm/39/norman-osborn-green-goblin?utm_source=api"
+  },
+  {
+    "id": "451f215d-b451-42d7-a277-631b6ad8098f",
+    "name": "Anti-Venom, Horrifying Healer",
+    "artist": "Néstor Ossandón Leal",
+    "set": "spm",
+    "setName": "Marvel's Spider-Man",
+    "art": "https://cards.scryfall.io/art_crop/front/4/5/451f215d-b451-42d7-a277-631b6ad8098f.jpg?1783905276",
+    "page": "https://scryfall.com/card/spm/244/anti-venom-horrifying-healer?utm_source=api"
+  },
+  {
+    "id": "011b71a9-c06d-4fd6-8543-ad21f4759473",
+    "name": "Spectacular Spider-Man",
+    "artist": "Roberta Ingranata",
+    "set": "spm",
+    "setName": "Marvel's Spider-Man",
+    "art": "https://cards.scryfall.io/art_crop/front/0/1/011b71a9-c06d-4fd6-8543-ad21f4759473.jpg?1783905276",
+    "page": "https://scryfall.com/card/spm/241/spectacular-spider-man?utm_source=api"
+  },
+  {
+    "id": "0bd41879-fcd4-4211-9b98-47e7cdba5399",
+    "name": "Spider-Punk",
+    "artist": "Forrest Imel",
+    "set": "spm",
+    "setName": "Marvel's Spider-Man",
+    "art": "https://cards.scryfall.io/art_crop/front/0/b/0bd41879-fcd4-4211-9b98-47e7cdba5399.jpg?1783905333",
+    "page": "https://scryfall.com/card/spm/92/spider-punk?utm_source=api"
+  },
+  {
+    "id": "40466912-0d20-42ff-8232-807bf947030b",
+    "name": "Electro, Assaulting Battery",
+    "artist": "Piotr Dura",
+    "set": "spm",
+    "setName": "Marvel's Spider-Man",
+    "art": "https://cards.scryfall.io/art_crop/front/4/0/40466912-0d20-42ff-8232-807bf947030b.jpg?1783905270",
+    "page": "https://scryfall.com/card/spm/260/electro-assaulting-battery?utm_source=api"
+  },
+  {
+    "id": "431f3f3b-42a7-4161-946b-c9bbf7bd5535",
+    "name": "Gwenom, Remorseless",
+    "artist": "Lordigan",
+    "set": "spm",
+    "setName": "Marvel's Spider-Man",
+    "art": "https://cards.scryfall.io/art_crop/front/4/3/431f3f3b-42a7-4161-946b-c9bbf7bd5535.jpg?1783905271",
+    "page": "https://scryfall.com/card/spm/256/gwenom-remorseless?utm_source=api"
+  },
+  {
+    "id": "517aeeb2-454f-4de8-b7f7-870010e80ae8",
+    "name": "Iron Spider, Stark Upgrade",
+    "artist": "Kevin Glint",
+    "set": "spm",
+    "setName": "Marvel's Spider-Man",
+    "art": "https://cards.scryfall.io/art_crop/front/5/1/517aeeb2-454f-4de8-b7f7-870010e80ae8.jpg?1783905264",
+    "page": "https://scryfall.com/card/spm/279/iron-spider-stark-upgrade?utm_source=api"
+  },
+  {
+    "id": "4d502370-a5d9-41b6-a1d3-fa9626b4fc8b",
+    "name": "Spider-Woman, Stunning Savior",
+    "artist": "Roberta Ingranata",
+    "set": "spm",
+    "setName": "Marvel's Spider-Man",
+    "art": "https://cards.scryfall.io/art_crop/front/4/d/4d502370-a5d9-41b6-a1d3-fa9626b4fc8b.jpg?1783905279",
+    "page": "https://scryfall.com/card/spm/230/spider-woman-stunning-savior?utm_source=api"
+  },
+  {
+    "id": "020426f0-ca38-4b0e-aa20-6fe12dc34853",
+    "name": "Spider-Ham, Peter Porker",
+    "artist": "Jim Cheung & Jay David Ramos",
+    "set": "spm",
+    "setName": "Marvel's Spider-Man",
+    "art": "https://cards.scryfall.io/art_crop/front/0/2/020426f0-ca38-4b0e-aa20-6fe12dc34853.jpg?1786595005",
+    "page": "https://scryfall.com/card/spm/201/spider-ham-peter-porker?utm_source=api"
+  },
+  {
+    "id": "95da1818-7589-44d8-8bba-16ba3ef7b24e",
+    "name": "Araña, Heart of the Spider",
+    "artist": "Logan Lubera",
+    "set": "spm",
+    "setName": "Marvel's Spider-Man",
+    "art": "https://cards.scryfall.io/art_crop/front/9/5/95da1818-7589-44d8-8bba-16ba3ef7b24e.jpg?1783905286",
+    "page": "https://scryfall.com/card/spm/213/ara%C3%B1a-heart-of-the-spider?utm_source=api"
+  }
+]

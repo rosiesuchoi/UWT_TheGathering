@@ -9,7 +9,8 @@
 // (--a on a fold, --sh on a strip, --under on the stage); members.css decides
 // what they do.
 import { cardTexts, members, type CardColor, type Member } from '../content';
-import { artName, memberArt } from '../content/art';
+import { artName, shownArt } from '../content/art';
+import { activeSet } from '../content/set-art';
 import { gsap, reducedMotion } from '../core/scroll';
 import { createCard, type CardData, type CardTone } from '../ui/card';
 import { photoPreviews } from '../ui/edits';
@@ -72,7 +73,7 @@ function memberCard(member: Member, index: number): CardData {
   const tone: CardTone = member.colors[0] ?? 'gold';
   // Their own photo wins. Without one, the card wears stand-in commander art.
   const photo = member.photo ? (photoPreviews.get(member.photo) ?? `${import.meta.env.BASE_URL}members/${member.photo}`) : undefined;
-  const art = photo ? null : memberArt(member, members);
+  const art = photo ? null : shownArt(member, members);
   return {
     name: member.name,
     type: `Legendary Creature — ${member.role}`,
@@ -486,7 +487,11 @@ function updateMembersNote(): void {
     parts.push(tag, ' Favorite commanders and photos are still to come.');
   }
   // The pictures are famous commanders, not anyone's own pick. Say so.
-  if (standIn) parts.push(`${owed ? ' ' : ''}Until then, the pictures are stand-in commander art, not necessarily anyone's favorite.`);
+  if (standIn) {
+    const set = activeSet();
+    const what = set ? `commanders from ${set.name}` : 'stand-in commander art';
+    parts.push(`${owed ? ' ' : ''}Until then, the pictures are ${what}, not necessarily anyone's favorite.`);
+  }
   note.replaceChildren(...parts);
 }
 
