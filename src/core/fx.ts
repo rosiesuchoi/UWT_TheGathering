@@ -23,10 +23,17 @@ export interface DeckFx {
   home(): gsap.core.Timeline;
   /** Put everything back in the corner at once. Used when the cutscene is skipped. */
   reset(): void;
+  /**
+   * Hide or show the deck while it rests in its corner. A theme can put something
+   * else there (the Ninja Turtles pizza box). The deck still appears for the shuffle.
+   */
+  setRestingHidden(hidden: boolean): void;
 }
 
 export const fx: {
   deck: DeckFx | null;
   /** Set while the 3D chunk is being fetched and started. Resolves either way. */
   loading: Promise<void> | null;
-} = { deck: null, loading: null };
+  /** Whether the resting deck should be hidden. Kept here so it holds even if the 3D chunk arrives later. */
+  restingHidden: boolean;
+} = { deck: null, loading: null, restingHidden: false };

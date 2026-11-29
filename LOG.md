@@ -16,6 +16,63 @@ decided, what is next.
   players understand the references. Not started; a proposal is awaiting the
   club's choices.
 
+## 2026-11-29 (Sun) - Teenage Mutant Ninja Turtles: ooze opening, sewer look, pizza box
+
+Next theme in reverse date order. The club asked for a cinematic opening where
+ooze spills into the sewer and falls on four turtles who grow up fast, seen only as
+backlit shadows; sewer-pipe backgrounds; and a spinning pizza box in place of the
+corner deck. Built on the set-commanders commit and committed locally; nothing is
+pushed.
+
+**Done**
+- The opening (about 5 s): a sewer tunnel lit from behind. A drum tips and pours
+  glowing ooze that splits into four streams onto four tiny turtles, a flash of
+  green light, the shapes shake, and four black teenage silhouettes shoot up with a
+  rim of backlight, each with a different weapon (staff, two short blades, a long
+  blade, a chain of two sticks). The light floods the screen, the theme changes
+  under it. A press or key skips it. Phones get a tighter version.
+- The look: every section is a brick wall with pipes along the top and sides and a
+  strip of ooze dripping off the bottom edge; headings with a dripping ooze bar,
+  torn-tape labels, fat buttons that press down, cards in a cardboard pizza-box
+  frame. The set's ambient rain streaks are turned off.
+- The pizza box: a spinning 3D box in the corner in place of the deck. The deck is
+  hidden at rest (new `setRestingHidden` on the deck) but still appears for the
+  shuffle, and the cards go home onto the box. Leaving the theme brings it back.
+- Eggs every 20 s: ooze drips, a throwing star that sticks into a card, a pizza slice
+  with "Create a Food token.", a manhole cover with steam, a card marked MUTATED.
+  Hidden: Konami code (pizza party) and the club mark three times (a caption built
+  from the club's first night).
+
+**Club decision to confirm**
+- The turtles are our own generic silhouettes (shell, knotted headband, a weapon; no
+  faces, mask colors, names or the show's designs), not the official character art,
+  which belongs to Paramount and Nickelodeon. Same line as the Enterprise and Thor's
+  hammer. The club did not answer the earlier questions about a pointer follower or
+  a catchphrase, so none was added and no "Cowabunga".
+
+**Checked** (dev build, headless Chrome)
+- Type-check and the contrast check pass (the palette was not changed).
+- Opening frozen at seven moments at 1280 wide and three at phone width; frames of
+  every section at 1280 and 375 wide; every egg. Behavior: the pizza box spins,
+  ignores the pointer and sits where the deck rests; the shuffle still plays (the
+  deck shows, then the box is back); the opening shows its cover 0.25 s after the pick
+  and is gone at about 5.2 s with the theme applied and nothing left behind; a press
+  skips it in about 0.6 s; leaving the theme removes the box; with reduced motion
+  there is no opening, box or egg. Eggs began at 17.3, 37.3 and 57.3 s. No page
+  errors.
+
+**Not verified**
+- Real-time smoothness and frame rate (the opening was checked frame by frame), the
+  pizza box on a real phone, Safari, Firefox, a screen reader.
+- Under reduced motion the normal deck stays (the box and eggs belong to the same
+  code that reduced motion skips).
+- The turtles' silhouettes were drawn by eye and tuned once; the club may want other
+  stances.
+
+**Next**
+- Club's call on the silhouettes, then pushing this, or the next theme (Avatar: The
+  Last Airbender).
+
 ## 2026-11-29 (Sun) - Officer cards wear commanders from the picked set
 
 The club asked that the "Who is at the table" pictures be popular commanders from

@@ -138,6 +138,17 @@ obvious placeholders and list them under "Content still owed" below.
   head, wood handle, strap, no runes or knotwork), not the film or comic design,
   and it is never labeled or named. If the club wants the real one, it needs
   Marvel's permission first. The set name appears as plain text in the picker.
+  Teenage Mutant Ninja Turtles (club's request, 2026-11-29) is Paramount and
+  Nickelodeon's property, which the Fan Content Policy does not cover. The club
+  asked for an opening where ooze falls on four turtles and their SHADOWS grow
+  into the teenage mutant ninja turtles, backlit. They are drawn as our own
+  generic black silhouettes (a round shell, a knotted headband, a stance and a
+  weapon each: staff, two short blades, a long blade, a chain of two sticks), with
+  no faces, mask colors, names, logos or the show's character designs, and never
+  labeled. The real designs would need Paramount's permission. The pizza box,
+  manhole cover, throwing star, drum and pipes are our own drawings too. The
+  officer cards (while this set is picked) show the set's real commanders through
+  Scryfall by the 2026-11-29 decision above.
 - Stack: Vite + TypeScript, three.js, GSAP ScrollTrigger, Lenis. No UI framework.
 - Architecture rules learned in discovery: one persistent WebGL canvas behind
   the page; Lenis driven from gsap.ticker so scroll, ScrollTrigger and three.js
@@ -466,7 +477,7 @@ Bright and collectible. The card is the interface.
     loaded (with its own CSS) only with that theme. The module's default export
     is `{ intro?, startEggs? }` (type Extras in themes.ts). Four sets have extras
     so far: Star Trek (src/ui/extras/trk.ts, src/styles/trek.css), Reality Fracture,
-    The Hobbit and Marvel Super Heroes (below).
+    The Hobbit, Marvel Super Heroes and Teenage Mutant Ninja Turtles (below).
   - Star Trek opening: a cover with stars; our starship glides in, hangs,
     jumps to warp (stars stretch into streaks); a white-blue flash; the page
     changes colors under the flash; a ring pops out and the cover fades. About
@@ -578,6 +589,41 @@ Bright and collectible. The card is the interface.
     day} at {its venue}." (built from club.json, set as text).
   - Test: `?set=msh&intro`, `?set=msh&egg=pow` (or streak, caption, variant,
     teamup, origin); in dev, `window.__mshEgg('pow')`.
+  - Teenage Mutant Ninja Turtles (src/ui/extras/tmt.ts, src/styles/tmt.css; lazy chunk
+    with the theme). The look, scoped to `html[data-set="tmt"]` and to the nav, page,
+    footer and corner chips: every section is a brick wall with a pipe along the top
+    (flanges at intervals) and both sides, and a strip of ooze along the bottom edge
+    cut into drips by the clip-path (on the ::before only; two drip patterns,
+    alternating by section). The pipes, bricks and ooze are layered backgrounds from
+    custom properties (`--tmt-ooze`, `--tmt-pipe-h`...). Headings get a dripping ooze
+    bar, labels become torn tape, buttons are fat and press down, cards are in a
+    cardboard frame. The set's ambient rain streaks are hidden (`#themeFx::before`).
+    Pipes slim down on phones so they never touch the text.
+  - The opening (about 5 s, skippable): a sewer tunnel lit from behind (our own SVG
+    scene, 1600 x 900, `xMidYMax slice`; portrait screens get a tighter row of
+    turtles and viewBox). A drum tips and pours glowing ooze that splits into four
+    streams onto four tiny turtles; a flash; they shake, vanish, and four black
+    teenage shapes shoot up with a rim of backlight (each silhouette is drawn twice
+    with <use>: a fat light copy, then a dark one on top, so only the outline glows);
+    the light floods the screen, the theme changes under it, and the page is the
+    sewer. Driven by the flood's animationend with an 8 s safety skip; a press or any
+    key skips it. Skipped under reduced motion.
+  - The pizza box: a spinning CSS 3D box (six faces, one lid drawing) fixed in the
+    corner where the 3D deck rests. While it is on, `fx.restingHidden` is true and
+    the deck's group is hidden at rest (`DeckFx.setRestingHidden`, applied again when
+    the 3D chunk arrives); the deck still appears for the shuffle and goes home onto
+    the box. Started with the eggs, so it follows the same reduced-motion rule (under
+    reduced motion the normal deck stays). Leaving the theme puts the deck back.
+  - Eggs (every 20 s, see Egg timing): ooze drips run down the screen; a throwing
+    star spins into a card, which wobbles; a pizza slice slides by with "Create a Food
+    token." (a Magic joke); a manhole cover pops up with steam; a card is splashed
+    and marked MUTATED (also a Magic keyword). Hidden: the Konami code is a pizza
+    party; the club mark three times shows "Ooze, pizza and Commander: {first night's
+    day} at {its venue}." (as text). Eggs that need a card fall back to the ooze if no
+    card is on screen. The slice picture is shared through the `--tmt-slice` custom
+    property.
+  - Test: `?set=tmt&intro`, `?set=tmt&egg=ooze` (or star, pizza, manhole, mutate,
+    party, origin); in dev, `window.__tmtEgg('star')`.
   - Returning visitors with a saved theme see the club colors for a moment
     before the theme loads (it loads after the page).
 - design/ - concept board, approved mockup, logo sources. Reference only.
@@ -686,7 +732,9 @@ Bright and collectible. The card is the interface.
   vulcan) to see an Easter egg 1.5 s after the page loads, and for Reality
   Fracture `?set=fra&egg=rift` (or jace, alt, mirror), and for The Hobbit
   `?set=hob&egg=fireflies` (or ember, glint, map, door, coins), and for Marvel
-  Super Heroes `?set=msh&egg=pow` (or streak, caption, variant, teamup, origin).
+  Super Heroes `?set=msh&egg=pow` (or streak, caption, variant, teamup, origin), and
+  for Ninja Turtles `?set=tmt&egg=ooze` (or star, pizza, manhole, mutate, party,
+  origin).
 - Card links and buttons take their accessible name from their visible
   text. Extra words for screen readers go in the `label` option, which adds
   hidden text; do not use aria-label on cards.

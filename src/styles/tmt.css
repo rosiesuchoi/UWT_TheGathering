@@ -1,0 +1,194 @@
+/* Teenage Mutant Ninja Turtles: a sewer-and-street look (pipes, bricks, dripping
+   ooze), a cinematic opening, a spinning pizza box where the deck rests, and a few
+   eggs. Loaded only together with the theme (see src/ui/extras/tmt.ts).
+
+   Everything here is generic and our own drawing: pipes, bricks, ooze, a drum,
+   black shapes of turtle-like fighters (a shell, a knotted headband, a weapon, no
+   faces or mask colors), a pizza box, a manhole cover, a throwing star. No names,
+   logos, art or designs from the show or its owners. The ooze green, pipe metal and
+   cardboard colors are fixed on purpose: they are drawings, not brand colors.
+
+   The look is scoped to `html[data-set="tmt"]` and to the nav, the page, the footer
+   and the corner chips, so the Reality Fracture rifts and the officer panel are
+   untouched. Layering rules kept: no transform, opacity, filter, clip-path or
+   z-index on .sec or .hero; clip-path and backgrounds only on their ::before.
+   Decorative layers are aria-hidden and ignore the pointer. */
+
+/* ---- The sewer look ------------------------------------------------------------- */
+html[data-set="tmt"]:root { background: #06120a fixed; }
+/* The set's ambient diagonal streaks would read as scratches on the bricks; the pipes and drips are the ambience here. */
+html[data-set="tmt"] #themeFx::before { display: none; }
+html[data-set="tmt"] :is(main, .nav, .foot, .phases, .tally) { --edge: var(--ink); }
+html[data-set="tmt"] :is(.dark, .violet, .foot) { --edge: #5fd236; }
+
+/* Each section is a brick wall in a sewer: a pipe along the top and the sides, and
+   ooze dripping off the bottom edge (the drips are the clip-path). */
+html[data-set="tmt"] {
+  --tmt-ooze: linear-gradient(to top, #2f9d1a 0, #5fd236 14px, #7cff3c 26px, #b4ff7e 40px, transparent 40px);
+  --tmt-joints: repeating-linear-gradient(90deg, transparent 0 300px, rgba(0, 0, 0, .55) 300px 304px, #a4c8b6 304px 322px, rgba(0, 0, 0, .55) 322px 326px);
+  --tmt-pipe-h: linear-gradient(180deg, #5f8071 0, #9cc0ae 9%, #4a6b5d 32%, #26403a 70%, #0d1d18 100%);
+  --tmt-pipe-v: linear-gradient(90deg, #0d1d18, #3b584c 22%, #9cc0ae 45%, #4a6b5d 66%, #14261f);
+  --tmt-brick: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='68' height='68'%3E%3Cpath d='M0 0.5H68M0 34.5H68M0.5 0V34M34.5 34V68' fill='none' stroke='%230f2014' stroke-opacity='.11' stroke-width='2'/%3E%3C/svg%3E");
+  --tmt-brick-light: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='68' height='68'%3E%3Cpath d='M0 0.5H68M0 34.5H68M0.5 0V34M34.5 34V68' fill='none' stroke='%23c4ff7a' stroke-opacity='.08' stroke-width='2'/%3E%3C/svg%3E");
+}
+html[data-set="tmt"] main > section::before {
+  background-image: var(--tmt-ooze), var(--tmt-joints), var(--tmt-pipe-h), var(--tmt-pipe-v), var(--tmt-pipe-v), var(--tmt-brick);
+  background-size: 100% 40px, 100% 40px, 100% 34px, 24px calc(100% - 40px), 16px calc(100% - 40px), 68px 68px;
+  background-position: left bottom, left top, left top, left 40px, right 40px, 0 0;
+  background-repeat: no-repeat, no-repeat, no-repeat, no-repeat, no-repeat, repeat;
+}
+html[data-set="tmt"] .foot::before {
+  background-image: var(--tmt-joints), var(--tmt-pipe-h), var(--tmt-pipe-v), var(--tmt-pipe-v), var(--tmt-brick-light);
+  background-size: 100% 40px, 100% 34px, 24px calc(100% - 40px), 16px calc(100% - 40px), 68px 68px;
+  background-position: left top, left top, left 40px, right 40px, 0 0;
+  background-repeat: no-repeat, no-repeat, no-repeat, no-repeat, repeat;
+}
+html[data-set="tmt"] :is(.dark, .violet)::before { background-image: var(--tmt-ooze), var(--tmt-joints), var(--tmt-pipe-h), var(--tmt-pipe-v), var(--tmt-pipe-v), var(--tmt-brick-light); }
+html[data-set="tmt"] main > section::before { clip-path: polygon(0 0, 100% 0, 100% calc(100% - 34px), 95.9% calc(100% - 34px), 95.5% calc(100% - 26px), 95.0% calc(100% - 22px), 94.5% calc(100% - 26px), 94.1% calc(100% - 34px), 89.9% calc(100% - 34px), 89.5% calc(100% - 13px), 89.0% calc(100% - 4px), 88.5% calc(100% - 13px), 88.1% calc(100% - 34px), 82.9% calc(100% - 34px), 82.5% calc(100% - 23px), 82.0% calc(100% - 18px), 81.5% calc(100% - 23px), 81.1% calc(100% - 34px), 75.9% calc(100% - 34px), 75.5% calc(100% - 19px), 75.0% calc(100% - 12px), 74.5% calc(100% - 19px), 74.1% calc(100% - 34px), 68.9% calc(100% - 34px), 68.5% calc(100% - 10px), 68.0% calc(100% - 0px), 67.5% calc(100% - 10px), 67.1% calc(100% - 34px), 60.9% calc(100% - 34px), 60.5% calc(100% - 26px), 60.0% calc(100% - 22px), 59.5% calc(100% - 26px), 59.1% calc(100% - 34px), 53.9% calc(100% - 34px), 53.5% calc(100% - 16px), 53.0% calc(100% - 8px), 52.5% calc(100% - 16px), 52.1% calc(100% - 34px), 46.9% calc(100% - 34px), 46.5% calc(100% - 21px), 46.0% calc(100% - 16px), 45.5% calc(100% - 21px), 45.1% calc(100% - 34px), 38.9% calc(100% - 34px), 38.5% calc(100% - 12px), 38.0% calc(100% - 2px), 37.5% calc(100% - 12px), 37.1% calc(100% - 34px), 31.9% calc(100% - 34px), 31.4% calc(100% - 27px), 31.0% calc(100% - 24px), 30.6% calc(100% - 27px), 30.1% calc(100% - 34px), 24.9% calc(100% - 34px), 24.4% calc(100% - 14px), 24.0% calc(100% - 6px), 23.6% calc(100% - 14px), 23.1% calc(100% - 34px), 17.9% calc(100% - 34px), 17.4% calc(100% - 24px), 17.0% calc(100% - 20px), 16.6% calc(100% - 24px), 16.1% calc(100% - 34px), 10.9% calc(100% - 34px), 10.4% calc(100% - 10px), 10.0% calc(100% - 0px), 9.6% calc(100% - 10px), 9.1% calc(100% - 34px), 4.9% calc(100% - 34px), 4.5% calc(100% - 20px), 4.0% calc(100% - 14px), 3.5% calc(100% - 20px), 3.1% calc(100% - 34px), 0 calc(100% - 34px)); }
+html[data-set="tmt"] main > section:nth-of-type(even)::before { clip-path: polygon(0 0, 100% 0, 100% calc(100% - 34px), 92.9% calc(100% - 34px), 92.5% calc(100% - 16px), 92.0% calc(100% - 8px), 91.5% calc(100% - 16px), 91.1% calc(100% - 34px), 85.9% calc(100% - 34px), 85.5% calc(100% - 21px), 85.0% calc(100% - 16px), 84.5% calc(100% - 21px), 84.1% calc(100% - 34px), 78.9% calc(100% - 34px), 78.5% calc(100% - 10px), 78.0% calc(100% - 0px), 77.5% calc(100% - 10px), 77.1% calc(100% - 34px), 71.9% calc(100% - 34px), 71.5% calc(100% - 24px), 71.0% calc(100% - 20px), 70.5% calc(100% - 24px), 70.1% calc(100% - 34px), 63.9% calc(100% - 34px), 63.5% calc(100% - 13px), 63.0% calc(100% - 4px), 62.5% calc(100% - 13px), 62.1% calc(100% - 34px), 56.9% calc(100% - 34px), 56.5% calc(100% - 20px), 56.0% calc(100% - 14px), 55.5% calc(100% - 20px), 55.1% calc(100% - 34px), 49.9% calc(100% - 34px), 49.5% calc(100% - 12px), 49.0% calc(100% - 2px), 48.5% calc(100% - 12px), 48.1% calc(100% - 34px), 42.9% calc(100% - 34px), 42.5% calc(100% - 27px), 42.0% calc(100% - 24px), 41.5% calc(100% - 27px), 41.1% calc(100% - 34px), 35.9% calc(100% - 34px), 35.5% calc(100% - 17px), 35.0% calc(100% - 10px), 34.5% calc(100% - 17px), 34.1% calc(100% - 34px), 27.9% calc(100% - 34px), 27.4% calc(100% - 23px), 27.0% calc(100% - 18px), 26.6% calc(100% - 23px), 26.1% calc(100% - 34px), 20.9% calc(100% - 34px), 20.4% calc(100% - 10px), 20.0% calc(100% - 0px), 19.6% calc(100% - 10px), 19.1% calc(100% - 34px), 13.9% calc(100% - 34px), 13.4% calc(100% - 14px), 13.0% calc(100% - 6px), 12.6% calc(100% - 14px), 12.1% calc(100% - 34px), 6.9% calc(100% - 34px), 6.5% calc(100% - 26px), 6.0% calc(100% - 22px), 5.5% calc(100% - 26px), 5.1% calc(100% - 34px), 0 calc(100% - 34px)); }
+
+/* On a phone the pipes are slimmer, so they do not touch the text. */
+@media (max-width: 700px) {
+  html[data-set="tmt"] main > section::before { background-size: 100% 40px, 100% 40px, 100% 30px, 11px calc(100% - 40px), 9px calc(100% - 40px), 68px 68px; }
+  html[data-set="tmt"] .foot::before { background-size: 100% 40px, 100% 30px, 11px calc(100% - 40px), 9px calc(100% - 40px), 68px 68px; }
+}
+
+/* Headings drip: a bar of ooze under each, with three drips hanging off it. */
+html[data-set="tmt"] main :is(h1, h2) { text-shadow: 0 0 .32em rgba(124, 255, 60, .28); }
+html[data-set="tmt"] main h2::after { content: ""; display: block; width: 8rem; height: 26px; margin-top: 10px; background: linear-gradient(90deg, #43c926, #7cff3c 50%, #43c926);
+  -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='26'%3E%3Cpath d='M2 0H158V8H2Z'/%3E%3Cpath d='M22 6V20a5 5 0 0 0 10 0V6Z'/%3E%3Cpath d='M80 6V14a4 4 0 0 0 8 0V6Z'/%3E%3Cpath d='M130 6V24a5 5 0 0 0 10 0V6Z'/%3E%3C/svg%3E") no-repeat left top / 100% 100%;
+  mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='26'%3E%3Cpath d='M2 0H158V8H2Z'/%3E%3Cpath d='M22 6V20a5 5 0 0 0 10 0V6Z'/%3E%3Cpath d='M80 6V14a4 4 0 0 0 8 0V6Z'/%3E%3Cpath d='M130 6V24a5 5 0 0 0 10 0V6Z'/%3E%3C/svg%3E") no-repeat left top / 100% 100%; }
+
+/* Small labels become pieces of torn tape. */
+html[data-set="tmt"] main .label { display: inline-block; width: fit-content; align-self: flex-start; padding: 5px 14px 4px; background: var(--gold); color: var(--ink) !important;
+  clip-path: polygon(0 0, 100% 0, 98% 25%, 100% 50%, 97% 75%, 100% 100%, 0 100%, 2% 75%, 0 50%, 3% 25%); }
+
+/* Buttons are fat and press down like arcade buttons. */
+html[data-set="tmt"] :is(main, .nav, .foot) .btn { border: 3px solid var(--edge); border-radius: 14px; box-shadow: 0 5px 0 var(--edge); transition: translate .12s, box-shadow .12s; }
+html[data-set="tmt"] :is(main, .nav, .foot) .btn:is(:hover, :focus-visible) { translate: 0 3px; box-shadow: 0 2px 0 var(--edge); filter: none; }
+html[data-set="tmt"] :is(main, .nav, .foot) .btn-line { border-color: currentColor; box-shadow: 0 5px 0 currentColor; }
+html[data-set="tmt"] .nav { border-bottom: 4px solid #43c926; }
+
+/* Cards come in a cardboard pizza-box frame. */
+html[data-set="tmt"] main .face { box-shadow: 0 0 0 .9cqw #b8803f, 0 0 0 1.7cqw #6b4420, 0 5cqw 11cqw rgba(2, 10, 5, .45); }
+html[data-set="tmt"] :is(.phases, .tally) { box-shadow: 0 0 0 2px #43c926; }
+
+/* ---- The opening: ooze, four tiny turtles, four teenage shadows -------------------- */
+.tmt-intro { position: fixed; inset: 0; z-index: 120; overflow: hidden; cursor: pointer; background: #010605; animation: tmt-in .35s ease-out both; }
+.tmt-intro.is-out { animation: tmt-out .6s ease-in both; pointer-events: none; }
+@keyframes tmt-in { from { opacity: 0; } }
+@keyframes tmt-out { to { opacity: 0; } }
+.tmt-intro::before, .tmt-intro::after { content: ""; position: absolute; left: 0; right: 0; height: 9vh; background: #000; z-index: 3; animation: tmt-bar .6s cubic-bezier(.2, .7, .2, 1) both; }
+.tmt-intro::before { top: 0; --from: -100%; }
+.tmt-intro::after { bottom: 0; --from: 100%; }
+@keyframes tmt-bar { from { transform: translateY(var(--from)); } }
+
+.tmt-dolly { position: absolute; inset: 0; transform-origin: 50% 78%; animation: tmt-push 4.3s ease-in-out both; }
+@keyframes tmt-push { from { transform: scale(1); } to { transform: scale(1.1); } }
+.tmt-svg { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
+.tmt-baby, .tmt-splash, .tmt-stream, .tmt-glow { transform-box: fill-box; }
+.tmt-teen, .tmt-drum { transform-box: view-box; }
+
+/* The silhouettes: a rim of backlight, then black. */
+.tmt-rim { fill: #c4ff7a; stroke: #c4ff7a; stroke-width: 5; stroke-linejoin: round; stroke-linecap: round; opacity: .85; }
+.tmt-sil { fill: #020a05; stroke: #020a05; stroke-width: .5; stroke-linejoin: round; }
+.tmt-sil[href="#tmtT3"], .tmt-rim[href="#tmtT3"] { stroke-linecap: round; }
+
+/* The light at the end of the tunnel brightens when the ooze lands. */
+.tmt-glow { animation: tmt-glow 4.3s ease-in-out both; transform-origin: 50% 50%; }
+.tmt-glow2 { animation: tmt-glow 4.3s ease-in-out both; }
+@keyframes tmt-glow { 0% { opacity: .35; } 34% { opacity: .5; } 40% { opacity: 1; } 100% { opacity: 1; } }
+
+/* The drum tips, the ooze pours, splits into four, and falls. */
+.tmt-drum { transform-origin: 0 0; animation: tmt-tip .75s cubic-bezier(.4, 0, .2, 1) .45s both; }
+@keyframes tmt-tip { from { transform: rotate(-26deg); } to { transform: rotate(35deg); } }
+.tmt-stream { transform-origin: 50% 0; opacity: 0; }
+.tmt-main { animation: tmt-pour .45s ease-in .95s forwards, tmt-stop .35s linear 2.25s forwards; }
+.tmt-split { animation: tmt-pour .45s ease-in 1.25s forwards, tmt-stop .35s linear 2.25s forwards; }
+@keyframes tmt-pour { from { opacity: 1; transform: scaleY(0); } to { opacity: 1; transform: scaleY(1); } }
+@keyframes tmt-stop { to { opacity: 0; } }
+.tmt-flow path { stroke-dasharray: 26 14; animation: tmt-run .32s linear infinite; }
+@keyframes tmt-run { to { stroke-dashoffset: -40; } }
+.tmt-streamglow { filter: blur(7px); }
+
+/* Impact: a splash on each turtle, a flash of green-white light. */
+.tmt-splash { transform-origin: 50% 100%; opacity: 0; animation: tmt-splash .7s ease-out 1.62s both; }
+@keyframes tmt-splash { 0% { opacity: 0; transform: scale(.2); } 25% { opacity: .95; transform: scale(1); } 100% { opacity: 0; transform: scale(1.5); } }
+.tmt-flash { position: absolute; inset: 0; z-index: 2; opacity: 0; pointer-events: none; background: radial-gradient(circle at 50% 74%, #f4ffd0 0%, #9cff55 38%, rgba(124, 255, 60, 0) 78%); animation: tmt-flashpulse .55s ease-out 1.62s both; }
+@keyframes tmt-flashpulse { 0% { opacity: 0; } 25% { opacity: .85; } 100% { opacity: 0; } }
+
+/* The four little shapes shake as the ooze soaks in, then vanish... */
+.tmt-baby { transform-origin: 50% 100%; animation: tmt-shake .45s steps(7, end) 1.68s both, tmt-gone .2s ease-in 2.05s forwards; }
+@keyframes tmt-shake { 0%, 100% { transform: translate(0, 0) scale(1); } 20% { transform: translate(-3px, 0) scale(1.1); } 40% { transform: translate(3px, -2px) scale(1.25); } 60% { transform: translate(-3px, 0) scale(1.4); } 80% { transform: translate(3px, -2px) scale(1.6); } }
+@keyframes tmt-gone { to { opacity: 0; transform: scale(1.8); } }
+/* ...and four teenage shadows shoot up in their place, one after another. */
+.tmt-teen { transform-origin: 0 0; opacity: 0; animation: tmt-grow .6s cubic-bezier(.2, 1.5, .4, 1) calc(2.05s + var(--i) * .14s) both; }
+@keyframes tmt-grow { 0% { opacity: 0; transform: scale(.12); } 12% { opacity: 1; } 100% { opacity: 1; transform: scale(1); } }
+
+/* The light floods the screen; the page changes under it. */
+.tmt-flood { position: absolute; inset: 0; z-index: 2; opacity: 0; pointer-events: none; background: radial-gradient(circle at 50% 60%, #fbffe0 0%, #c8ff8a 40%, #7cff3c 100%); animation: tmt-flood .6s ease-in 3.75s both; }
+@keyframes tmt-flood { to { opacity: 1; } }
+
+@media (max-width: 700px) { .tmt-intro::before, .tmt-intro::after { height: 6vh; } }
+
+/* ---- The pizza box in the corner ------------------------------------------------ */
+.tmt-pizza { --w: 72px; --h: 12px; position: fixed; right: 18px; bottom: 30px; z-index: 6; width: 96px; height: 96px; pointer-events: none; }
+.tmt-pizza::before { content: ""; position: absolute; left: 14%; right: 14%; bottom: 4px; height: 12px; border-radius: 50%; background: rgba(0, 0, 0, .38); filter: blur(4px); }
+.tmt-pz-scene { position: absolute; inset: 0; perspective: 420px; animation: tmt-bob 3.2s ease-in-out infinite alternate; }
+@keyframes tmt-bob { from { translate: 0 2px; } to { translate: 0 -5px; } }
+.tmt-pz-box { position: absolute; left: 50%; top: 50%; width: var(--w); height: var(--w); margin: calc(var(--w) / -2) 0 0 calc(var(--w) / -2); transform-style: preserve-3d; transform: rotateX(62deg) rotateZ(0deg); animation: tmt-spin 9s linear infinite; }
+@keyframes tmt-spin { to { transform: rotateX(62deg) rotateZ(360deg); } }
+.tmt-pz { position: absolute; display: block; box-sizing: border-box; background: linear-gradient(135deg, #d9a35f, #b8803f); border: 2px solid #7a4a1c; }
+.tmt-pz svg { display: block; width: 100%; height: 100%; }
+.tmt-pz-lid { inset: 0; border-radius: 5px; transform: translateZ(calc(var(--h) / 2)); }
+.tmt-pz-base { inset: 0; border-radius: 5px; background: #8a5a26; transform: translateZ(calc(var(--h) / -2)); }
+.tmt-pz-n, .tmt-pz-s { width: var(--w); height: var(--h); left: 0; top: calc(50% - var(--h) / 2); background: #a8702f; }
+.tmt-pz-e, .tmt-pz-w { width: var(--h); height: var(--w); top: 0; left: calc(50% - var(--h) / 2); background: #946024; }
+.tmt-pz-n { transform: translateY(calc(var(--w) / -2)) rotateX(90deg); }
+.tmt-pz-s { transform: translateY(calc(var(--w) / 2)) rotateX(-90deg); }
+.tmt-pz-e { transform: translateX(calc(var(--w) / 2)) rotateY(90deg); }
+.tmt-pz-w { transform: translateX(calc(var(--w) / -2)) rotateY(-90deg); }
+@media (max-width: 700px) { .tmt-pizza { --w: 56px; --h: 10px; right: 6px; bottom: 14px; width: 76px; height: 76px; } }
+
+/* ---- Eggs ---------------------------------------------------------------------- */
+/* Ooze drips run down the screen. */
+.tmt-drips { position: fixed; inset: 0; z-index: 110; pointer-events: none; overflow: hidden; }
+.tmt-drips i { position: absolute; left: var(--x); top: -60px; width: var(--s); height: calc(var(--s) * 3.2); border-radius: 50% 50% 55% 55% / 30% 30% 70% 70%; background: linear-gradient(180deg, #b4ff7e, #5fd236); box-shadow: 0 0 14px 3px rgba(124, 255, 60, .65); animation: tmt-drip var(--t) cubic-bezier(.5, 0, 1, .6) var(--d) both; }
+@keyframes tmt-drip { 0% { opacity: 0; transform: translateY(0) scaleY(.4); } 12% { opacity: 1; transform: translateY(8vh) scaleY(1); } 88% { opacity: 1; } 100% { opacity: 0; transform: translateY(112vh) scaleY(1.5); } }
+
+/* A throwing star spins in and sticks into a card. */
+.tmt-star { position: fixed; left: 0; top: 0; z-index: 112; pointer-events: none; filter: drop-shadow(0 3px 3px rgba(0, 0, 0, .5)); }
+.tmt-star svg { display: block; width: 100%; height: 100%; }
+.card.tmt-wobble .face { animation: tmt-wobble .6s ease-out both; }
+@keyframes tmt-wobble { 0%, 100% { translate: 0 0; rotate: 0deg; } 20% { translate: 5px 0; rotate: 1.6deg; } 45% { translate: -4px 0; rotate: -1.2deg; } 70% { translate: 2px 0; rotate: .6deg; } }
+
+/* A slice slides along the bottom, with a caption. */
+.tmt-slide { position: fixed; left: 0; bottom: 4vh; z-index: 109; width: clamp(70px, 8vw, 110px); aspect-ratio: 1; pointer-events: none; animation: tmt-across 3.6s cubic-bezier(.4, 0, .6, 1) both; }
+.tmt-slide span { display: block; width: 100%; height: 100%; background: var(--tmt-slice) center / contain no-repeat; animation: tmt-slicespin 3.6s ease-in-out both; filter: drop-shadow(0 4px 3px rgba(0, 0, 0, .45)); }
+@keyframes tmt-across { from { transform: translateX(-20vw); } to { transform: translateX(110vw); } }
+@keyframes tmt-slicespin { 0%, 100% { transform: rotate(-12deg); } 50% { transform: rotate(14deg); } }
+.tmt-cap { position: fixed; z-index: 110; left: 3vw; bottom: 16vh; max-width: min(520px, 90vw); padding: 12px 18px 11px; background: #ffe14a; color: #0b1a10; border: 3px solid #0b1a10; border-radius: 12px; box-shadow: 0 5px 0 #0b1a10; font: 800 clamp(14px, 1.5vw, 18px) / 1.2 var(--f-t); letter-spacing: .02em; pointer-events: none; animation: tmt-capin 4s cubic-bezier(.3, 1.3, .5, 1) both; }
+@keyframes tmt-capin { 0% { transform: translateY(40px) scale(.8); opacity: 0; } 10%, 88% { transform: none; opacity: 1; } 100% { transform: translateY(20px); opacity: 0; } }
+
+/* A manhole cover pops up from the bottom edge, with steam. */
+.tmt-manhole { position: fixed; left: 50%; bottom: 0; z-index: 108; width: clamp(150px, 16vw, 230px); translate: -50% 0; pointer-events: none; animation: tmt-pop 3.1s cubic-bezier(.3, 1.4, .5, 1) both; }
+.tmt-manhole svg { display: block; width: 100%; filter: drop-shadow(0 6px 6px rgba(0, 0, 0, .5)); }
+.tmt-manhole i { position: absolute; left: calc(30% + var(--k, 0) * 20%); top: 20%; width: 34px; aspect-ratio: 1; border-radius: 50%; background: radial-gradient(circle, rgba(220, 255, 220, .8), rgba(220, 255, 220, 0) 70%); opacity: 0; animation: tmt-steam 2.2s ease-out .6s both; }
+.tmt-manhole i:nth-of-type(1) { --k: 0; } .tmt-manhole i:nth-of-type(2) { --k: 1; animation-delay: .9s; } .tmt-manhole i:nth-of-type(3) { --k: 2; animation-delay: 1.2s; }
+@keyframes tmt-pop { 0% { transform: translateY(110%) rotate(0deg); } 18% { transform: translateY(-34%) rotate(-9deg); } 30% { transform: translateY(-14%) rotate(5deg); } 40%, 80% { transform: translateY(-20%) rotate(0deg); } 100% { transform: translateY(110%) rotate(0deg); } }
+@keyframes tmt-steam { 0% { opacity: 0; transform: translateY(0) scale(.5); } 25% { opacity: 1; } 100% { opacity: 0; transform: translateY(-120px) scale(2.6); } }
+
+/* A card is splashed with ooze and mutated. */
+.card.tmt-mutate .face::after { content: ""; position: absolute; inset: 0; z-index: 2; pointer-events: none; animation: tmt-mut 3.4s ease-in-out both;
+  background: radial-gradient(circle at 24% 30%, rgba(124, 255, 60, .9) 0 9%, transparent 10%), radial-gradient(circle at 70% 22%, rgba(124, 255, 60, .85) 0 12%, transparent 13%), radial-gradient(circle at 56% 66%, rgba(95, 210, 54, .85) 0 14%, transparent 15%), radial-gradient(circle at 20% 78%, rgba(124, 255, 60, .85) 0 9%, transparent 10%), linear-gradient(180deg, rgba(124, 255, 60, .5), rgba(95, 210, 54, .12) 70%); }
+.card.tmt-mutate .face::before { content: "MUTATED"; position: absolute; left: -8%; top: 12%; width: 60%; z-index: 3; pointer-events: none; padding: 1.4cqw 0; text-align: center; transform: rotate(-30deg); background: #7cff3c; color: #0b1a10; border: .6cqw solid #0b1a10; font: 400 6cqw / 1 var(--f-d); letter-spacing: .08em; animation: tmt-mut 3.4s ease-in-out both; }
+@keyframes tmt-mut { 0% { opacity: 0; } 12%, 80% { opacity: 1; } 100% { opacity: 0; } }
+
+/* Hidden: a pizza party. */
+.tmt-party { position: fixed; inset: 0; z-index: 110; pointer-events: none; overflow: hidden; }
+.tmt-party i { position: absolute; left: var(--x); top: -90px; width: 64px; aspect-ratio: 1; background: var(--tmt-slice) center / contain no-repeat; filter: drop-shadow(0 4px 3px rgba(0, 0, 0, .4)); animation: tmt-slice var(--t) linear var(--d) both; }
+@keyframes tmt-slice { from { transform: translateY(0) rotate(0deg); } to { transform: translateY(calc(100vh + 120px)) rotate(var(--r)); } }
+
+@media (prefers-reduced-motion: reduce) {
+  .tmt-intro, .tmt-egg, .tmt-pizza { display: none; }
+}

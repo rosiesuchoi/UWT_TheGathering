@@ -138,6 +138,12 @@ export function initDeck(stage: Stage): DeckFx {
   let idle = true;
   const spin = { turn: 0 };
   const home = { x: 0, y: 0, scale: 1 };
+  /** A theme can hide the deck while it rests (see DeckFx.setRestingHidden). */
+  let hiddenAtRest = false;
+  function applyRestVisibility(): void {
+    group.visible = !(idle && hiddenAtRest);
+    stage.invalidate();
+  }
 
   function restack(): void {
     order.forEach((card, i) => {
@@ -191,6 +197,7 @@ export function initDeck(stage: Stage): DeckFx {
 
   function gather(): gsap.core.Timeline {
     idle = false;
+    applyRestVisibility();
     // Unwind the scroll spin the short way.
     group.rotation.z %= TAU;
     // Big enough to read as the star of the scene, small enough that the two
@@ -282,6 +289,7 @@ export function initDeck(stage: Stage): DeckFx {
       .call(() => {
         restack();
         idle = true;
+        applyRestVisibility();
       });
   }
 
@@ -289,7 +297,13 @@ export function initDeck(stage: Stage): DeckFx {
     restack();
     idle = true;
     placeHome();
+    applyRestVisibility();
   }
 
-  return { gather, deal, home: goHome, reset };
+  function setRestingHidden(hidden: boolean): void {
+    hiddenAtRest = hidden;
+    applyRestVisibility();
+  }
+
+  return { gather, deal, home: goHome, reset, setRestingHidden };
 }

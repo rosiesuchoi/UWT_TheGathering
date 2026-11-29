@@ -79,7 +79,10 @@ async function start3D(): Promise<void> {
   const stage = initStage(canvas);
   await nextTask();
   const t2 = performance.now();
-  if (stage) fx.deck = initDeck(stage);
+  if (stage) {
+    fx.deck = initDeck(stage);
+    fx.deck.setRestingHidden(fx.restingHidden); // a theme may already have put something else in the corner
+  }
   const t3 = performance.now();
   // Development only: how long each step took, for the QA notes.
   if (import.meta.env.DEV) Object.assign(window, { __t3d: { load: t1 - t0, stage: t2 - t1, deck: t3 - t2 } });
