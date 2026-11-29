@@ -16,6 +16,36 @@ decided, what is next.
   players understand the references. Not started; a proposal is awaiting the
   club's choices.
 
+## 2026-11-29 (Sun) - Ninja Turtles opening: droplets, all four shadows, real figures
+
+The club kept the rat's-eye viewpoint and asked for three fixes. Committed locally;
+nothing is pushed.
+
+**Done**
+- All four little turtle shadows now show. Two of them had a broken transform (a
+  mirror flip written inside the scale), so they were drawn behind the ledge.
+- The curving dashed lines of ooze are gone. Glowing droplets shower down over each
+  turtle instead: teardrops that stretch as they fall faster, flatten into a splat on
+  the ledge, and glow. Nine per turtle, placed by a seeded random, so every run looks
+  the same. The splats stay hidden until their drop lands.
+- The grown shadows are proper figures now, not stick figures: a domed shell with a
+  ridged rim and a stubby tail, a broad chest, a beaked head with a heavy brow, thick
+  arms and legs, in action poses, still each with a sewer prop. They are our own
+  mutant turtles; the club asked for "actual TMNT-like" shadows, and we kept them
+  original (no masks, headbands or the four signature weapons), because those are
+  exactly what make them the show's characters.
+
+**Checked** (dev build, headless Chrome)
+- Type-check passes. Figures drawn on a test sheet first and tuned once; the opening
+  frozen at 0.6, 1.0, 1.25, 1.3, 1.45, 1.55, 1.75, 2.4 and 3.3 s at 1280 wide and at
+  1.3 and 3.3 s at phone width.
+- Behavior unchanged: cover 0.25 s after the pick, theme at about 4.7 s, gone at about
+  5.2 s; a press skips in about 0.6 s; the pizza box spins; the shuffle works; leaving
+  the theme removes the box; reduced motion shows nothing. No page errors.
+
+**Not verified**
+- Real-time smoothness of 36 falling drops with a glow filter on a slow phone.
+
 ## 2026-11-29 (Sun) - Ninja Turtles opening reworked: a rat's-eye view of shadows on a wall
 
 The club sent a frame from the cartoon and asked for the opening to use that kind of

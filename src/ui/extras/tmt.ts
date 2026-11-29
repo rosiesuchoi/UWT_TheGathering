@@ -62,42 +62,50 @@ const BABY = `<g>
 </g>`;
 
 /**
- * The shape every grown-up mutant shares: a big round shell, a body, legs and a
- * turtle head. Feet at y = 300, centered on x = 60. These are our own characters,
- * not any show's: no masks or headbands, and each holds something from the
- * sewer or the pizza run instead of a ninja weapon.
+ * Our own mutant turtles, grown up, in three-quarter view facing right (feet at
+ * y = 300): a domed shell on the back with a ridged rim and a stubby tail, a broad
+ * plastron chest, a thick neck and a beaked head with a heavy brow. Not any show's
+ * characters: no masks or headbands and no ninja weapons; each holds something
+ * from the sewer or the pizza run instead.
  */
 const BODY = `
-  <ellipse cx="60" cy="130" rx="54" ry="64"/>
-  <path d="M30 92 L90 92 L80 172 L40 172Z"/>
-  <path d="M42 168 L30 236 L22 298 L52 298 L58 244 L64 178Z"/>
-  <path d="M78 168 L90 236 L98 298 L68 298 L62 244 L56 178Z"/>
-  <rect x="50" y="68" width="20" height="26"/>
-  <path d="M38 52 C38 30 82 28 86 50 C88 64 76 76 60 76 C46 76 38 66 38 52Z"/>
-  <path d="M84 52 C94 54 98 60 92 64 C88 66 84 62 84 58Z"/>`;
+  <path d="M30 90 C2 102 -8 160 6 196 L12 206 L20 200 L26 212 L35 205 L43 216 L51 208 L60 216 L66 98 C56 88 40 86 30 90Z"/>
+  <path d="M10 198 L-8 216 L16 208Z"/>
+  <path d="M44 94 C72 80 102 88 106 112 C110 146 102 186 90 210 L50 216 C44 172 40 130 44 94Z"/>
+  <path d="M64 68 L90 68 L92 102 L60 102Z"/>
+  <path d="M52 52 C52 26 82 16 100 26 C110 32 116 42 116 50 L124 56 C126 68 116 78 102 78 C92 88 70 88 60 78 C54 72 52 62 52 52Z"/>
+  <path d="M86 32 L118 42 L116 50 L86 44Z"/>`;
 
-/** Four stances, each with its own prop: a skateboard overhead, a pipe wrench, a plunger held high, a pizza box on one hand. */
+/** Four poses with thick limbs, each with its own prop: a skateboard overhead, a pipe wrench, a plunger held high, a pizza box on one hand. */
 const POSES = [
-  // A skateboard held up with both hands.
-  `<path d="M32 94 L18 60 L20 30 L32 30 L32 62 L46 104Z"/>
-   <path d="M88 94 L102 62 L100 30 L112 30 L114 62 L76 106Z"/>
-   <path d="M-12 14 L132 14 Q142 14 142 24 L-22 24 Q-22 14 -12 14Z"/>
-   <circle cx="10" cy="32" r="7"/><circle cx="110" cy="32" r="7"/>`,
-  // A big pipe wrench over the shoulder.
-  `<path d="M32 94 L12 146 L18 180 L32 178 L38 142 L46 106Z"/>
-   <path d="M88 94 L110 104 L112 72 L124 70 L124 112 L80 112Z"/>
-   <path d="M114 76 L56 14 L64 6 L122 68Z"/>
-   <path d="M40 0 L60 -16 L74 -4 L64 4 L58 0 L50 12Z"/>`,
-  // A plunger raised like a torch, the other hand on the hip.
-  `<path d="M32 94 L14 120 L30 146 L40 136 L30 122 L44 106Z"/>
-   <path d="M88 94 L106 60 L112 20 L124 22 L122 64 L100 108Z"/>
-   <path d="M114 24 L118 -90 L125 -90 L121 24Z"/>
-   <path d="M100 -86 C100 -112 144 -112 144 -86Z"/>`,
-  // A pizza box balanced on one hand.
-  `<path d="M32 94 L12 146 L18 180 L32 178 L38 142 L46 106Z"/>
-   <path d="M88 94 L118 82 L134 50 L144 54 L130 92 L96 112Z"/>
-   <path d="M104 34 L180 34 L180 50 L104 50Z"/>
-   <path d="M104 34 L112 26 L172 26 L180 34Z"/>`,
+  // Board overhead with both hands, wide stance.
+  `<path d="M82 100 C102 88 114 66 116 40 L106 32 L134 28 L140 40 L130 46 C130 80 112 116 90 130Z"/>
+   <path d="M52 102 C38 82 30 60 30 36 L20 30 L48 26 L52 38 L46 42 C48 64 58 84 70 100Z"/>
+   <path d="M0 12 L160 12 Q170 12 170 24 L-8 24 Q-8 12 0 12Z"/>
+   <circle cx="20" cy="31" r="8"/><circle cx="144" cy="31" r="8"/>
+   <path d="M74 196 C98 220 112 252 120 280 L144 288 L146 304 L98 304 L94 292 C86 264 72 240 54 214Z"/>
+   <path d="M66 202 C54 232 40 260 26 284 L12 304 L60 304 L58 292 C68 270 82 244 90 212Z"/>`,
+  // Pipe wrench over the shoulder, knees bent.
+  `<path d="M86 104 C106 102 120 90 122 70 L136 64 L140 78 L130 84 C130 110 114 126 90 132Z"/>
+   <path d="M126 74 L56 0 L68 -10 L136 64Z"/>
+   <path d="M40 -16 L64 -36 L82 -20 L70 -8 L62 -14 L54 0Z"/>
+   <path d="M52 106 C36 126 32 150 36 172 L24 178 L30 194 L52 188 C48 162 56 138 70 118Z"/>
+   <path d="M76 200 C104 210 124 236 128 266 L146 286 L144 304 L102 304 L104 290 C100 264 86 242 60 222Z"/>
+   <path d="M62 206 C48 236 34 262 20 284 L8 304 L54 304 L52 292 C62 270 76 246 86 214Z"/>`,
+  // Plunger raised like a torch, fist on the hip, front leg forward.
+  `<path d="M84 100 C98 80 106 48 104 8 L94 0 L114 -4 L120 8 L114 12 C118 58 108 96 94 120Z"/>
+   <path d="M102 4 L104 -112 L114 -112 L112 4Z"/>
+   <path d="M84 -108 C84 -136 134 -136 134 -108Z"/>
+   <path d="M52 104 C32 114 20 132 22 152 L44 160 L50 146 C48 132 56 124 70 118Z"/>
+   <path d="M76 202 C108 216 134 238 148 260 L166 280 L162 296 L124 296 L130 282 C114 262 92 246 62 224Z"/>
+   <path d="M62 206 C54 238 42 266 30 288 L22 304 L66 304 L64 292 C72 270 82 244 86 214Z"/>`,
+  // A pizza box balanced high on one hand, the other arm pointing.
+  `<path d="M86 102 C108 96 126 78 134 54 L128 44 L150 40 L156 54 L146 60 C138 92 118 118 92 130Z"/>
+   <path d="M118 26 L200 26 L200 44 L118 44Z"/>
+   <path d="M118 26 L126 17 L192 17 L200 26Z"/>
+   <path d="M52 104 C34 104 16 96 0 82 L-12 86 L-16 72 L4 66 C20 78 40 86 64 92Z"/>
+   <path d="M74 198 C92 226 102 256 106 286 L128 294 L128 304 L86 304 L84 292 C82 262 74 238 56 214Z"/>
+   <path d="M64 204 C56 236 44 262 32 286 L24 304 L66 304 L64 292 C70 268 80 242 86 214Z"/>`,
 ];
 
 /** A shape kept once in <defs> and drawn as a shadow on the wall wherever it is used. */
@@ -146,7 +154,6 @@ function scene(portrait: boolean): string {
   const xs = portrait ? [395, 490, 590, 695] : [300, 505, 725, 965];
   const sizes = portrait ? [0.52, 0.57, 0.63, 0.7] : [0.92, 1.03, 1.15, 1.3];
   const viewBox = portrait ? '265 0 560 900' : '0 0 1600 900';
-  const pourX = portrait ? 520 : 520;
 
   const defs = `<defs>
     <linearGradient id="tmtWall" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#0d1834"/><stop offset=".55" stop-color="#22407a"/><stop offset="1" stop-color="#3a63a6"/></linearGradient>
@@ -156,7 +163,7 @@ function scene(portrait: boolean): string {
     <linearGradient id="tmtPipe2" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#5a6f8f"/><stop offset=".3" stop-color="#22304a"/><stop offset="1" stop-color="#05080f"/></linearGradient>
     <linearGradient id="tmtWallPipe" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#4b6496"/><stop offset=".35" stop-color="#1d2f55"/><stop offset="1" stop-color="#070d1c"/></linearGradient>
     <filter id="tmtSoft" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="18"/></filter>
-    <linearGradient id="tmtStream" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#3fc41f"/><stop offset=".5" stop-color="#d0ff8a"/><stop offset="1" stop-color="#3fc41f"/></linearGradient>
+    <radialGradient id="tmtDrop" cx=".4" cy=".65" r=".7"><stop offset="0" stop-color="#f2ffd6"/><stop offset=".45" stop-color="#a8ff62"/><stop offset="1" stop-color="#3fc41f"/></radialGradient>
     ${sil('tmtB', BABY)}
     ${POSES.map((p, i) => sil(`tmtT${i}`, BODY + p)).join('')}
   </defs>`;
@@ -184,19 +191,37 @@ function scene(portrait: boolean): string {
       const y = lipAt(x);
       const flip = i % 2 === 1 ? ' scale(-1 1)' : '';
       return `<g transform="translate(${x} ${y.toFixed(1)})" class="tmt-slot" style="--i:${i}">
-        <g class="tmt-baby"><g transform="scale(${(s * 1.7).toFixed(2)}${flip}) translate(-32 -36)">${shade('tmtB')}</g></g>
+        <g class="tmt-baby"><g transform="scale(${(s * 1.7).toFixed(2)})${flip} translate(-32 -36)">${shade('tmtB')}</g></g>
         <g class="tmt-teen"><g transform="skewX(-6) scale(${s} ${(s * 1.22).toFixed(3)}) translate(-60 -300)">${shade(`tmtT${i}`)}</g></g>
       </g>`;
     })
     .join('');
 
-  // The ooze pours from above, splits, and falls on the turtles behind the ledge.
+  // The ooze spills from above as glowing droplets, a shower over each turtle,
+  // stretching as they fall and splatting on the ledge. The same every time.
+  let seed = 11;
+  const rnd = (min: number, max: number): number => {
+    seed = (seed * 16807) % 2147483647;
+    return min + ((seed - 1) / 2147483646) * (max - min);
+  };
   const targets = xs.map((x) => x + (portrait ? 24 : 46));
-  const splits = targets.map((t) => `M${pourX} 250 C${pourX} 380 ${t} 420 ${t} ${(lipAt(t) - 4).toFixed(0)}`);
-  const stream = (cls: string, paths: string[], w: number): string => `
-    <g class="tmt-stream ${cls}"><g class="tmt-streamglow" fill="none" stroke="#7cff3c" stroke-width="${w * 2.6}" stroke-linecap="round" opacity=".55">${paths.map((d) => `<path d="${d}"/>`).join('')}</g>
-      <g class="tmt-flow" fill="none" stroke="url(#tmtStream)" stroke-width="${w}" stroke-linecap="round">${paths.map((d) => `<path d="${d}"/>`).join('')}</g></g>`;
-  const pour = stream('tmt-main', [`M${pourX} -60 L${pourX} 250`], 16) + stream('tmt-split', splits, 12);
+  const drop = (r: number): string =>
+    `M0 ${-r * 1.7} C${r * 0.45} ${-r * 0.7} ${r} ${-r * 0.1} ${r} ${r * 0.35} A${r} ${r} 0 0 1 ${-r} ${r * 0.35} C${-r} ${-r * 0.1} ${-r * 0.45} ${-r * 0.7} 0 ${-r * 1.7}Z`;
+  const drops: string[] = [];
+  const splats: string[] = [];
+  targets.forEach((t, i) => {
+    for (let j = 0; j < 9; j++) {
+      const x = t + rnd(-30, 30) * (portrait ? 0.6 : 1);
+      const r = rnd(8, 15) * (portrait ? 0.8 : 1);
+      const start = -90 - rnd(0, 60);
+      const land = lipAt(x) - 6;
+      const delay = 0.75 + i * 0.08 + j * 0.1 + rnd(0, 0.08);
+      const dur = rnd(0.45, 0.62);
+      drops.push(`<g transform="translate(${x.toFixed(1)} ${start.toFixed(0)})"><path class="tmt-drop" style="--d:${delay.toFixed(2)}s;--t:${dur.toFixed(2)}s;--fy:${(land - start).toFixed(0)}px" d="${drop(r)}"/></g>`);
+      splats.push(`<g transform="translate(${x.toFixed(1)} ${land.toFixed(1)})"><ellipse class="tmt-splat" style="--d:${(delay + dur).toFixed(2)}s" rx="${(r * 1.9).toFixed(1)}" ry="${(r * 0.5).toFixed(1)}"/></g>`);
+    }
+  });
+  const pour = `<g class="tmt-drops">${drops.join('')}${splats.join('')}</g>`;
   const splashes = targets
     .map((t) => `<g transform="translate(${t} ${lipAt(t).toFixed(1)})"><g class="tmt-splash"><ellipse cx="0" cy="-6" rx="${portrait ? 46 : 74}" ry="${portrait ? 12 : 18}" fill="#9dff5c"/></g></g>`)
     .join('');

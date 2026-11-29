@@ -144,7 +144,8 @@ obvious placeholders and list them under "Content still owed" below.
   are seen growing up. Reworked the same day to a low camera looking up at the
   shadows on a brick wall; the club sent a frame from the cartoon as a reference
   for that viewpoint only, and nothing from it is copied. The grown shapes are OUR
-  OWN mutant turtles, not the show's four: a round shell, a turtle head and a
+  OWN mutant turtles, not the show's four: a domed shell with a ridged rim and a
+  stubby tail, a beaked head with a heavy brow, thick limbs, an action pose and a
   sewer prop each (a skateboard, a pipe wrench, a plunger, a pizza box). No masks or
   headbands, none of the four signature ninja weapons, no names, logos or the
   show's designs, never labeled. The show's characters would need Paramount's
@@ -608,8 +609,9 @@ Bright and collectible. The card is the interface.
     and the ledge's lip all run to one vanishing point far off to the left and low,
     so the wall towers over the camera; the near lip hides the turtles, and a pipe
     right in front of the camera is out of focus (blur). Only shadows show: a drum's
-    shadow tips over, glowing ooze pours down, splits into four and lands behind the
-    lip; green light floods up the wall (a screen-blended wash); four tiny turtle
+    shadow tips over, glowing ooze droplets (teardrops that stretch as they fall,
+    nine per turtle from a seeded random, so every run is the same) shower down and
+    splat behind the lip; green light floods up the wall (a screen-blended wash); four tiny turtle
     shadows shake, then stretch up the wall into four big mutant shapes that lean
     toward the top left, while the camera tilts up after them. The light floods the
     screen and the theme changes under it. Portrait screens get a tighter row and
