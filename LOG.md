@@ -16,6 +16,64 @@ decided, what is next.
   players understand the references. Not started; a proposal is awaiting the
   club's choices.
 
+## 2026-11-29 (Sun) - Marvel Super Heroes: printed-comic look, comic-cover opening, hammer
+
+Next theme in reverse date order. The club asked for a comic-book page layout
+and textures (the printed-comic feel, "almost 3D", like the Spider-Verse look),
+a cinematic opening from a comic's cover to its next page with a flash of light,
+and a hammer that follows the cursor. Built on the Easter-egg timing commit and
+committed locally; nothing is pushed.
+
+**Done**
+- The look: every section is a printed panel (paper gutter, ink border, halftone
+  dots fading toward a corner), headings with a hard offset shadow, yellow caption
+  boxes for labels, thick-lined buttons that press in steps, and cards with an ink
+  outline, a dot screen over the art and pink and cyan edges slightly out of
+  register. The two corner chips are caption boxes too.
+- The opening (about 4.2 s): a comic cover (our own drawing: skyline, a nameless
+  caped silhouette, a card, the club's name and nights) pushes in between cinema
+  bars, turns like a page to a spread of three panels, a flash of light, and the
+  view falls into the page as the theme changes. A press or key skips it.
+- The pointer: a plain hammer hangs from a strap on the cursor and swings behind
+  it; a press pops a starburst. Mouse or pen only.
+- Eggs every 20 s: sound-effect burst, speed lines with the silhouette and a
+  shuddering card, a narrator caption with a Magic joke, a "VARIANT" halftone
+  card. Hidden: Konami code (team-up) and the club mark pressed three times (an
+  origin-story caption built from the club's first night).
+- Recorded in CLAUDE.md. The footer's legal notice is unchanged.
+
+**Club decision to confirm**
+- The club asked for Thor's hammer. Marvel's hammer design is Marvel's, so we drew a
+  plain generic hammer and never name it. The same line as the Enterprise in the
+  Star Trek theme. If the club wants the real one it needs Marvel's permission.
+
+**Checked** (dev build, headless Chrome over its debugging port)
+- Type-check and the contrast check pass (the palette was not changed).
+- Frames at 1280 and 375 wide of every section; the opening frozen at 1.0, 1.6,
+  1.9, 2.1, 2.45, 2.9 and 3.25 s on desktop and a phone; every egg.
+- Behavior: the hammer exists only while the theme is on, follows and swings
+  (22 degrees while moving, level after 1.5 s of rest), ignores the pointer; a
+  press makes a starburst that is gone within 0.5 s. All six eggs play, are
+  aria-hidden and ignore the pointer, and leave nothing behind. The opening shows
+  its cover 0.24 s after the pick, changes the theme at about 3.5 s and is gone at
+  about 4.2 s, leaving no class or scroll change; a press skips it in about 0.6 s
+  with the theme applied. With reduced motion there is no opening, hammer or egg
+  even when one is requested.
+
+**Fixed along the way**
+- The table section lost its dark background under the dots (it paints it with a
+  shorthand); its color is restored. The caption-box labels were unreadable on dark
+  sections; they now force ink on gold.
+
+**Not verified**
+- Real-time smoothness and frame rate (frames were taken one at a time), the
+  hammer on a real mouse, Safari, Firefox, a real phone, a screen reader.
+- The look was tuned by eye; the dot screen was lightened once after the first look.
+
+**Next**
+- Club's call on the hammer, then, if wanted, the next theme (Teenage Mutant Ninja
+  Turtles), or pushing this.
+
 ## 2026-11-29 (Sun) - Easter eggs every 20 seconds
 
 The club asked for the eggs of the different sets to actually occur every 20

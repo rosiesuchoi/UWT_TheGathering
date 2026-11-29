@@ -114,6 +114,16 @@ obvious placeholders and list them under "Content still owed" below.
   It is a licensed Tolkien property, so: no names, quoted lines, real script or
   lore text. The map egg's marks are random strokes, not any real alphabet. The
   club chose generic motifs over named characters.
+  Marvel Super Heroes (club's request, 2026-11-29) has a printed-comic look, a
+  comic-cover opening and a hammer that follows the pointer. Marvel is Disney's
+  property and the Fan Content Policy does not cover it, so everything is generic
+  comic-book language (halftone dots, panel borders, caption boxes, sound-effect
+  bursts, speed lines) and our own drawings: a nameless caped silhouette, a
+  skyline, a card. No Marvel names, logos, symbols, costumes, fonts or art, and
+  no named heroes. The club asked for Thor's hammer: we drew a PLAIN hammer (steel
+  head, wood handle, strap, no runes or knotwork), not the film or comic design,
+  and it is never labeled or named. If the club wants the real one, it needs
+  Marvel's permission first. The set name appears as plain text in the picker.
 - Stack: Vite + TypeScript, three.js, GSAP ScrollTrigger, Lenis. No UI framework.
 - Architecture rules learned in discovery: one persistent WebGL canvas behind
   the page; Lenis driven from gsap.ticker so scroll, ScrollTrigger and three.js
@@ -422,8 +432,9 @@ Bright and collectible. The card is the interface.
     picks it, not for a returning visitor's saved pick) and Easter eggs, in
     src/ui/extras/<code>.ts, registered in `extras` in src/ui/themes.ts and
     loaded (with its own CSS) only with that theme. The module's default export
-    is `{ intro?, startEggs? }` (type Extras in themes.ts). Only Star Trek has
-    extras so far (src/ui/extras/trk.ts, src/styles/trek.css).
+    is `{ intro?, startEggs? }` (type Extras in themes.ts). Four sets have extras
+    so far: Star Trek (src/ui/extras/trk.ts, src/styles/trek.css), Reality Fracture,
+    The Hobbit and Marvel Super Heroes (below).
   - Star Trek opening: a cover with stars; our starship glides in, hangs,
     jumps to warp (stars stretch into streaks); a white-blue flash; the page
     changes colors under the flash; a ring pops out and the cover fades. About
@@ -501,6 +512,40 @@ Bright and collectible. The card is the interface.
     a small round door that says "Welcome. Mind the step."
   - Test: `?set=hob&intro`, `?set=hob&egg=fireflies` (or ember, glint, map,
     door, coins); in dev, `window.__hobEgg('map')`.
+  - Marvel Super Heroes (src/ui/extras/msh.ts, src/styles/msh.css; lazy chunk with
+    the theme). The look is scoped to `html[data-set="msh"]` and to the nav, page,
+    footer and the two corner chips (never to html alone, so the rifts and the
+    officer panel are untouched): each section is a printed panel (paper gutter, ink
+    border, halftone dots that fade toward one corner, drawn on the ::before only,
+    so no stacking context), headings get a hard offset shadow, labels become
+    yellow caption boxes, buttons are thick-lined with a hard shadow that presses
+    in steps, cards get an ink outline, a dot screen on the art and pink and cyan
+    edges printed slightly out of register. `--edge` and `--dot` are the ink line
+    and dot color (dark on paper, gold and paper on dark sections). The table
+    section paints its own dark background with a shorthand, so msh.css gives it
+    its color back. Small motions use steps() ("on twos", the way comics-on-screen
+    move). The pink and cyan plate inks are fixed colors on purpose.
+  - The opening (about 4.2 s): a comic cover between cinema bars pushes in
+    slowly; the cover turns like a page (CSS 3D, hinged on its left edge) to a
+    spread of three panels; a flash of light; the view falls into the page, the
+    theme changes under the light, and the page is the comic. The cover's title and
+    nights come from club.json as text (never markup). Driven by the zoom's
+    animationend with a 7 s safety skip; a press or any key skips it. Under reduced
+    motion there is no opening.
+  - The hammer: our own plain hammer hangs from a strap on the pointer and swings
+    behind it (a small spring in a requestAnimationFrame loop that stops when
+    everything is still). A press pops a starburst. Mouse or pen only, never touch,
+    never under reduced motion, hidden during the shuffle and while an officer is
+    editing. It ignores the pointer. Started with the eggs, so it follows the same
+    reduced-motion rule.
+  - Eggs (every 20 s, see Egg timing): a sound-effect burst ("POW!"), speed lines
+    with the silhouette and a card that shudders, a yellow narrator caption with a
+    Magic joke, and a card reprinted as a halftone "VARIANT". Hidden: the Konami
+    code is a team-up (a burst, every card on screen hops); the club mark pressed
+    three times shows "Every hero has an origin story. Ours is a {first night's
+    day} at {its venue}." (built from club.json, set as text).
+  - Test: `?set=msh&intro`, `?set=msh&egg=pow` (or streak, caption, variant,
+    teamup, origin); in dev, `window.__mshEgg('pow')`.
   - Returning visitors with a saved theme see the club colors for a moment
     before the theme loads (it loads after the page).
 - design/ - concept board, approved mockup, logo sources. Reference only.
@@ -608,7 +653,8 @@ Bright and collectible. The card is the interface.
   to play a theme's opening on load, `?set=trk&egg=warp` (or redalert, beam,
   vulcan) to see an Easter egg 1.5 s after the page loads, and for Reality
   Fracture `?set=fra&egg=rift` (or jace, alt, mirror), and for The Hobbit
-  `?set=hob&egg=fireflies` (or ember, glint, map, door, coins).
+  `?set=hob&egg=fireflies` (or ember, glint, map, door, coins), and for Marvel
+  Super Heroes `?set=msh&egg=pow` (or streak, caption, variant, teamup, origin).
 - Card links and buttons take their accessible name from their visible
   text. Extra words for screen readers go in the `label` option, which adds
   hidden text; do not use aria-label on cards.

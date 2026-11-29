@@ -1,0 +1,173 @@
+/* Marvel Super Heroes: a printed comic-book look (not only new colors), a
+   cover-to-page opening, and a few comic-sound eggs. Loaded only together with
+   the Marvel Super Heroes theme (see src/ui/extras/msh.ts).
+
+   Everything here is generic comic-book language (halftone dots, panel borders,
+   caption boxes, sound-effect bursts, speed lines) and our own drawings: a
+   nameless caped silhouette, a skyline, a card, a plain hammer. No names, logos,
+   symbols, costumes, fonts or art from Marvel or any of its characters. The two
+   print-plate inks (pink and cyan) are fixed colors on purpose: they stand for
+   the offset printing of a comic, not for a brand color.
+
+   The look is scoped to `html[data-set="msh"]` and to the nav, the page, the
+   footer and the two HUD chips, so the Reality Fracture rifts and the officer
+   panel are untouched. Layering rules kept: no transform, opacity, filter,
+   clip-path or z-index on .sec or .hero; only their ::before backgrounds are
+   painted on. Decorative layers are aria-hidden and ignore the pointer.
+
+   Motion "on twos": comics-on-screen move in steps, not smoothly, so small
+   motions here use steps() timing. */
+
+/* ---- The comic look ------------------------------------------------------------- */
+/* --edge is the ink line of the page: dark on paper, gold on the dark sections. */
+html[data-set="msh"] :is(main, .nav, .foot, .phases, .tally) { --edge: var(--ink); --dot: var(--ink); }
+html[data-set="msh"] :is(.dark, .violet, .foot, .tablesec) { --edge: var(--gold); --dot: var(--paper); }
+/* The table section paints its own dark background with a shorthand, so give it its color back under the dots. */
+html[data-set="msh"] .tablesec { --sec-bg: var(--espresso); }
+html[data-set="msh"] .tablesec::before { background-color: var(--espresso); }
+
+/* Each section is a printed panel: a paper gutter, an ink border, and halftone
+   dots that fade out toward one corner like shading. */
+html[data-set="msh"] :is(main > section, .foot)::before {
+  background-image:
+    linear-gradient(115deg, transparent 22%, var(--sec-bg, var(--paper)) 80%),
+    radial-gradient(circle, color-mix(in srgb, var(--dot) 17%, transparent) 1.7px, transparent 2.1px),
+    radial-gradient(circle, color-mix(in srgb, var(--purple) 15%, transparent) 1.7px, transparent 2.1px);
+  background-size: 100% 100%, 9px 9px, 9px 9px;
+  background-position: 0 0, 0 0, 4.5px 4.5px;
+  box-shadow: inset 0 0 0 8px var(--paper), inset 0 0 0 12px var(--ink);
+}
+html[data-set="msh"] main > section:nth-of-type(even)::before { background-image:
+    linear-gradient(245deg, transparent 22%, var(--sec-bg, var(--paper)) 80%),
+    radial-gradient(circle, color-mix(in srgb, var(--dot) 17%, transparent) 1.7px, transparent 2.1px),
+    radial-gradient(circle, color-mix(in srgb, var(--purple) 15%, transparent) 1.7px, transparent 2.1px); }
+
+/* Newsprint: a very faint dot screen over the whole page. */
+html[data-set="msh"] #themeFx { background: radial-gradient(color-mix(in srgb, var(--ink) 8%, transparent) 1px, transparent 1.5px) 0 0 / 7px 7px; }
+
+/* Titles: a hard offset in the accent, the way a comic title is printed. */
+html[data-set="msh"] main :is(h1, h2) { text-shadow: .045em .05em 0 var(--gold); }
+html[data-set="msh"] :is(.dark, .violet) h2 em { text-shadow: .045em .05em 0 var(--ink); }
+
+/* Small labels become yellow caption boxes. */
+html[data-set="msh"] main .label { display: inline-block; width: fit-content; align-self: flex-start; padding: 5px 10px 4px; background: var(--gold); color: var(--ink) !important; border: 2px solid var(--ink); box-shadow: 3px 3px 0 var(--ink); }
+
+/* Buttons are thick-lined with a hard shadow; they press down on hover, in steps. */
+html[data-set="msh"] :is(main, .nav, .foot) .btn { border: 3px solid var(--edge); border-radius: 4px; box-shadow: 4px 4px 0 var(--edge); transition: translate .12s steps(2, end), box-shadow .12s steps(2, end); }
+html[data-set="msh"] :is(main, .nav, .foot) .btn:is(:hover, :focus-visible) { translate: 2px 2px; box-shadow: 2px 2px 0 var(--edge); filter: none; }
+html[data-set="msh"] :is(main, .nav, .foot) .btn-line { border-color: currentColor; box-shadow: 4px 4px 0 currentColor; }
+html[data-set="msh"] .nav { border-bottom: 4px solid var(--ink); }
+
+/* Cards: an ink outline with a hard offset shadow, a screen of dots shading the
+   art, and the art's edges printed slightly out of register (pink and cyan). */
+html[data-set="msh"] main .face { box-shadow: 0 0 0 .7cqw var(--edge), 2.2cqw 2.6cqw 0 .7cqw var(--edge); }
+html[data-set="msh"] main .c-art { position: relative; }
+html[data-set="msh"] main .c-art::after { content: ""; position: absolute; inset: 0; border-radius: inherit; pointer-events: none; mix-blend-mode: multiply;
+  background: radial-gradient(circle, rgba(20, 8, 8, .55) 0.9px, transparent 1.3px) 0 0 / 5px 5px;
+  -webkit-mask-image: linear-gradient(160deg, transparent 32%, #000 100%); mask-image: linear-gradient(160deg, transparent 32%, #000 100%); }
+html[data-set="msh"] main .c-art > img { filter: drop-shadow(.7cqw 0 0 rgba(255, 45, 122, .34)) drop-shadow(-.7cqw 0 0 rgba(30, 195, 255, .34)); }
+
+/* The two chips in the corners become caption boxes. */
+html[data-set="msh"] :is(.phases, .tally) { background: var(--gold); color: var(--ink); border-radius: 0; box-shadow: 3px 3px 0 var(--ink), 0 0 0 2px var(--ink); }
+html[data-set="msh"] .phases b, html[data-set="msh"] .tally b { color: var(--ink); }
+html[data-set="msh"] .phases .ph-turn { color: color-mix(in srgb, var(--ink) 70%, transparent); }
+html[data-set="msh"] .ph-track i { border-radius: 0; background: color-mix(in srgb, var(--ink) 25%, transparent); box-shadow: none; }
+html[data-set="msh"] .ph-track i.done { background: var(--ink); }
+html[data-set="msh"] .ph-track i.now { background: var(--purple); box-shadow: 0 0 0 1px var(--ink); }
+html[data-set="msh"] .phases.flip b { animation-timing-function: steps(3, end); }
+
+/* ---- The opening: a comic cover, a page turn, a flash, and we are inside ---------- */
+.msh-intro { position: fixed; inset: 0; z-index: 120; overflow: hidden; cursor: pointer; background: radial-gradient(120% 90% at 50% 45%, #2a0d0d 0%, #0a0405 70%); animation: msh-in .35s ease-out both; }
+.msh-intro.is-out { animation: msh-out .6s ease-in both; pointer-events: none; }
+@keyframes msh-in { from { opacity: 0; } }
+@keyframes msh-out { to { opacity: 0; } }
+/* Cinema bars slide in, so it reads as a film. */
+.msh-intro::before, .msh-intro::after { content: ""; position: absolute; left: 0; right: 0; height: 9vh; background: #000; z-index: 3; animation: msh-bar .6s cubic-bezier(.2, .7, .2, 1) both; }
+.msh-intro::before { top: 0; --from: -100%; }
+.msh-intro::after { bottom: 0; --from: 100%; }
+@keyframes msh-bar { from { transform: translateY(var(--from)); } }
+
+/* The dolly: a slow push toward the book, then the big move into the page. */
+.msh-dolly { position: absolute; inset: 0; display: grid; place-items: center; transform-origin: 50% 52%; animation: msh-push 2.3s ease-out both, msh-zoom .9s cubic-bezier(.7, 0, .9, .4) 2.35s both; }
+@keyframes msh-push { from { transform: scale(.96); } to { transform: scale(1.06); } }
+@keyframes msh-zoom { from { transform: scale(1.06); } to { transform: scale(16); } }
+
+.msh-book { --h: min(76svh, 126vw); position: relative; height: var(--h); width: calc(var(--h) * 2 / 3); perspective: 1700px; animation: msh-rise .8s cubic-bezier(.2, .7, .2, 1) .15s both; filter: drop-shadow(0 26px 40px rgba(0, 0, 0, .6)); }
+@keyframes msh-rise { from { opacity: 0; transform: translateY(34px) rotateX(12deg) scale(.9); } }
+
+/* Page two: the comic strip we turn to. */
+.msh-page { position: absolute; inset: 0; background: #f6ecd6; overflow: hidden; }
+.msh-page svg, .msh-front svg { display: block; width: 100%; height: 100%; }
+.msh-page::after { content: ""; position: absolute; inset: 0; background: linear-gradient(90deg, rgba(0, 0, 0, .55), rgba(0, 0, 0, 0) 55%); opacity: 0; animation: msh-shade .9s ease-in-out 1.4s both; }
+@keyframes msh-shade { 0% { opacity: 0; } 40% { opacity: 1; } 100% { opacity: 0; } }
+.msh-pn { transform-box: fill-box; transform-origin: 50% 50%; animation: msh-panel .45s steps(4, end) calc(1.75s + var(--i) * .13s) both; }
+@keyframes msh-panel { from { opacity: 0; transform: scale(.82) rotate(-1.5deg); } }
+
+/* The cover, hinged on its left edge. Front and back are one two-sided sheet. */
+.msh-cover { position: absolute; inset: 0; transform-origin: 0 50%; transform-style: preserve-3d; animation: msh-turn 1s cubic-bezier(.55, 0, .25, 1) 1.4s both; }
+@keyframes msh-turn { from { transform: rotateY(0deg); } to { transform: rotateY(-178deg); } }
+.msh-front, .msh-back { position: absolute; inset: 0; backface-visibility: hidden; -webkit-backface-visibility: hidden; overflow: hidden; }
+.msh-front { background: #8f1a14; }
+.msh-back { transform: rotateY(180deg); background: #efe2c4 radial-gradient(circle, rgba(60, 20, 20, .18) 1.2px, transparent 1.6px) 0 0 / 8px 8px; }
+
+/* Cover text. Sizes follow the book's height, so it scales on every screen. */
+.msh-front > span, .msh-front > b { position: absolute; font-family: var(--f-d); text-transform: uppercase; color: #1b0a0a; line-height: 1; }
+.msh-issue { left: 5%; top: 3.4%; padding: .9% 3%; background: #ffc531; border: calc(var(--h) * .005) solid #1b0a0a; font-size: calc(var(--h) * .036); letter-spacing: .06em; box-shadow: calc(var(--h) * .008) calc(var(--h) * .008) 0 #1b0a0a; }
+.msh-free { right: 5%; top: 3.4%; padding: 1.6% 3.2%; background: #fff3c4; border: calc(var(--h) * .005) solid #1b0a0a; border-radius: 50%; font-size: calc(var(--h) * .03); transform: rotate(8deg); }
+.msh-front > b { left: 0; right: 0; top: 14%; text-align: center; font-weight: 400; font-size: calc(var(--h) * .125); letter-spacing: .01em; color: #ffc531; text-shadow: calc(var(--h) * .008) calc(var(--h) * .01) 0 #1b0a0a, 0 0 0 #000; -webkit-text-stroke: calc(var(--h) * .004) #1b0a0a; transform: rotate(-4deg); white-space: nowrap; }
+.msh-tag { left: 0; right: 0; top: 31%; text-align: center; font-size: calc(var(--h) * .034); letter-spacing: .08em; color: #fff3c4 !important; text-shadow: calc(var(--h) * .004) calc(var(--h) * .005) 0 #1b0a0a; }
+.msh-when { left: 5%; right: 5%; bottom: 3%; padding: 1.4% 2%; background: #ffc531; border: calc(var(--h) * .005) solid #1b0a0a; font-size: calc(var(--h) * .026); letter-spacing: .06em; text-align: center; }
+
+/* The flash of light. A soft one as the page turns, then the flood that covers the move into the page. */
+.msh-flash { position: absolute; inset: 0; z-index: 2; opacity: 0; pointer-events: none; background: radial-gradient(circle at 50% 50%, #fff 0%, #fff3c4 34%, #ffc531 70%, rgba(255, 197, 49, 0) 100%); animation: msh-flash 3.4s linear both; }
+@keyframes msh-flash { 0%, 52% { opacity: 0; } 59% { opacity: .9; } 68% { opacity: .12; } 88% { opacity: .12; } 95%, 100% { opacity: 1; } }
+
+@media (max-width: 700px) { .msh-intro::before, .msh-intro::after { height: 6vh; } }
+
+/* ---- The hammer that follows the pointer -------------------------------------- */
+/* Our own plain hammer, hung from its strap on the pointer so it swings behind it. */
+.msh-hammer { position: fixed; left: 0; top: 0; z-index: 130; width: 46px; height: 78px; margin: 0; pointer-events: none; opacity: 0; transform-origin: 23px 5.5px; will-change: transform; transition: opacity .2s; }
+.msh-hammer.on { opacity: 1; }
+.msh-hammer svg { display: block; width: 100%; height: 100%; overflow: visible; filter: drop-shadow(2px 3px 0 rgba(0, 0, 0, .35)); }
+.msh-hammer.hot svg { filter: drop-shadow(0 0 6px #ffe36a) drop-shadow(2px 3px 0 rgba(0, 0, 0, .35)); }
+html.cutscene .msh-hammer, body:has(.adm-bar) .msh-hammer { visibility: hidden; }
+
+/* A starburst where you press. */
+.msh-spark { position: fixed; z-index: 129; width: 70px; aspect-ratio: 1; margin: -35px 0 0 -35px; pointer-events: none; animation: msh-spark .38s steps(4, end) both; }
+.msh-spark svg { display: block; width: 100%; height: 100%; }
+@keyframes msh-spark { 0% { transform: scale(.2) rotate(0); opacity: 1; } 60% { transform: scale(1) rotate(14deg); opacity: 1; } 100% { transform: scale(1.15) rotate(18deg); opacity: 0; } }
+
+/* ---- Eggs ---------------------------------------------------------------------- */
+/* A sound-effect burst somewhere on the screen. */
+.msh-pow { position: fixed; z-index: 110; left: var(--x); top: var(--y); width: clamp(150px, 22vw, 260px); aspect-ratio: 1; margin: calc(clamp(150px, 22vw, 260px) / -2) 0 0 calc(clamp(150px, 22vw, 260px) / -2); pointer-events: none; rotate: var(--r); animation: msh-pop 2s steps(8, end) both; }
+.msh-pow svg { display: block; width: 100%; height: 100%; overflow: visible; }
+@keyframes msh-pop { 0% { opacity: 0; scale: .2; } 12% { opacity: 1; scale: 1.18; } 22%, 78% { opacity: 1; scale: 1; } 100% { opacity: 0; scale: 1.1; } }
+
+/* Speed lines sweep across, with a nameless silhouette at the head of them. */
+.msh-speed { position: fixed; inset: 0; z-index: 110; pointer-events: none; overflow: hidden; }
+.msh-speed i { position: absolute; left: 0; top: var(--y); width: var(--w); height: 3px; background: linear-gradient(90deg, transparent, var(--c)); border-radius: 2px; animation: msh-whoosh 1.1s linear var(--d) both; }
+.msh-speed .msh-flyer { position: absolute; left: 0; top: var(--fy); width: clamp(90px, 12vw, 150px); aspect-ratio: 1; animation: msh-whoosh 1.1s linear .35s both; }
+.msh-speed .msh-flyer svg { display: block; width: 100%; height: 100%; overflow: visible; }
+@keyframes msh-whoosh { from { transform: translateX(-30vw); opacity: 0; } 12% { opacity: 1; } 88% { opacity: 1; } to { transform: translateX(112vw); opacity: 0; } }
+.card.msh-shake .face { animation: msh-shake .5s steps(6, end) .7s both; }
+@keyframes msh-shake { 0%, 100% { translate: 0 0; } 20% { translate: -4px 2px; } 40% { translate: 4px -2px; } 60% { translate: -3px -2px; } 80% { translate: 3px 2px; } }
+
+/* A caption box slides in, like a narrator. */
+.msh-cap { position: fixed; z-index: 110; left: 3vw; bottom: 16vh; max-width: min(520px, 90vw); padding: 12px 16px 11px; background: #ffc531; color: #1b0a0a; border: 3px solid #1b0a0a; box-shadow: 5px 5px 0 #1b0a0a; font: 800 clamp(14px, 1.5vw, 18px) / 1.2 var(--f-t); letter-spacing: .02em; text-transform: uppercase; pointer-events: none; animation: msh-cap 4s steps(10, end) both; }
+@keyframes msh-cap { 0% { transform: translateX(-110%); } 10%, 88% { transform: none; } 100% { transform: translateX(-120%); } }
+
+/* A variant cover: a card on screen is reprinted in halftone, with a ribbon. */
+.card.msh-variant .face::after { content: ""; position: absolute; inset: 0; z-index: 2; pointer-events: none; mix-blend-mode: multiply; animation: msh-var 3.2s steps(8, end) both;
+  background: radial-gradient(circle, rgba(255, 45, 122, .7) 1.6px, transparent 2px) 0 0 / 7px 7px, radial-gradient(circle, rgba(30, 195, 255, .7) 1.6px, transparent 2px) 3.5px 3.5px / 7px 7px; }
+.card.msh-variant .face::before { content: "VARIANT"; position: absolute; left: -12%; top: 14%; width: 70%; z-index: 3; pointer-events: none; padding: 1.6cqw 0; text-align: center; transform: rotate(-32deg); background: #ffc531; color: #1b0a0a; border: .6cqw solid #1b0a0a; font: 400 6cqw / 1 var(--f-d); letter-spacing: .08em; animation: msh-var 3.2s steps(8, end) both; }
+@keyframes msh-var { 0% { opacity: 0; } 10%, 85% { opacity: 1; } 100% { opacity: 0; } }
+
+/* Hidden: a team-up. A burst of text, and every card on screen hops, one after another. */
+.msh-team { position: fixed; inset: 0; z-index: 110; pointer-events: none; display: grid; place-items: center; animation: msh-pop 2.4s steps(10, end) both; }
+.msh-team span { font: 400 clamp(60px, 14vw, 180px) / 1 var(--f-d); text-transform: uppercase; color: #ffc531; -webkit-text-stroke: 3px #1b0a0a; text-shadow: 6px 7px 0 #1b0a0a; rotate: -5deg; }
+.card.msh-hop .face { animation: msh-hop .6s steps(6, end) calc(var(--i) * 90ms) both; }
+@keyframes msh-hop { 0%, 100% { translate: 0 0; } 40% { translate: 0 -5cqw; } 70% { translate: 0 -1.5cqw; } }
+
+@media (prefers-reduced-motion: reduce) {
+  .msh-intro, .msh-egg, .msh-hammer, .msh-spark { display: none; }
+}
