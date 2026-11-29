@@ -16,6 +16,39 @@ decided, what is next.
   players understand the references. Not started; a proposal is awaiting the
   club's choices.
 
+## 2026-11-29 (Sun) - Ninja Turtles opening reworked: a rat's-eye view of shadows on a wall
+
+The club sent a frame from the cartoon and asked for the opening to use that kind of
+viewpoint: the camera low in the bottom-right corner, like a tiny rat looking up at a
+shadow in the top-left. The frame was a reference for the angle only; nothing from it
+is copied. Committed locally on top of the unpushed theme commit; nothing is pushed.
+
+**Done**
+- New shot: a cold blue brick wall seen from the floor. Its mortar lines, a pipe along
+  it and the ledge's lip all run to a vanishing point far off to the left, so the wall
+  towers over the camera; a pipe right in front of the camera is out of focus. The
+  ledge's lip hides the turtles: only shadows show.
+- The story in shadow: a drum's shadow tips over, glowing ooze pours and splits into
+  four streams that land behind the lip, green light floods up the wall from the
+  splash, four tiny turtle shadows shake, then stretch up the wall into four big
+  shapes leaning toward the top left while the camera tilts up after them. Then the
+  light floods the screen and the theme changes, as before.
+- The grown shapes are now our own mutant turtles, each with a sewer prop (a
+  skateboard, a pipe wrench, a plunger, a pizza box), with no masks, headbands or
+  ninja weapons. The first version's four weapons and headbands together read as the
+  show's four characters, so they were replaced before anything was pushed.
+
+**Checked** (dev build, headless Chrome)
+- Type-check passes. Frames frozen at 0.8, 1.5, 1.7, 1.9, 2.3, 2.4 and 3.3 s at 1280
+  wide, and at 1.7 and 3.3 s at phone width (the phone row was tightened once so no
+  shadow is cut off; the rightmost prop still touches the edge).
+- Behavior unchanged: cover 0.25 s after the pick, theme at about 4.6 s, gone at about
+  5.2 s; a press skips in about 0.6 s; the pizza box spins; the shuffle still works;
+  leaving the theme removes the box; reduced motion shows nothing. No page errors.
+
+**Not verified**
+- Real-time smoothness, Safari, Firefox, a real phone.
+
 ## 2026-11-29 (Sun) - Teenage Mutant Ninja Turtles: ooze opening, sewer look, pizza box
 
 Next theme in reverse date order. The club asked for a cinematic opening where
@@ -44,10 +77,10 @@ pushed.
   from the club's first night).
 
 **Club decision to confirm**
-- The turtles are our own generic silhouettes (shell, knotted headband, a weapon; no
-  faces, mask colors, names or the show's designs), not the official character art,
-  which belongs to Paramount and Nickelodeon. Same line as the Enterprise and Thor's
-  hammer. The club did not answer the earlier questions about a pointer follower or
+- The turtles were generic silhouettes (shell, knotted headband, a weapon each). They
+  were replaced the same day by our own mutant turtles with sewer props (see the entry
+  above), because the four weapons and headbands together read as the show's four
+  characters, which belong to Paramount and Nickelodeon. The club did not answer the earlier questions about a pointer follower or
   a catchphrase, so none was added and no "Cowabunga".
 
 **Checked** (dev build, headless Chrome)

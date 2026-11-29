@@ -140,12 +140,15 @@ obvious placeholders and list them under "Content still owed" below.
   Marvel's permission first. The set name appears as plain text in the picker.
   Teenage Mutant Ninja Turtles (club's request, 2026-11-29) is Paramount and
   Nickelodeon's property, which the Fan Content Policy does not cover. The club
-  asked for an opening where ooze falls on four turtles and their SHADOWS grow
-  into the teenage mutant ninja turtles, backlit. They are drawn as our own
-  generic black silhouettes (a round shell, a knotted headband, a stance and a
-  weapon each: staff, two short blades, a long blade, a chain of two sticks), with
-  no faces, mask colors, names, logos or the show's character designs, and never
-  labeled. The real designs would need Paramount's permission. The pizza box,
+  asked for an opening where ooze falls on four turtles and only their SHADOWS
+  are seen growing up. Reworked the same day to a low camera looking up at the
+  shadows on a brick wall; the club sent a frame from the cartoon as a reference
+  for that viewpoint only, and nothing from it is copied. The grown shapes are OUR
+  OWN mutant turtles, not the show's four: a round shell, a turtle head and a
+  sewer prop each (a skateboard, a pipe wrench, a plunger, a pizza box). No masks or
+  headbands, none of the four signature ninja weapons, no names, logos or the
+  show's designs, never labeled. The show's characters would need Paramount's
+  permission. The pizza box,
   manhole cover, throwing star, drum and pipes are our own drawings too. The
   officer cards (while this set is picked) show the set's real commanders through
   Scryfall by the 2026-11-29 decision above.
@@ -599,15 +602,19 @@ Bright and collectible. The card is the interface.
     bar, labels become torn tape, buttons are fat and press down, cards are in a
     cardboard frame. The set's ambient rain streaks are hidden (`#themeFx::before`).
     Pipes slim down on phones so they never touch the text.
-  - The opening (about 5 s, skippable): a sewer tunnel lit from behind (our own SVG
-    scene, 1600 x 900, `xMidYMax slice`; portrait screens get a tighter row of
-    turtles and viewBox). A drum tips and pours glowing ooze that splits into four
-    streams onto four tiny turtles; a flash; they shake, vanish, and four black
-    teenage shapes shoot up with a rim of backlight (each silhouette is drawn twice
-    with <use>: a fat light copy, then a dark one on top, so only the outline glows);
-    the light floods the screen, the theme changes under it, and the page is the
-    sewer. Driven by the flood's animationend with an 8 s safety skip; a press or any
-    key skips it. Skipped under reduced motion.
+  - The opening (about 5 s, skippable): a rat's-eye shot from low in the
+    bottom-right corner, looking up and left along a cold blue brick wall (our own
+    SVG scene, 1600 x 900, `xMidYMax slice`). The wall's mortar lines, a wall pipe
+    and the ledge's lip all run to one vanishing point far off to the left and low,
+    so the wall towers over the camera; the near lip hides the turtles, and a pipe
+    right in front of the camera is out of focus (blur). Only shadows show: a drum's
+    shadow tips over, glowing ooze pours down, splits into four and lands behind the
+    lip; green light floods up the wall (a screen-blended wash); four tiny turtle
+    shadows shake, then stretch up the wall into four big mutant shapes that lean
+    toward the top left, while the camera tilts up after them. The light floods the
+    screen and the theme changes under it. Portrait screens get a tighter row and
+    viewBox. Driven by the flood's animationend with an 8 s safety skip; a press or
+    any key skips it. Skipped under reduced motion.
   - The pizza box: a spinning CSS 3D box (six faces, one lid drawing) fixed in the
     corner where the 3D deck rests. While it is on, `fx.restingHidden` is true and
     the deck's group is hidden at rest (`DeckFx.setRestingHidden`, applied again when

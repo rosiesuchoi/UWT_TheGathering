@@ -83,25 +83,28 @@ html[data-set="tmt"] :is(.phases, .tally) { box-shadow: 0 0 0 2px #43c926; }
 .tmt-intro::after { bottom: 0; --from: 100%; }
 @keyframes tmt-bar { from { transform: translateY(var(--from)); } }
 
-.tmt-dolly { position: absolute; inset: 0; transform-origin: 50% 78%; animation: tmt-push 4.3s ease-in-out both; }
-@keyframes tmt-push { from { transform: scale(1); } to { transform: scale(1.1); } }
+/* The camera sits low in the bottom-right corner and tilts up after the shadows. */
+.tmt-dolly { position: absolute; inset: 0; transform-origin: 72% 88%; animation: tmt-push 4.4s ease-in-out both; }
+@keyframes tmt-push { from { transform: translate(0, -2%) scale(1.03) rotate(.6deg); } to { transform: translate(-1%, 4%) scale(1.13) rotate(-1.4deg); } }
 .tmt-svg { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
-.tmt-baby, .tmt-splash, .tmt-stream, .tmt-glow { transform-box: fill-box; }
+.tmt-baby, .tmt-splash, .tmt-stream { transform-box: fill-box; }
 .tmt-teen, .tmt-drum { transform-box: view-box; }
 
-/* The silhouettes: a rim of backlight, then black. */
-.tmt-rim { fill: #c4ff7a; stroke: #c4ff7a; stroke-width: 5; stroke-linejoin: round; stroke-linecap: round; opacity: .85; }
-.tmt-sil { fill: #020a05; stroke: #020a05; stroke-width: .5; stroke-linejoin: round; }
-.tmt-sil[href="#tmtT3"], .tmt-rim[href="#tmtT3"] { stroke-linecap: round; }
+/* Only shadows: soft-edged, nearly black, on the lit wall. */
+.tmt-shade { fill: #01040b; stroke: #01040b; stroke-width: 1; stroke-linejoin: round; }
+.tmt-shadows { filter: blur(1.4px); opacity: .9; }
 
-/* The light at the end of the tunnel brightens when the ooze lands. */
-.tmt-glow { animation: tmt-glow 4.3s ease-in-out both; transform-origin: 50% 50%; }
-.tmt-glow2 { animation: tmt-glow 4.3s ease-in-out both; }
-@keyframes tmt-glow { 0% { opacity: .35; } 34% { opacity: .5; } 40% { opacity: 1; } 100% { opacity: 1; } }
+/* Green light rises up the wall from the splash, and the ledge's lip catches it.
+   It wavers a little, never faster than a few changes a second. */
+.tmt-wash { mix-blend-mode: screen; opacity: 0; animation: tmt-wash 4.4s linear both; }
+.tmt-lipglow { opacity: 0; animation: tmt-wash 4.4s linear both; }
+@keyframes tmt-wash { 0%, 36% { opacity: 0; } 46% { opacity: .95; } 66% { opacity: .82; } 70% { opacity: 1; } 75% { opacity: .86; } 82%, 100% { opacity: .96; } }
+/* The pipe right in front of the camera is out of focus. */
+.tmt-fore { filter: blur(3px); }
 
 /* The drum tips, the ooze pours, splits into four, and falls. */
 .tmt-drum { transform-origin: 0 0; animation: tmt-tip .75s cubic-bezier(.4, 0, .2, 1) .45s both; }
-@keyframes tmt-tip { from { transform: rotate(-26deg); } to { transform: rotate(35deg); } }
+@keyframes tmt-tip { from { transform: rotate(-18deg); } to { transform: rotate(42deg); } }
 .tmt-stream { transform-origin: 50% 0; opacity: 0; }
 .tmt-main { animation: tmt-pour .45s ease-in .95s forwards, tmt-stop .35s linear 2.25s forwards; }
 .tmt-split { animation: tmt-pour .45s ease-in 1.25s forwards, tmt-stop .35s linear 2.25s forwards; }
@@ -114,7 +117,7 @@ html[data-set="tmt"] :is(.phases, .tally) { box-shadow: 0 0 0 2px #43c926; }
 /* Impact: a splash on each turtle, a flash of green-white light. */
 .tmt-splash { transform-origin: 50% 100%; opacity: 0; animation: tmt-splash .7s ease-out 1.62s both; }
 @keyframes tmt-splash { 0% { opacity: 0; transform: scale(.2); } 25% { opacity: .95; transform: scale(1); } 100% { opacity: 0; transform: scale(1.5); } }
-.tmt-flash { position: absolute; inset: 0; z-index: 2; opacity: 0; pointer-events: none; background: radial-gradient(circle at 50% 74%, #f4ffd0 0%, #9cff55 38%, rgba(124, 255, 60, 0) 78%); animation: tmt-flashpulse .55s ease-out 1.62s both; }
+.tmt-flash { position: absolute; inset: 0; z-index: 2; opacity: 0; pointer-events: none; background: radial-gradient(circle at 32% 76%, #f4ffd0 0%, #9cff55 38%, rgba(124, 255, 60, 0) 78%); animation: tmt-flashpulse .55s ease-out 1.62s both; }
 @keyframes tmt-flashpulse { 0% { opacity: 0; } 25% { opacity: .85; } 100% { opacity: 0; } }
 
 /* The four little shapes shake as the ooze soaks in, then vanish... */
@@ -122,8 +125,9 @@ html[data-set="tmt"] :is(.phases, .tally) { box-shadow: 0 0 0 2px #43c926; }
 @keyframes tmt-shake { 0%, 100% { transform: translate(0, 0) scale(1); } 20% { transform: translate(-3px, 0) scale(1.1); } 40% { transform: translate(3px, -2px) scale(1.25); } 60% { transform: translate(-3px, 0) scale(1.4); } 80% { transform: translate(3px, -2px) scale(1.6); } }
 @keyframes tmt-gone { to { opacity: 0; transform: scale(1.8); } }
 /* ...and four teenage shadows shoot up in their place, one after another. */
-.tmt-teen { transform-origin: 0 0; opacity: 0; animation: tmt-grow .6s cubic-bezier(.2, 1.5, .4, 1) calc(2.05s + var(--i) * .14s) both; }
-@keyframes tmt-grow { 0% { opacity: 0; transform: scale(.12); } 12% { opacity: 1; } 100% { opacity: 1; transform: scale(1); } }
+.tmt-teen { transform-origin: 0 0; opacity: 0; animation: tmt-grow .7s cubic-bezier(.25, .9, .35, 1) calc(2.05s + var(--i) * .14s) both; }
+/* A shadow thrown from a low light stretches up the wall as it grows, then settles. */
+@keyframes tmt-grow { 0% { opacity: 0; transform: scale(.14); } 10% { opacity: 1; } 65% { transform: scale(1.04, 1.16); } 100% { opacity: 1; transform: scale(1); } }
 
 /* The light floods the screen; the page changes under it. */
 .tmt-flood { position: absolute; inset: 0; z-index: 2; opacity: 0; pointer-events: none; background: radial-gradient(circle at 50% 60%, #fbffe0 0%, #c8ff8a 40%, #7cff3c 100%); animation: tmt-flood .6s ease-in 3.75s both; }
