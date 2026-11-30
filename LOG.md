@@ -3,7 +3,7 @@
 Newest entry first. One entry per working session: what was done, what was
 decided, what is next.
 
-## 2026-11-29 (Sun) - Session summary: what we planned, asked for, decided and dropped
+## Session summary: what we planned, asked for, decided and dropped
 
 A long working session (Week 8 of 10). The detailed entries below, one per piece of
 work, say exactly what was built and checked. This entry is the overview the
@@ -40,7 +40,7 @@ decided, and what we abandoned.
 **Decided**
 - Eggs run on one shared 20-second beat for every theme (one constant).
 - Crossover (Universes Beyond) card art may now show on officer cards while a
-  visitor has that set picked. This reverses the 2026-11-21 rule that left it out:
+  visitor has that set picked. This reverses the earlier rule that left it out:
   that art belongs to other companies and the Fan Content Policy does not cover it.
   The club chose the risk; a footer notice now says so whenever such a set is shown.
 - Where a request would copy another company's design, we drew our own instead and
@@ -75,10 +75,9 @@ decided, and what we abandoned.
 - Required pieces: a plan broken into phases (CLAUDE.md, "How we work"), the
   CLAUDE.md itself, this log, and the deployed site at
   https://rosiesuchoi.github.io/UWT_TheGathering/ are all in place.
-- Still to do before the due date (Sun Dec 13): prepare for the final show and tell
-  on Mon Dec 7; fill in the Artifact 5 portfolio card (title, link, a short
+- Still to do before the due date: prepare for the final show and tell; fill in the Artifact 5 portfolio card (title, link, a short
   reflection); submit the portfolio link on Canvas.
-- The phase list in CLAUDE.md still marks the three 2026-11-21 integrations as
+- The phase list in CLAUDE.md still marks the three integrations (Scryfall art, Watch, set themes) as
   "awaiting approval", though all three were approved and pushed. It should be
   brought up to date.
 - Open questions for the club are listed under "Content still owed" in CLAUDE.md
@@ -89,7 +88,7 @@ decided, and what we abandoned.
   Spider-Man, Final Fantasy and the rest. Or stop adding themes and polish for the
   show and tell.
 
-## 2026-11-29 (Sun) - Ninja Turtles opening: droplets, all four shadows, real figures
+## Ninja Turtles opening: droplets, all four shadows, real figures
 
 The club kept the rat's-eye viewpoint and asked for three fixes. Committed locally;
 nothing is pushed.
@@ -119,7 +118,7 @@ nothing is pushed.
 **Not verified**
 - Real-time smoothness of 36 falling drops with a glow filter on a slow phone.
 
-## 2026-11-29 (Sun) - Ninja Turtles opening reworked: a rat's-eye view of shadows on a wall
+## Ninja Turtles opening reworked: a rat's-eye view of shadows on a wall
 
 The club sent a frame from the cartoon and asked for the opening to use that kind of
 viewpoint: the camera low in the bottom-right corner, like a tiny rat looking up at a
@@ -152,7 +151,7 @@ is copied. Committed locally on top of the unpushed theme commit; nothing is pus
 **Not verified**
 - Real-time smoothness, Safari, Firefox, a real phone.
 
-## 2026-11-29 (Sun) - Teenage Mutant Ninja Turtles: ooze opening, sewer look, pizza box
+## Teenage Mutant Ninja Turtles: ooze opening, sewer look, pizza box
 
 Next theme in reverse date order. The club asked for a cinematic opening where
 ooze spills into the sewer and falls on four turtles who grow up fast, seen only as
@@ -209,7 +208,7 @@ pushed.
 - Club's call on the silhouettes, then pushing this, or the next theme (Avatar: The
   Last Airbender).
 
-## 2026-11-29 (Sun) - Officer cards wear commanders from the picked set
+## Officer cards wear commanders from the picked set
 
 The club asked that the "Who is at the table" pictures be popular commanders from
 the set a visitor picks (Smaug for The Hobbit, the Borg Queen for Star Trek, the
@@ -217,7 +216,7 @@ Fantastic Four for Marvel Super Heroes, and so on). Built on the Marvel theme
 commit and committed locally; nothing is pushed.
 
 **Decision recorded**
-- This reverses part of the 2026-11-21 rule that left crossover (Universes Beyond)
+- This reverses part of the earlier rule that left crossover (Universes Beyond)
   cards out: their art shows other companies' characters, which the Fan Content
   Policy does not cover. The club chose it anyway. It is still member profile
   pictures only; every artist stays credited, and a new footer notice says the
@@ -264,7 +263,7 @@ commit and committed locally; nothing is pushed.
 - Club's call on the crossover art, then pushing this, or the next theme (Teenage
   Mutant Ninja Turtles).
 
-## 2026-11-29 (Sun) - Marvel Super Heroes: printed-comic look, comic-cover opening, hammer
+## Marvel Super Heroes: printed-comic look, comic-cover opening, hammer
 
 Next theme in reverse date order. The club asked for a comic-book page layout
 and textures (the printed-comic feel, "almost 3D", like the Spider-Verse look),
@@ -322,7 +321,7 @@ committed locally; nothing is pushed.
 - Club's call on the hammer, then, if wanted, the next theme (Teenage Mutant Ninja
   Turtles), or pushing this.
 
-## 2026-11-29 (Sun) - Easter eggs every 20 seconds
+## Easter eggs every 20 seconds
 
 The club asked for the eggs of the different sets to actually occur every 20
 seconds (they were random, 35-110 s apart, so a short visit rarely showed one).
@@ -348,7 +347,7 @@ seconds (they were random, 35-110 s apart, so a short visit rarely showed one).
 - How the 20 s beat feels in a long visit; the hidden-tab retry was reasoned
   about, not timed. If it feels like too much, change the one constant.
 
-## 2026-11-22 (Sun) - Magic-coded: turn tracker and real-card details
+## Magic-coded: turn tracker and real-card details
 
 The club asked for the site to feel "very magic coded" for real players. Step one
 of that (the turn tracker and the card anatomy). Committed locally; not pushed.
@@ -386,9 +385,9 @@ of that (the turn tracker and the card anatomy). Committed locally; not pushed.
   Easter eggs, and Magic references per set theme (needs the club's input).
 - Not pushed: this and the Secret Lair removal (8e9e42b).
 
-## 2026-11-22 (Sun) - Club decisions: Secret Lair parked, Jace stays
+## Club decisions: Secret Lair parked, Jace stays
 
-**Decided** (the club, 2026-11-22)
+**Decided** (the club)
 - The club will offer all the sets in the list except Secret Lair for now. Secret
   Lair was removed from the picker, from sets.json and set-themes.json, and from the
   fetch script (the script says how to bring it back). 14 sets remain, in two groups
@@ -399,7 +398,7 @@ of that (the turn tracker and the card anatomy). Committed locally; not pushed.
   players understand the references. Not started; a proposal is awaiting the
   club's choices.
 
-## 2026-11-22 (Sun) - The Hobbit: handmade look, round door, quiet eggs
+## The Hobbit: handmade look, round door, quiet eggs
 
 Next theme in reverse date order. The club asked to take a break after this one.
 Built on top of the Reality Fracture commit, and pushed together with it (the set
@@ -453,7 +452,7 @@ picker and Star Trek had already been pushed).
 - A break. Then, if wanted, the next theme back in time (Marvel Super Heroes), or
   pushing everything built so far.
 
-## 2026-11-22 (Sun) - Reality Fracture: new look, portal, rifts, Jace
+## Reality Fracture: new look, portal, rifts, Jace
 
 Next theme in reverse date order (Star Trek, then Reality Fracture, then The
 Hobbit, and so on back in time). Built on top of the set-theme and Star Trek
@@ -524,7 +523,7 @@ commits (already pushed); pushed together with The Hobbit.
 **Next**
 - Approval of this look, then The Hobbit.
 
-## 2026-11-22 (Sun) - Star Trek opening and Easter eggs
+## Star Trek opening and Easter eggs
 
 The club held back the push of the set themes ("not yet") to work on them one at
 a time, starting with Star Trek. Built on top of the set-theme commit and pushed
@@ -584,7 +583,7 @@ with it (4015e02) when the club asked to save progress.
 - Approval of this look, then the next theme, one at a time. Both theme commits are
   still local.
 
-## 2026-11-22 (Sun) - Favorite-set themes (integrations, step 3 of 3)
+## Favorite-set themes (integrations, step 3 of 3)
 
 The third integration the club asked for: a visitor picks a favorite Magic set
 and the site takes on its colors and mood. Built and committed locally, not
@@ -594,10 +593,10 @@ pushed (a push goes live).
 - A "Your favorite set" drop-down in the join section, grouped Magic sets /
   Universes Beyond / Secret Lair, with a reset button. The pick is kept in this
   browser only (`mtguwt:set`) and the page says so. Fifteen themes: the 14 paper
-  sets released 2024-11-21 to 2026-11-21 (7 in-universe, 7 crossovers) plus
+  sets released in the club's two-year window (7 in-universe, 7 crossovers) plus
   Secret Lair, included by decision (it is one 2019 Scryfall set whose drops
   cannot be date-filtered). Commander decks and Eternal sets ride with their
-  parent set. Foundations (2024-11-15) falls just outside the range.
+  parent set. Foundations falls just outside the range.
 - Each theme is six colors and one of four motions (drift, shimmer, pulse,
   rain); everything else is derived (src/ui/themecolors.ts). A theme recolors
   the nav, the page and the footer, a fixed ambient light layer behind the
@@ -651,7 +650,7 @@ pushed (a push goes live).
 **Next**
 - Approval to push step 3. Local-only commits waiting: the Phase 2 log entry.
 
-## 2026-11-22 (Sun) - The Watch section (integrations, step 2 of 3)
+## The Watch section (integrations, step 2 of 3)
 
 The second of the three integrations the club asked for: replays, intros and
 live streams. Approved and pushed (8efd62d, with the Phase 1 log commit). No remote commits
@@ -715,12 +714,12 @@ request to YouTube or Google, no console errors.
 - Approval to push step 2. Then step 3 (favorite-set themes), with its own plan
   first. Local-only commits waiting: the Phase 1 log entry.
 
-## 2026-11-21 (Sat) - Scryfall art for the binder (integrations, step 1 of 3)
+## Scryfall art for the binder (integrations, step 1 of 3)
 
 The club asked for three integrations: Scryfall art on the member cards, a
 video section, and favorite-set themes. This session was the first only.
 Approved and pushed (b94def5). The first push was refused because two officer-panel
-saves (events, 2026-11-15; club and nights, 2026-11-17) were on GitHub; they
+saves (events; club and nights) were on GitHub; they
 touched other files, so the local commits were rebased onto them without a
 conflict, rebuilt, and pushed with no force. Deploy took about 40 s; the live
 page serves index-CbP2Zt30.js, the four officer cards load their art and
@@ -788,7 +787,7 @@ Canva copy still show the old address; waiting on the club to confirm.
 - Approval to push step 1. Then step 2 (video section) and step 3 (favorite-set
   themes), each with its own plan first.
 
-## 2026-11-15 (Sun) - The table and the shuffle cutscene
+## The table and the shuffle cutscene
 
 **Done**
 - Friday event flyer for the club's event page (its photo slot asks for a
@@ -1055,7 +1054,7 @@ Canva copy still show the old address; waiting on the club to confirm.
   drawn over 180 ticks.
 
   **Links**: both map links answer. The Discord invite is valid but
-  EXPIRES 2026-11-30, before the show and tell on December 7.
+  EXPIRES before the show and tell.
 
   **Not measured**
   - Frame rate during the shuffle and while scrolling. The test browser
@@ -1344,7 +1343,7 @@ Canva copy still show the old address; waiting on the club to confirm.
 - Portfolio card: title, the live link, and a short reflection.
 - Fill in the content the club still owes as it arrives.
 
-## 2026-11-14 (Sat) - Discovery and creative direction
+## Discovery and creative direction
 
 **Done**
 - Wrote the working prompt for the project and ran Phase 1 (Discovery).
