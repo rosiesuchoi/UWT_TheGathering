@@ -3,18 +3,91 @@
 Newest entry first. One entry per working session: what was done, what was
 decided, what is next.
 
-## 2026-11-22 (Sun) - Club decisions: Secret Lair parked, Jace stays
+## 2026-11-29 (Sun) - Session summary: what we planned, asked for, decided and dropped
 
-**Decided** (the club, 2026-11-22)
-- The club will offer all the sets in the list except Secret Lair for now. Secret
-  Lair was removed from the picker, from sets.json and set-themes.json, and from the
-  fetch script (the script says how to bring it back). 14 sets remain, in two groups
-  (Magic sets, Universes Beyond). Every theme still passes the contrast check.
-- Jace Beleren stays in Reality Fracture as drawn (our own silhouette, named in
-  plain text). The club does not want more work on it.
-- Direction for the site as a whole: it should feel "Magic coded", so real Magic
-  players understand the references. Not started; a proposal is awaiting the
-  club's choices.
+A long working session (Week 8 of 10). The detailed entries below, one per piece of
+work, say exactly what was built and checked. This entry is the overview the
+course asks for: what we set out to do, what we asked the agent for, what we
+decided, and what we abandoned.
+
+**Set out to do**
+- Keep building the favorite-set themes, one set at a time in reverse date order,
+  so the site feels made for Magic players. Marvel Super Heroes and Teenage Mutant
+  Ninja Turtles were next after Star Trek, Reality Fracture and The Hobbit.
+- Look into a custom web address now that the GitHub Student Developer Pack came
+  through.
+
+**Asked the agent for** (in order)
+1. Make every theme's Easter eggs play every 20 seconds (they were 35 to 110
+   seconds apart, so a short visit rarely showed one).
+2. Whether the pack gives us a free domain, and whether "mtg" or "uwt" may be used
+   in it.
+3. Ideas for the Marvel theme before any code, then the build: a printed-comic page
+   with the Spider-Verse feel, a cinematic opening from a comic's cover to its next
+   page with a flash of light, and Thor's hammer following the mouse.
+4. Officer pictures in "Who is at the table" that change to popular commanders from
+   the set a visitor picks (Smaug, the Borg Queen, the Fantastic Four...).
+5. The Ninja Turtles theme: ooze falling on four turtles that grow up, seen only as
+   shadows; sewer pipes in the background; a spinning pizza box in place of the
+   corner deck.
+6. A rework of that opening from a frame of the cartoon: the camera low in the
+   bottom-right corner, like a rat looking up at the shadows.
+7. Fixes to it: only two of the four little shadows showed, the ooze was a dashed
+   line instead of droplets, and the grown shadows looked like stick figures.
+8. Which model is best for creative work. We switched the agent from Sonnet 5.5 to
+   Opus 5.5 for the rest of the session.
+
+**Decided**
+- Eggs run on one shared 20-second beat for every theme (one constant).
+- Crossover (Universes Beyond) card art may now show on officer cards while a
+  visitor has that set picked. This reverses the 2026-11-21 rule that left it out:
+  that art belongs to other companies and the Fan Content Policy does not cover it.
+  The club chose the risk; a footer notice now says so whenever such a set is shown.
+- Where a request would copy another company's design, we drew our own instead and
+  wrote it down, as with the Enterprise before: a plain hammer rather than Thor's;
+  a nameless caped silhouette rather than any Marvel hero; and our own mutant turtles
+  (shell, beak, a sewer prop each) rather than the show's four with their masks and
+  signature weapons. The cartoon frame was used only for the camera angle.
+- Every piece was shown with frames before it was pushed, and pushed only on the
+  club's word.
+
+**Abandoned or changed course**
+- The custom domain. The pack's Namecheap offer would not verify our school email,
+  so nothing was registered. Advice on names stands: neither "mtg" (a Wizards mark)
+  nor "uw"/"uwt" (university marks) should go in a domain without permission, and
+  the pack's .TECH and Name.com offers are still untried. The github.io address
+  stays the official link.
+- The first Ninja Turtles opening (a lit tunnel with four backlit fighters) was
+  replaced the same day by the rat's-eye shot of shadows on a wall.
+- The four ninja silhouettes with headbands and signature weapons, from that first
+  version, were replaced before anything was pushed, because together they amounted
+  to the show's characters.
+- The dashed streams of ooze were replaced by falling droplets.
+- Not done, because the club did not choose them: a pointer follower and a
+  catchphrase for the Ninja Turtles theme.
+
+**Shipped** (each pushed to main and checked on the live site afterwards)
+- 6fc7726 eggs every 20 s; 9d99c2b Marvel Super Heroes; 9029cf1 set commanders on
+  officer cards; c3c69d3 and 23f49dd the Ninja Turtles theme and its reworked
+  opening; 8f12520 the opening's fixes.
+
+**Where the moonshot stands** (against the assignment)
+- Required pieces: a plan broken into phases (CLAUDE.md, "How we work"), the
+  CLAUDE.md itself, this log, and the deployed site at
+  https://rosiesuchoi.github.io/UWT_TheGathering/ are all in place.
+- Still to do before the due date (Sun Dec 13): prepare for the final show and tell
+  on Mon Dec 7; fill in the Artifact 5 portfolio card (title, link, a short
+  reflection); submit the portfolio link on Canvas.
+- The phase list in CLAUDE.md still marks the three 2026-11-21 integrations as
+  "awaiting approval", though all three were approved and pushed. It should be
+  brought up to date.
+- Open questions for the club are listed under "Content still owed" in CLAUDE.md
+  (the crossover art, the set list, the officers' favorite commanders and photos).
+
+**Next**
+- The next theme back in time is Avatar: The Last Airbender; then Marvel's
+  Spider-Man, Final Fantasy and the rest. Or stop adding themes and polish for the
+  show and tell.
 
 ## 2026-11-29 (Sun) - Ninja Turtles opening: droplets, all four shadows, real figures
 
@@ -312,6 +385,19 @@ of that (the turn tracker and the card anatomy). Committed locally; not pushed.
 - A Magic-vocabulary pass over the copy (before and after side by side), real-card
   Easter eggs, and Magic references per set theme (needs the club's input).
 - Not pushed: this and the Secret Lair removal (8e9e42b).
+
+## 2026-11-22 (Sun) - Club decisions: Secret Lair parked, Jace stays
+
+**Decided** (the club, 2026-11-22)
+- The club will offer all the sets in the list except Secret Lair for now. Secret
+  Lair was removed from the picker, from sets.json and set-themes.json, and from the
+  fetch script (the script says how to bring it back). 14 sets remain, in two groups
+  (Magic sets, Universes Beyond). Every theme still passes the contrast check.
+- Jace Beleren stays in Reality Fracture as drawn (our own silhouette, named in
+  plain text). The club does not want more work on it.
+- Direction for the site as a whole: it should feel "Magic coded", so real Magic
+  players understand the references. Not started; a proposal is awaiting the
+  club's choices.
 
 ## 2026-11-22 (Sun) - The Hobbit: handmade look, round door, quiet eggs
 
