@@ -77,16 +77,14 @@ decided, and what we abandoned.
   https://rosiesuchoi.github.io/UWT_TheGathering/ are all in place.
 - Still to do before the due date: prepare for the final show and tell; fill in the Artifact 5 portfolio card (title, link, a short
   reflection); submit the portfolio link on Canvas.
-- The phase list in CLAUDE.md still marks the three integrations (Scryfall art, Watch, set themes) as
-  "awaiting approval", though all three were approved and pushed. It should be
-  brought up to date.
 - Open questions for the club are listed under "Content still owed" in CLAUDE.md
   (the crossover art, the set list, the officers' favorite commanders and photos).
 
 **Next**
-- The next theme back in time is Avatar: The Last Airbender; then Marvel's
-  Spider-Man, Final Fantasy and the rest. Or stop adding themes and polish for the
-  show and tell.
+- Secrets of Strixhaven was skipped by mistake (it comes between Marvel Super
+  Heroes and Ninja Turtles in reverse release order), so it is next, then Lorwyn
+  Eclipsed, Avatar: The Last Airbender and the rest. Or stop adding themes and
+  polish for the show and tell. The phase list in CLAUDE.md is now up to date.
 
 ## Ninja Turtles opening: droplets, all four shadows, real figures
 
@@ -205,7 +203,8 @@ pushed.
   stances.
 
 **Next**
-- Club's call on the silhouettes, then pushing this, or the next theme (Avatar: The
+- Club's call on the silhouettes, then pushing this, or the next theme (Secrets of
+  Strixhaven, skipped earlier by mistake; then Lorwyn Eclipsed, Avatar: The
   Last Airbender).
 
 ## Officer cards wear commanders from the picked set

@@ -784,11 +784,39 @@ session.
      itself - built, approved and pushed 2026-11-15. First real save
      with a real token worked 2026-11-15 (two commits, both deployed).
    - Integrations asked for 2026-11-21, each approved before it is pushed:
-     1. Scryfall stand-in art for member cards - built, awaiting approval.
-     2. Video section (live stream, replays, short intros) - built, awaiting
-        approval.
-     3. Favorite-set themes (sets released 2024-11-21 to 2026-11-21) - built,
-        awaiting approval.
+     1. Scryfall stand-in art for member cards - approved and pushed.
+     2. Video section (live stream, replays, short intros) - approved and
+        pushed. The club has no channel or videos yet (see Content still owed).
+     3. Favorite-set themes (sets released 2024-11-21 to 2026-11-21) - approved
+        and pushed, 14 sets. Secret Lair parked by the club.
+10. Magic-coded layer, so the site speaks to real Magic players:
+   - Turn tracker and real-card anatomy (type lines, flavor text, "Illus."
+     credit) - approved and pushed.
+   - Still proposed, not started: a Magic-vocabulary pass over the copy (shown
+     before and after first), real-card Easter eggs, and Magic references per
+     set theme.
+11. Set extras: an opening, Easter eggs and sometimes a new look for each
+   favorite set, one at a time in reverse release order, each shown with frames
+   and pushed only on approval:
+   - Star Trek - pushed.
+   - Reality Fracture - pushed.
+   - The Hobbit - pushed.
+   - Marvel Super Heroes - pushed.
+   - Secrets of Strixhaven - SKIPPED by mistake (it comes between Marvel
+     Super Heroes and Ninja Turtles). Still to do.
+   - Teenage Mutant Ninja Turtles - pushed (opening reworked twice at the
+     club's request).
+   - Still to do, in order: Secrets of Strixhaven, Lorwyn Eclipsed, Avatar: The
+     Last Airbender, Marvel's Spider-Man, Edge of Eternities, Final Fantasy,
+     Tarkir: Dragonstorm, Aetherdrift, Innistrad Remastered.
+   - Shared by all: Easter eggs every 20 seconds - pushed.
+12. Officer cards wear popular commanders from the picked set, crossover sets
+   included (club decision) - approved and pushed.
+13. Wrap-up for the course - to do:
+   - Get the site ready for the final show and tell (Monday, December 7).
+   - Fill in the Artifact 5 portfolio card: title, link
+     (https://rosiesuchoi.github.io/UWT_TheGathering/), a short reflection.
+   - Submit the portfolio link on Canvas by Sunday, December 13, 11:59 PM.
 
 Verify by running the site and looking at it. If something is not working or
 was skipped, say so plainly.
