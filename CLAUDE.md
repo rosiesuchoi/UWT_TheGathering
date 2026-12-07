@@ -928,7 +928,7 @@ session.
      club's request).
    - Lorwyn Eclipsed - pushed.
    - Avatar: The Last Airbender - pushed.
-   - Marvel's Spider-Man - built, awaiting approval.
+   - Marvel's Spider-Man - pushed.
    - Still to do, in order: Edge of Eternities, Final Fantasy,
      Tarkir: Dragonstorm, Aetherdrift, Innistrad Remastered.
    - Shared by all: Easter eggs every 20 seconds - pushed.

@@ -6,7 +6,7 @@ decided, what is next.
 ## Marvel's Spider-Man: rooftop-dive opening, night-city look, city eggs
 
 The next theme in reverse release order, at the club's request, with no other
-direction. Committed locally; not pushed yet.
+direction. Approved and pushed.
 
 **Done**
 - The opening (about 4.4 s): a fall from a rooftop between two skyscrapers with the
