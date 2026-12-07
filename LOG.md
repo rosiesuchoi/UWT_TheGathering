@@ -5,8 +5,7 @@ decided, what is next.
 
 ## Edge of Eternities: deep space, a black hole and a scanner HUD
 
-The next set theme in the list. Built and checked; waiting for approval before it is
-pushed.
+The next set theme in the list. Approved and pushed.
 
 **Decided**
 - Edge of Eternities is a Magic-only set, but nothing from it is used: no set symbol,
@@ -36,7 +35,7 @@ pushed.
   measurement began (20 s apart).
 
 **Next**
-- On approval: push, check the live build, then Final Fantasy.
+- Final Fantasy, the next theme in the list.
 
 ## Spider-Man eggs: villains and friends instead of buildings
 
