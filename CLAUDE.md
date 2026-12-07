@@ -178,12 +178,11 @@ obvious placeholders and list them under "Content still owed" below.
   club or are Magic jokes. No hero, mask, suit, spider emblem, costume web pattern,
   logo, lettering in the comics' style, and no names of characters or newspapers
   from the comics. The club asked for the opening as a first-person leap from a
-  skyscraper and a swing out at the last second: the run and the swing are seen
-  through the visitor's own eyes (no hands, gloves or suit), and the swing is a
-  plain line from above. The club then asked to see the fall in third person among
-  real 3D buildings: the figure falling is OUR OWN club member seen from above and
-  behind (a purple jacket with a gold W, dark trousers, no mask, suit, emblem or
-  costume web pattern), never a hero. The club then pointed to a film scene as the mood to aim
+  skyscraper and a swing out at the last second: all of it, the fall through real
+  3D buildings included, is seen through the visitor's own eyes, so no one is ever
+  drawn (no hands, gloves or suit), and the swing is a plain line from above. (A
+  third-person fall with our own club-member figure was tried and replaced at the
+  club's request.) The club then pointed to a film scene as the mood to aim
   for; only generic camera language was taken from it (a held breath at the edge,
   the camera rolling the city upside down, slow motion that ramps back up, a
   comic-print texture). No shot, character or design from the film is copied.
@@ -742,22 +741,22 @@ Bright and collectible. The card is the interface.
     the heading underline, newspaper-slug labels with a red bar, a red rim on buttons
     and a silver thread rim on cards. The table section's own dark background is
     given back.
-  - The opening (about 5.5 s, no words on screen) follows the
+  - The opening (about 5.5 s, first person, no words on screen) follows the
     director's shot list in design/spm-opening-shot-list.md. The run: a handheld
     run across the roof at night (`.spm-bobber` carries the footfall bob, so it never
     fights `.spm-start`'s jump and pitch), tar seams streaming under you on a
     perspective floor, two rooftop units sweeping past, the parapet closing in (the
     roof's height shrinks), speed lines at the edges. The edge: a lift off the last
-    step and a held beat over the skyline. The drop, in third person: the camera cuts
-    high behind our own falling figure (`.spm-faller`, an SVG) and follows it down a
-    canyon of real 3D buildings. They are CSS 3D boxes built by `city3d()` in spm.ts
-    (six towers a side, each a lit front, a shaded side facing the street and a roof,
-    sizes from a fixed pattern, the street glowing below); `.spm-world` carries the
-    camera move (spm-dive3d: the city rushes up while the camera circles about 34
-    degrees, so the towers show their depth), with glints of glass and a print dot
-    screen over it. The catch: a line snaps down to the figure (`.spm-tether`), then we
-    cut back to first person as a line snaps taut from above and the view swings up
-    and out over the rooftops; a flash changes the theme. Driven by the flash's animationend
+    step and a held beat over the skyline. The drop: you look down and fall between
+    real 3D buildings. They are CSS 3D boxes built by `city3d()` in spm.ts (six towers a
+    side, each a lit front, a shaded side facing the street and a roof, sizes from a
+    fixed pattern, the street glowing below). `.spm-world` is the camera (spm-dive3d:
+    it pitches from the edge to looking straight down, falls with a speed ramp, fast,
+    a slow-motion middle, fast again, and rolls about 30 degrees); `.spm-3d` carries a
+    small handheld shake, `.spm-rush` the wind streaks from the middle of the frame,
+    with glints of glass and a print dot screen over it. The catch: a line snaps taut
+    from above and the view swings up and out over the rooftops; a flash changes the
+    theme. Driven by the flash's animationend
     with an 8 s safety skip; a press or any key skips it. Change the timing in the
     shot list first, then in spm.css.
   - Eggs (every 20 s, see Egg timing): a small spider drops on its thread and climbs

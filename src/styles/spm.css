@@ -87,19 +87,22 @@ html[data-set="spm"] :is(.phases, .tally) { box-shadow: 0 0 0 2px var(--gold); }
   -webkit-mask: radial-gradient(circle at 50% 60%, transparent 0 30%, #000 60%); mask: radial-gradient(circle at 50% 60%, transparent 0 30%, #000 60%); animation: spm-speed .9s ease-in .6s both; }
 @keyframes spm-speed { 0% { opacity: 0; } 70% { opacity: 1; } 100% { opacity: 0; } }
 
-/* Shot 3, the drop, in third person and in real 3D: the camera cuts to a high
-   angle behind our own falling figure (a club member in a purple jacket, not any
-   hero) and follows it down a canyon of CSS 3D buildings that rush up past it, while
-   the camera circles slowly so the towers show their depth. */
+/* Shot 3, the drop, in first person and in real 3D: you look down between the
+   towers as you fall. The canyon is CSS 3D boxes (spm.ts, city3d()); the camera is
+   the visitor's own eyes, so no one is drawn. It pitches from the edge down into
+   the street, the walls rush up past the edges of the frame with a speed ramp (fast
+   off the edge, a slow-motion middle, fast again), and the view rolls slowly. */
 .spm-fall { position: absolute; inset: 0; opacity: 0; overflow: hidden; background: linear-gradient(180deg, #050a24 0%, #121848 55%, #3a1440 100%); animation: spm-show .2s ease-out 1.85s forwards, spm-hide .3s ease-in 4.3s forwards; }
 @keyframes spm-show { to { opacity: 1; } }
 @keyframes spm-hide { to { opacity: 0; } }
-.spm-3d { position: absolute; inset: 0; perspective: 1500px; perspective-origin: 50% 38%; }
-.spm-world { position: absolute; left: 50%; top: 42%; width: 0; height: 0; transform-style: preserve-3d; animation: spm-dive3d 2.45s cubic-bezier(.2, .75, .8, .25) 1.85s both; }
+.spm-3d { position: absolute; inset: 0; perspective: 900px; perspective-origin: 50% 50%; animation: spm-shake .09s steps(2) 1.85s 27 alternate both; }
+@keyframes spm-shake { from { transform: translate(0, 0); } to { transform: translate(3px, -2px); } }
+.spm-world { position: absolute; left: 50%; top: 50%; width: 0; height: 0; transform-style: preserve-3d; animation: spm-dive3d 2.45s linear 1.85s both; }
 @keyframes spm-dive3d {
-  0% { transform: rotateX(-40deg) rotateY(-18deg) translate3d(0, 260px, 300px); }
-  50% { transform: rotateX(-36deg) rotateY(-2deg) translate3d(0, -700px, 300px); }
-  100% { transform: rotateX(-31deg) rotateY(16deg) translate3d(0, -1900px, 300px); }
+  0% { transform: rotateZ(0deg) rotateX(-55deg) translate3d(0, -700px, 550px); animation-timing-function: cubic-bezier(.3, .6, .6, 1); }
+  20% { transform: rotateZ(6deg) rotateX(-84deg) translate3d(0, -1300px, 550px); animation-timing-function: cubic-bezier(.3, 0, .7, 1); }
+  55% { transform: rotateZ(16deg) rotateX(-88deg) translate3d(0, -1850px, 550px); animation-timing-function: cubic-bezier(.5, 0, .9, .6); }
+  100% { transform: rotateZ(30deg) rotateX(-88deg) translate3d(0, -3500px, 550px); }
 }
 .spm-b { position: absolute; left: 0; top: 0; transform-style: preserve-3d; }
 .spm-f { position: absolute; left: 0; top: 0; transform-origin: 0 0; background-color: #0d1433;
@@ -109,12 +112,13 @@ html[data-set="spm"] :is(.phases, .tally) { box-shadow: 0 0 0 2px var(--gold); }
 .spm-f.top { background: linear-gradient(135deg, #2a3058, #161b38); box-shadow: inset 0 0 0 3px #3a4170; }
 .spm-ground { position: absolute; left: -1400px; top: 0; width: 2800px; height: 3200px; transform-origin: 0 0; background: radial-gradient(40% 30% at 50% 60%, #ff8a5a 0%, #a2304a 35%, #1a0a20 75%); }
 
-/* Our faller, seen from above and behind, tumbling a little. */
-.spm-faller { position: absolute; left: 50%; top: 52%; z-index: 2; width: clamp(56px, 7vw, 90px); margin-left: calc(clamp(56px, 7vw, 90px) / -2); animation: spm-tumble 2.4s ease-in-out 1.85s both; filter: drop-shadow(0 6px 8px rgba(0, 0, 0, .5)); }
-.spm-faller svg { display: block; width: 100%; height: auto; overflow: visible; }
-@keyframes spm-tumble { 0% { transform: translateY(-30vh) scale(1.4) rotate(-20deg); } 25% { transform: translateY(0) scale(1) rotate(8deg); } 60% { transform: translateY(2vh) scale(.95) rotate(-6deg); } 85% { transform: translateY(3vh) scale(.9) rotate(4deg); } 100% { transform: translateY(-14vh) scale(.95) rotate(-24deg); } }
-/* The catch, seen from outside: a line snaps down to the faller and yanks it up. */
-.spm-tether { position: absolute; left: 50%; top: 0; z-index: 2; width: 2px; height: 52%; margin-left: -1px; background: linear-gradient(180deg, #fff, #dbe8ff); box-shadow: 0 0 8px #bfe6ff; transform-origin: 50% 0; transform: scaleY(0); animation: spm-shoot .14s ease-out 3.78s forwards; }
+/* Wind: streaks rushing out from the middle of the frame, strong while the fall is
+   fast and faint in the slow-motion middle. */
+.spm-rush { position: absolute; inset: -30%; z-index: 2; pointer-events: none; opacity: 0;
+  background: repeating-conic-gradient(from 0deg at 50% 50%, rgba(255, 255, 255, .16) 0 .4deg, transparent .4deg 5deg);
+  -webkit-mask: radial-gradient(circle at 50% 50%, transparent 0 22%, #000 55%); mask: radial-gradient(circle at 50% 50%, transparent 0 22%, #000 55%);
+  animation: spm-rush 2.45s linear 1.85s both; }
+@keyframes spm-rush { 0% { opacity: 0; transform: rotate(0deg) scale(1); } 12% { opacity: .9; } 30%, 52% { opacity: .25; } 85% { opacity: 1; } 100% { opacity: .6; transform: rotate(14deg) scale(1.15); } }
 .spm-glints i { position: absolute; left: var(--x); top: var(--y); width: var(--s); aspect-ratio: 1; rotate: 45deg; background: linear-gradient(135deg, rgba(255, 255, 255, .9), rgba(160, 200, 255, .2)); opacity: 0; animation: spm-glint 2.2s ease-in-out var(--d) both; }
 @keyframes spm-glint { 0% { opacity: 0; transform: translate(0, 0); } 30% { opacity: .9; } 100% { opacity: 0; transform: translate(var(--dx), -22vh) rotate(160deg); } }
 .spm-dots { position: absolute; inset: 0; z-index: 3; pointer-events: none; background: radial-gradient(circle, rgba(255, 255, 255, .07) 1.2px, transparent 1.6px) 0 0 / 7px 7px; mix-blend-mode: screen; }

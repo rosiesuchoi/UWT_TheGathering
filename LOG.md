@@ -3,6 +3,31 @@
 Newest entry first. One entry per working session: what was done, what was
 decided, what is next.
 
+## Spider-Man opening, take five: the 3D fall in first person
+
+The club asked for the fall to stay first person, so the visitor feels they are the
+one falling, while keeping the real 3D buildings. Committed locally; not pushed yet.
+
+**Done**
+- The falling figure and the line down to it are gone. The camera is the visitor's own
+  eyes: off the edge it pitches down to look straight into the street canyon, then
+  falls between the 3D towers. The walls rush up past the edges of the frame with a
+  speed ramp (fast, a slow-motion middle, fast again), the view rolls slowly, a small
+  handheld shake runs through it, and wind streaks rush out from the middle of the
+  frame. The street glow waits far below.
+- The run, the edge, the swing and the flash are unchanged. The shot list and
+  CLAUDE.md are back to "first person throughout".
+
+**Checked** (dev build, headless Chrome)
+- Type-check passes. Frames at 1.9, 2.2, 2.6, 3.2, 3.75 and 4.15 s at 1280 wide and two
+  at phone width: the canyon reads as real depth, no faces flip or vanish. Behavior:
+  the cover shows 0.38 s after the pick, the theme changes at about 6.0 s and the
+  cover is gone at about 6.7 s with nothing left behind; a press skips it in about
+  0.64 s; reduced motion shows nothing; every egg plays and cleans up. No page errors.
+
+**Not verified**
+- Real-time smoothness on a slower machine, Safari, Firefox and a real phone.
+
 ## Spider-Man opening, take four: a third-person fall through real 3D buildings
 
 The club asked for the fall to be in 3D, seen in third person, with buildings that

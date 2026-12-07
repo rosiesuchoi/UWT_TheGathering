@@ -7,11 +7,10 @@
 // first person so no one is ever drawn, and with no words on screen: you run
 // across a skyscraper's roof at night (footfall bob, tar seams streaming under
 // you, rooftop units sweeping past, the parapet closing in), leap off the edge and
-// hang for a beat over the skyline; then the camera cuts to third person, high
-// and behind our own falling figure (a club member, not any hero), and follows it
-// down a canyon of real 3D buildings that rush up past it while the camera circles
-// so the towers show their depth; a line snaps down and yanks the figure up, and we
-// cut back to the first-person swing up and out over the rooftops. A flash fills the screen as the page
+// hang for a beat over the skyline; then you look down and fall between real 3D
+// buildings (CSS boxes), the walls rushing up past you with a slow-motion middle,
+// the view rolling and wind streaking out from the middle; a line snaps taut from
+// above and you swing up and out over the rooftops. A flash fills the screen as the page
 // changes. Any click or key skips it. The camera language is generic film
 // technique; no shot or character is copied.
 //
@@ -115,18 +114,6 @@ function city3d(): string {
   return parts.join('');
 }
 
-/** Our own falling figure, seen from above and behind: a club member in a purple jacket with a gold W. Not any hero. */
-const FALLER = `<svg viewBox="0 0 120 130" aria-hidden="true">
-  <g fill="#1a1d2b">
-    <path d="M44 58 L10 40 L6 48 L40 70Z"/><path d="M76 58 L110 40 L114 48 L80 70Z"/>
-    <path d="M48 92 L30 122 L38 126 L58 98Z"/><path d="M72 92 L90 122 L82 126 L62 98Z"/>
-  </g>
-  <path d="M40 50 C40 40 80 40 80 50 L82 96 C70 102 50 102 38 96Z" fill="#4b2e83"/>
-  <path d="M46 52 L48 58 L60 58 L72 58 L74 52" fill="none" stroke="#2e1a55" stroke-width="2"/>
-  <path d="M50 66 L54 82 L60 72 L66 82 L70 66" fill="none" stroke="#c9a23f" stroke-width="3.5" stroke-linejoin="round"/>
-  <circle cx="60" cy="38" r="11" fill="#2a2030"/>
-</svg>`;
-
 // ---- The opening --------------------------------------------------------------
 
 const SAFETY_MS = 8000;
@@ -162,7 +149,7 @@ function intro(reveal: () => void): { done: Promise<void>; skip: () => void } {
        <div class="spm-roof"><div class="spm-floor"></div><div class="spm-parapet"></div><div class="spm-unit l"></div><div class="spm-unit r"></div></div>
        <div class="spm-speed"></div></div></div>
      <div class="spm-fall"><div class="spm-3d"><div class="spm-world">${city3d()}</div></div>
-       <div class="spm-glints">${glints}</div><div class="spm-tether"></div><div class="spm-faller">${FALLER}</div><div class="spm-dots"></div></div>
+       <div class="spm-glints">${glints}</div><div class="spm-rush"></div><div class="spm-dots"></div></div>
      <div class="spm-line"></div>
      <div class="spm-horizon spm-end">${skylineSvg()}</div>
      <div class="spm-whoosh"></div>

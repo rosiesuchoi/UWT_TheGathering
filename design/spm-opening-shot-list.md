@@ -5,17 +5,15 @@ the spec for `src/ui/extras/spm.ts` and the opening section of `src/styles/spm.c
 
 ## Intent
 
-About five seconds that make the visitor feel the drop in their stomach and then the
-lift. No words on screen. The club's details are everywhere else on the site; this
-moment is pure feeling. The run and the swing are first person: the audience *is* the
-one running. For the drop the camera cuts outside, so the fall reads in real depth.
+One unbroken first-person shot, about five seconds, that makes the visitor feel the
+drop in their stomach and then the lift. No words on screen. The club's details are
+everywhere else on the site; this moment is pure feeling. The audience never sees
+who is running or falling: they *are* the one running and falling.
 
 ## Rules for the whole piece
 
-- **Point of view:** first person for the run, the edge and the swing (no body,
-  hands, gloves, suit, mask or emblem in frame; the swing is a plain line from above).
-  Third person for the drop: our own figure, a club member in a purple jacket with a
-  gold W, seen from above and behind. Never a hero, mask, suit or emblem.
+- **Point of view:** first person throughout. No body, hands, gloves, suit, mask or
+  emblem ever enters frame. The swing is a plain line from above.
 - **Our own world:** an original night city. No shot, character, costume, logo or
   design is lifted from any film, comic or game. Only general camera language.
 - **Grade (keep the current look):** deep navy sky, magenta haze over the horizon,
@@ -31,8 +29,8 @@ one running. For the drop the camera cuts outside, so the fall reads in real dep
 |---|------|------|--------|-------------|-------|
 | 1 | The run | 0.0 to 1.4 s | Handheld POV, eye height. Forward dolly, accelerating. Footfall bob about three steps a second, slight roll on each step. | The rooftop at night rushing toward camera: tar seams streaming under us, two rooftop units sweeping past left and right, the parapet coming closer, the skyline rising over it. | The bob grows with speed. Speed streaks at the frame edges in the last half second. |
 | 2 | The edge | 1.4 to 1.75 s | The camera lifts off the last step and the bob stops dead. | The parapet drops out under frame; for a beat there is nothing below, only the skyline floating in silence. | The held beat is the whole point. Let it breathe. |
-| 3 | The drop | 1.85 to 4.3 s | Cut to third person: high and behind the falling figure, looking down. The camera falls with it and slowly circles (about 34 degrees) so the towers show their sides. | Our figure tumbling down a canyon of real 3D towers (lit fronts, shaded sides, roofs) that rush up past it, the street glowing far below, glints of glass. At 3.8 s a line snaps down to the figure. | Ease in and out: fast off the edge, slower in the middle, fast again before the catch. Print dot screen on. |
-| 4 | The catch | 4.05 to 5.2 s | Cut back to first person. A line snaps taut from above, then swing up and forward. | The skyline sweeps up into frame and we rise over the rooftops into open sky. | Whoosh streaks on the upswing. Settle into a calm frame. |
+| 3 | The drop | 1.85 to 4.3 s | POV pitches from the edge to straight down, then falls. Small handheld shake; a slow roll of about 30 degrees through the fall. | A canyon of real 3D towers (lit fronts, shaded sides, roofs) converging on the street glowing far below; the walls rush up past the edges of frame, wind streaks out from the middle, glints of glass. | Speed ramp: fast off the edge, slow motion in the middle, fast again before the catch. Print dot screen on. |
+| 4 | The catch | 4.05 to 5.2 s | A line snaps taut from above, then swing up and forward. | The skyline sweeps up into frame and we rise over the rooftops into open sky. | Whoosh streaks on the upswing. Settle into a calm frame. |
 | 5 | Out | 5.05 to 5.55 s | Hold. | A warm flash fills frame; the page is revealed under it. | The fade is the hand-off to the site. |
 
 ## Done when
