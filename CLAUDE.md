@@ -863,7 +863,7 @@ session.
      by mistake at first).
    - Teenage Mutant Ninja Turtles - pushed (opening reworked twice at the
      club's request).
-   - Lorwyn Eclipsed - built, awaiting approval.
+   - Lorwyn Eclipsed - pushed.
    - Still to do, in order: Avatar: The
      Last Airbender, Marvel's Spider-Man, Edge of Eternities, Final Fantasy,
      Tarkir: Dragonstorm, Aetherdrift, Innistrad Remastered.

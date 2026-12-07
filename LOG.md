@@ -7,7 +7,7 @@ decided, what is next.
 
 The next theme in reverse release order, at the club's request. No other direction,
 so the agent picked the ideas from the set's name (a fairy-tale meadow and an
-eclipse). Committed locally; not pushed yet.
+eclipse). Approved and pushed.
 
 **Done**
 - The look: every section ends in a row of petal scallops and carries a faint leaf
