@@ -3,6 +3,35 @@
 Newest entry first. One entry per working session: what was done, what was
 decided, what is next.
 
+## Spider-Man opening, take four: a third-person fall through real 3D buildings
+
+The club asked for the fall to be in 3D, seen in third person, with buildings that
+have real depth. Committed locally; not pushed yet.
+
+**Done**
+- The drop now cuts to third person: the camera hangs high behind a falling figure and
+  follows it down a street canyon of real 3D towers (CSS 3D boxes: a lit front, a
+  shaded side and a roof each, twelve towers, the street glowing below). The camera
+  circles slowly while the towers rush up, so their sides and roofs show.
+- The figure is our own club member seen from above and behind (purple jacket with a
+  gold W), not any hero. A line snaps down to it just before the cut back to the
+  first-person swing.
+- The run, the edge, the swing and the flash are unchanged. The shot list
+  (design/spm-opening-shot-list.md) and CLAUDE.md say so.
+- Fixed in passing: the camera-flash egg's fade keyframes (spm-pop) were missing.
+
+**Checked** (dev build, headless Chrome)
+- Type-check passes. Frames at 2.0, 2.6, 3.2, 3.75 and 3.95 s at 1280 wide and two at
+  phone width: the towers read as solid blocks, no faces flip or vanish, the figure
+  stays in frame. Behavior: the cover shows 0.38 s after the pick, the theme changes at
+  about 5.95 s and the cover is gone at about 6.6 s with nothing left behind; a press
+  skips it in about 0.65 s; reduced motion shows nothing; every egg plays and cleans
+  up. No page errors.
+
+**Not verified**
+- Real-time smoothness of twelve CSS 3D towers on a slower machine, Safari, Firefox and
+  a real phone.
+
 ## Spider-Man opening, take three: a director's shot list, a run off the roof
 
 The club asked for two things: a prompt written the way a professional cinematic
