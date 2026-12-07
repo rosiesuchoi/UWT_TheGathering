@@ -3,16 +3,14 @@
 // with the theme (src/ui/themes.ts). Styles, including the night-city look, are in
 // src/styles/spm.css.
 //
-// The opening (about 5.5 s), following design/spm-opening-shot-list.md, in the
-// first person so no one is ever drawn, and with no words on screen: you run
-// across a skyscraper's roof at night (footfall bob, tar seams streaming under
-// you, rooftop units sweeping past, the parapet closing in), leap off the edge and
-// hang for a beat over the skyline; then you look down and fall between real 3D
-// buildings (CSS boxes), the walls rushing up past you with a slow-motion middle,
-// the view rolling and wind streaking out from the middle; a line snaps taut from
-// above and you swing up and out over the rooftops. A flash fills the screen as the page
-// changes. Any click or key skips it. The camera language is generic film
-// technique; no shot or character is copied.
+// The opening (about 5.5 s), following design/spm-opening-shot-list.md: a
+// newsroom at night. Our own newspaper editor (bald, round glasses, a bow tie and
+// suspenders) slams the desk and yells for photos of the club; a whip pan to our own
+// young club photographer (a purple club hoodie with a gold W, seen from behind),
+// who posts the club's photos, then pulls up the website; the camera pushes into the
+// laptop's screen and a flash hands over to the page. The bubbles and the post are
+// built from club.json as text. Any click or key skips it. Neither character is
+// from the comics or films, and nobody is named.
 //
 // The eggs, one every 20 seconds while the tab is visible and nobody is editing:
 //   spider   a small spider drops on its thread, bobs and climbs back
@@ -80,39 +78,69 @@ function cornerWeb(): string {
   return `<svg viewBox="0 0 300 300" aria-hidden="true">${paths.join('')}</svg>`;
 }
 
-/**
- * A canyon of real 3D buildings, as CSS boxes: two rows down either side of a
- * street that runs away from the camera, each tower with a lit front, a shaded side
- * facing the street and a roof, and the street glowing far below. The same city
- * every time (the sizes come from a fixed pattern, not chance).
- */
-function city3d(): string {
-  const parts: string[] = [];
-  const depths = [-1500, -1180, -860, -540, -220, 100];
-  for (const side of [-1, 1]) {
-    depths.forEach((z, i) => {
-      const w = 170 + ((i * 53 + (side > 0 ? 29 : 0)) % 90);
-      const d = 230 + ((i * 37 + (side > 0 ? 11 : 0)) % 80);
-      const street = 150 + ((i * 41) % 40);
-      const x = side < 0 ? -(street + w) : street;
-      const roof = (i * 97 + (side > 0 ? 140 : 0)) % 320;
-      const h = 3400 - roof;
-      const inner =
-        side < 0
-          ? `<i class="spm-f side" style="width:${d}px;height:${h}px;transform:translateX(${w}px) rotateY(-90deg)"></i>`
-          : `<i class="spm-f side" style="width:${d}px;height:${h}px;transform:rotateY(-90deg)"></i>`;
-      parts.push(
-        `<div class="spm-b" style="transform:translate3d(${x}px,${roof}px,${z}px)">` +
-          `<i class="spm-f" style="width:${w}px;height:${h}px;transform:translateZ(${d}px)"></i>` +
-          inner +
-          `<i class="spm-f top" style="width:${w}px;height:${d}px;transform:rotateX(90deg)"></i>` +
-          '</div>',
-      );
-    });
-  }
-  parts.push('<i class="spm-ground" style="transform:translate3d(0,3400px,-1700px) rotateX(90deg)"></i>');
-  return parts.join('');
-}
+/** Our own newspaper editor, mid-yell, behind a desk (600 x 700). Not any character from the comics. */
+const SKIN = '#d9a07a';
+const EDITOR = `<svg viewBox="0 0 600 700" aria-hidden="true">
+  <g class="bod" stroke="#14101f" stroke-width="6" stroke-linejoin="round">
+    <path d="M120 700 C130 520 190 452 300 452 C410 452 470 520 480 700Z" fill="#e9e4f2"/>
+    <path d="M226 470 L240 700 M374 470 L360 700" stroke="#8a2433" stroke-width="22"/>
+    <rect x="272" y="400" width="56" height="62" fill="${SKIN}"/>
+    <path d="M255 454 L300 492 L345 454" fill="#f6f3fb" stroke-width="5"/>
+    <path d="M300 494 L262 474 L262 516Z M300 494 L338 474 L338 516Z" fill="#c8283c" stroke-width="5"/>
+    <circle cx="300" cy="495" r="9" fill="#a01c2e" stroke-width="4"/>
+    <ellipse cx="196" cy="330" rx="18" ry="28" fill="${SKIN}"/><ellipse cx="404" cy="330" rx="18" ry="28" fill="${SKIN}"/>
+    <ellipse cx="300" cy="318" rx="105" ry="118" fill="${SKIN}"/>
+    <path d="M199 300 C192 268 206 248 222 244 L224 302Z M401 300 C408 268 394 248 378 244 L376 302Z" fill="#a7adbd" stroke-width="4"/>
+    <ellipse cx="262" cy="238" rx="30" ry="13" fill="#fff" opacity=".3" stroke="none"/>
+    <path d="M236 274 L292 296 M364 274 L308 296" stroke-width="15" stroke-linecap="round"/>
+    <circle cx="262" cy="320" r="30" fill="rgba(200,220,255,.25)"/><circle cx="338" cy="320" r="30" fill="rgba(200,220,255,.25)"/>
+    <path d="M292 318 L308 318" stroke-width="5"/>
+    <circle cx="264" cy="324" r="6" fill="#14101f" stroke="none"/><circle cx="336" cy="324" r="6" fill="#14101f" stroke="none"/>
+    <path d="M300 334 Q320 362 300 370" fill="none" stroke-width="5"/>
+    <g class="mouth"><path d="M250 382 Q300 372 350 382 Q342 452 300 456 Q258 452 250 382Z" fill="#3a0d18"/>
+      <path d="M257 385 Q300 377 343 385 L339 398 Q300 392 261 398Z" fill="#fff" stroke-width="3"/>
+      <ellipse cx="300" cy="438" rx="26" ry="10" fill="#c8485a" stroke="none"/></g>
+    <g fill="none" stroke="#e0283c" stroke-width="8" stroke-linecap="round"><path d="M372 196 Q386 206 400 196 M372 220 Q386 210 400 220 M376 192 Q386 208 376 224 M396 192 Q386 208 396 224"/></g>
+    <path d="M190 262 Q180 282 190 290 Q200 282 190 262Z" fill="#9fd4ff" stroke-width="3"/>
+  </g>
+  <g class="desk" stroke="#14101f" stroke-width="6">
+    <rect x="-20" y="600" width="640" height="110" fill="#5a3a2a"/><rect x="-20" y="600" width="640" height="16" fill="#7a5238"/>
+    <rect x="18" y="556" width="116" height="46" fill="#f3efe6"/><path d="M30 572 H122 M30 588 H110" stroke="#9aa0b8" stroke-width="4"/>
+    <rect x="474" y="546" width="58" height="56" rx="6" fill="#c9a23f"/><path d="M532 560 Q556 572 532 590" fill="none"/>
+  </g>
+  <g class="bod" stroke="#14101f" stroke-width="6">
+    <path d="M168 560 C120 580 100 612 112 636 L178 636 C184 612 196 594 210 582Z" fill="#e9e4f2"/>
+    <path d="M432 560 C480 580 500 612 488 636 L422 636 C416 612 404 594 390 582Z" fill="#e9e4f2"/>
+    <ellipse cx="146" cy="640" rx="46" ry="30" fill="${SKIN}"/><ellipse cx="454" cy="640" rx="46" ry="30" fill="${SKIN}"/>
+    <path d="M124 630 V650 M146 628 V652 M168 630 V650 M432 630 V650 M454 628 V652 M476 630 V650" stroke-width="4"/>
+  </g>
+</svg>`;
+
+/** The editor's office wall: a filing cabinet, a framed front page with no words, the floor (1600 x 900). */
+const OFFICE = `<svg class="bg" viewBox="0 0 1600 900" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+  <rect width="1600" height="900" fill="#1a2148"/>
+  <rect x="90" y="420" width="230" height="400" fill="#2a3060" stroke="#121735" stroke-width="8"/>
+  <path d="M90 553 H320 M90 686 H320" stroke="#121735" stroke-width="8"/>
+  <rect x="180" y="476" width="50" height="14" rx="4" fill="#6a72a0"/><rect x="180" y="610" width="50" height="14" rx="4" fill="#6a72a0"/>
+  <rect x="1250" y="140" width="240" height="310" fill="#f3efe6" stroke="#0c0f24" stroke-width="14"/>
+  <rect x="1278" y="168" width="184" height="34" fill="#1b1033"/><rect x="1278" y="216" width="110" height="90" fill="#9aa0b8"/>
+  <path d="M1400 222 H1462 M1400 244 H1462 M1400 266 H1462 M1400 288 H1462 M1278 330 H1462 M1278 352 H1462 M1278 374 H1440 M1278 396 H1462 M1278 418 H1420" stroke="#5a5f78" stroke-width="7"/>
+  <rect y="780" width="1600" height="120" fill="#120d22"/>
+</svg>`;
+
+/** Our own young club photographer from behind: a purple club hoodie with a gold W and a gold beanie (400 x 500). */
+const KID = `<svg viewBox="0 0 400 500" aria-hidden="true"><g stroke="#14101f" stroke-width="6" stroke-linejoin="round">
+  <path d="M10 510 C22 360 108 298 200 298 C292 298 378 360 390 510Z" fill="#4b2e83"/>
+  <path d="M118 322 C150 284 250 284 282 322 C250 348 150 348 118 322Z" fill="#3a2266"/>
+  <path d="M150 384 L174 454 L200 410 L226 454 L250 384" fill="none" stroke="#c9a23f" stroke-width="15"/>
+  <path d="M104 346 L312 490" stroke="#14101f" stroke-width="10"/>
+  <ellipse cx="132" cy="226" rx="12" ry="18" fill="${SKIN}"/><ellipse cx="268" cy="226" rx="12" ry="18" fill="${SKIN}"/>
+  <ellipse cx="200" cy="222" rx="70" ry="82" fill="#2a1a14"/>
+  <path d="M128 204 C128 108 272 108 272 204Z" fill="#c9a23f"/>
+  <rect x="122" y="190" width="156" height="30" rx="10" fill="#b08a2c"/>
+</g></svg>`;
+
+const CURSOR = '<svg viewBox="0 0 20 28" aria-hidden="true"><path d="M2 2 L2 22 L7 17 L11 26 L14 24 L10 16 L17 16Z" fill="#fff" stroke="#14101f" stroke-width="2"/></svg>';
 
 // ---- The opening --------------------------------------------------------------
 
@@ -138,23 +166,41 @@ function skylineSvg(): string {
 }
 
 function intro(reveal: () => void): { done: Promise<void>; skip: () => void } {
-  // Glints of glass drifting past in the slow-motion middle of the fall.
-  const glints = Array.from(
-    { length: 10 },
-    () => `<i style="--x:${(15 + Math.random() * 70).toFixed(1)}%;--y:${(30 + Math.random() * 50).toFixed(1)}%;--s:${(6 + Math.random() * 10).toFixed(0)}px;--d:${(2.1 + Math.random() * 0.8).toFixed(2)}s;--dx:${(Math.random() * 16 - 8).toFixed(1)}vw"></i>`,
-  ).join('');
+  // Papers flying off the desk on the slam.
+  const papers = Array.from({ length: 7 }, (_, i) => {
+    const side = i % 2 ? 1 : -1;
+    return `<i style="--dx:${(side * rand(12, 42)).toFixed(1)}vw;--dy:${(-rand(20, 60)).toFixed(1)}vh;--r:${(side * rand(90, 400)).toFixed(0)}deg"></i>`;
+  }).join('');
   const root = div(
     'spm-intro',
-    `<div class="spm-horizon spm-start"><div class="spm-bobber">${skylineSvg()}
-       <div class="spm-roof"><div class="spm-floor"></div><div class="spm-parapet"></div><div class="spm-unit l"></div><div class="spm-unit r"></div></div>
-       <div class="spm-speed"></div></div></div>
-     <div class="spm-fall"><div class="spm-3d"><div class="spm-world">${city3d()}</div></div>
-       <div class="spm-glints">${glints}</div><div class="spm-rush"></div><div class="spm-dots"></div></div>
-     <div class="spm-line"></div>
-     <div class="spm-horizon spm-end">${skylineSvg()}</div>
-     <div class="spm-whoosh"></div>
+    `<div class="spm-shot spm-s2">
+       <div class="spm-win">${skylineSvg()}</div><div class="spm-tabletop"></div>
+       <div class="spm-laptop"><div class="spm-screen">
+         <div class="spm-post"><div class="who"><b>W</b><span class="club"></span></div>
+           <div class="pics"><i style="--d:2.5s"></i><i style="--d:2.6s"></i><i style="--d:2.7s"></i></div>
+           <div class="cap"><span class="caption"></span><span class="btn"><span class="p">Post</span><span class="d">Posted</span></span></div></div>
+         <div class="spm-toast">Posted</div>
+         <div class="spm-site"><div class="bar"><span class="club"></span><i></i></div>
+           <div class="hero"><h3>Shuffle up. <em>Draw seven.</em></h3><div class="cards"><i></i><i></i><i></i></div></div></div>
+         <div class="spm-cursor">${CURSOR}</div>
+       </div><div class="spm-base"></div></div>
+       <div class="spm-kid">${KID}</div>
+     </div>
+     <div class="spm-shot spm-s1">${OFFICE}<div class="spm-win">${skylineSvg()}</div><div class="spm-lamp"></div>
+       <div class="spm-editor">${EDITOR}</div><div class="spm-papers">${papers}</div>
+       <p class="spm-say a"></p><p class="spm-say b"></p>
+     </div>
+     <div class="spm-whip"></div>
+     <div class="spm-dots"></div>
      <div class="spm-flash"></div>`,
   );
+  // Words from club.json always go in as text.
+  const days = club.nights.map((n) => `${n.day}s`).join(' and ');
+  const time = club.nights[0]?.time;
+  root.querySelectorAll('.club').forEach((n) => (n.textContent = club.name));
+  root.querySelector('.spm-say.a')!.textContent = `Where are my photos of ${club.name}?!`;
+  root.querySelector('.spm-say.b')!.textContent = 'On my desk by deadline!';
+  root.querySelector('.caption')!.textContent = [`${club.format} nights`, days, time].filter(Boolean).join(' · ');
   document.body.append(root);
   introActive = true;
   const flash = root.querySelector<HTMLElement>('.spm-flash')!;

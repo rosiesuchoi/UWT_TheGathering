@@ -177,15 +177,16 @@ obvious placeholders and list them under "Content still owed" below.
   a camera flash, an old-fashioned "EXTRA!" newspaper whose headlines are about the
   club or are Magic jokes. No hero, mask, suit, spider emblem, costume web pattern,
   logo, lettering in the comics' style, and no names of characters or newspapers
-  from the comics. The club asked for the opening as a first-person leap from a
-  skyscraper and a swing out at the last second: all of it, the fall through real
-  3D buildings included, is seen through the visitor's own eyes, so no one is ever
-  drawn (no hands, gloves or suit), and the swing is a plain line from above. (A
-  third-person fall with our own club-member figure was tried and replaced at the
-  club's request.) The club then pointed to a film scene as the mood to aim
-  for; only generic camera language was taken from it (a held breath at the edge,
-  the camera rolling the city upside down, slow motion that ramps back up, a
-  comic-print texture). No shot, character or design from the film is copied.
+  from the comics. The opening (club's request, after three takes on a rooftop leap
+  and fall) is a newsroom scene: the club asked for the comics' newspaper editor
+  yelling at the hero's photographer alter ego for pictures of the club, then the
+  photographer posting them and pulling up the website. Both characters are the
+  comics' and would need Marvel's permission, so we drew OUR OWN: an editor who is
+  bald, with round glasses, a bow tie and suspenders (no flat-top, mustache or cigar),
+  and a young club photographer seen from behind in a purple club hoodie with a gold
+  W and a gold beanie. Neither is named, and the editor's lines are our own words, not
+  the comics' catchphrases. The posted photos and the website on the laptop are our
+  own drawings of the club and of this site.
 - Stack: Vite + TypeScript, three.js, GSAP ScrollTrigger, Lenis. No UI framework.
 - Architecture rules learned in discovery: one persistent WebGL canvas behind
   the page; Lenis driven from gsap.ticker so scroll, ScrollTrigger and three.js
@@ -741,24 +742,18 @@ Bright and collectible. The card is the interface.
     the heading underline, newspaper-slug labels with a red bar, a red rim on buttons
     and a silver thread rim on cards. The table section's own dark background is
     given back.
-  - The opening (about 5.5 s, first person, no words on screen) follows the
-    director's shot list in design/spm-opening-shot-list.md. The run: a handheld
-    run across the roof at night (`.spm-bobber` carries the footfall bob, so it never
-    fights `.spm-start`'s jump and pitch), tar seams streaming under you on a
-    perspective floor, two rooftop units sweeping past, the parapet closing in (the
-    roof's height shrinks), speed lines at the edges. The edge: a lift off the last
-    step and a held beat over the skyline. The drop: you look down and fall between
-    real 3D buildings. They are CSS 3D boxes built by `city3d()` in spm.ts (six towers a
-    side, each a lit front, a shaded side facing the street and a roof, sizes from a
-    fixed pattern, the street glowing below). `.spm-world` is the camera (spm-dive3d:
-    it pitches from the edge to looking straight down, falls with a speed ramp, fast,
-    a slow-motion middle, fast again, and rolls about 30 degrees); `.spm-3d` carries a
-    small handheld shake, `.spm-rush` the wind streaks from the middle of the frame,
-    with glints of glass and a print dot screen over it. The catch: a line snaps taut
-    from above and the view swings up and out over the rooftops; a flash changes the
-    theme. Driven by the flash's animationend
-    with an 8 s safety skip; a press or any key skips it. Change the timing in the
-    shot list first, then in spm.css.
+  - The opening (about 5.2 s, then the fade) follows the shot list in
+    design/spm-opening-shot-list.md. The editor's office at night (`.spm-s1`: our own
+    SVG editor EDITOR, the wall OFFICE, a window with blinds): a slow push in, a desk
+    slam with a screen shake and papers flying, two speech bubbles. A whip pan to the
+    photographer's desk (`.spm-s2`: our own photographer KID from behind, a window, a
+    laptop whose screen is page elements): three club photos appear in a post, the
+    pointer clicks Post, a "Posted" toast, then the site slides up over it like a new
+    tab and the camera pushes into the screen; a pale flash hands over to the page.
+    The bubbles, the post's name and caption and the site's name come from club.json
+    and are set as text. Driven by the flash's animationend with an 8 s safety skip;
+    a press or any key skips it. Change the timing in the shot list first, then in
+    spm.css.
   - Eggs (every 20 s, see Egg timing): a small spider drops on its thread and climbs
     back, a web spun in a corner, a spinning newspaper with a joke Magic headline, a
     single photographer's flash from a corner, and a skyline that rises with its

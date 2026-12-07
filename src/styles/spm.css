@@ -41,100 +41,132 @@ html[data-set="spm"] .nav { border-bottom: 3px solid var(--gold); }
 html[data-set="spm"] main .face { box-shadow: 0 0 0 .5cqw #cfd6e6, 0 5cqw 11cqw rgba(5, 10, 30, .35); }
 html[data-set="spm"] :is(.phases, .tally) { box-shadow: 0 0 0 2px var(--gold); }
 
-/* ---- The opening: a first-person run off a rooftop, a fall, and a swing up ------- */
-/* Follows design/spm-opening-shot-list.md. Seen through the visitor's own eyes, so no
-   one is ever drawn: only the city. No words on screen. The camera language (a
-   handheld run, a held beat at the edge, the city rolling upside down, slow motion
-   that ramps back up, a comic-print texture) is generic film technique; no shot,
-   character or design from any film is copied. */
+/* ---- The opening: the newsroom ------------------------------------------------- */
+/* Follows design/spm-opening-shot-list.md. Two characters of our own: a newspaper
+   editor (bald, round glasses, a bow tie and suspenders) and a young club photographer
+   (a purple club hoodie with a gold W and a gold beanie, seen from behind). Neither is
+   any character from the comics or films, and nobody is named. The editor yells for
+   photos of the club; the photographer posts them and then pulls up the website, and
+   the camera pushes into the screen. The camera language (a push-in, a desk slam with
+   a screen shake, a whip pan, a push into a screen) is generic. */
 .spm-intro { position: fixed; inset: 0; z-index: 120; overflow: hidden; cursor: pointer; background: #050816; animation: spm-in .25s ease-out both; }
 .spm-intro.is-out { animation: spm-out .6s ease-in both; pointer-events: none; }
 @keyframes spm-in { from { opacity: 0; } }
 @keyframes spm-out { to { opacity: 0; } }
+.spm-shot { position: absolute; inset: 0; overflow: hidden; }
+.spm-shot > svg.bg { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
 
-/* The city at night from a rooftop. Used twice: for the run and after the swing. */
-.spm-horizon { position: absolute; inset: 0; background: linear-gradient(180deg, #050a24 0%, #141a4a 45%, #5a1e4a 72%, #ff7a5c 86%, #1a0a20 100%); }
-.spm-horizon svg { position: absolute; left: 0; right: 0; bottom: 0; width: 100%; height: 56vh; display: block; }
-.spm-horizon .win { fill: #ffd37a; opacity: .85; }
+/* Shot 1, the editor's office at night: a slow push in, then the slam. */
+.spm-s1 { background: linear-gradient(180deg, #121a3e 0%, #1b1f4a 60%, #2a1838 100%);
+  animation: spm-push1 2.4s cubic-bezier(.3, 0, .6, 1) both, spm-shake .07s steps(2) .55s 5 alternate, spm-whipout .22s cubic-bezier(.6, 0, 1, .6) 2.3s forwards; }
+@keyframes spm-push1 { from { transform: scale(1); } to { transform: scale(1.1); } }
+@keyframes spm-shake { from { translate: -8px 4px; } to { translate: 8px -5px; } }
+@keyframes spm-whipout { to { transform: scale(1.1) translateX(-110%); filter: blur(10px); } }
+.spm-lamp { position: absolute; left: 50%; top: 0; width: 120vmax; height: 120vmax; margin-left: -60vmax; margin-top: -55vmax; pointer-events: none;
+  background: radial-gradient(closest-side, rgba(255, 196, 110, .34), rgba(255, 196, 110, .08) 55%, transparent); }
+.spm-editor { position: absolute; left: 50%; bottom: 0; height: min(80vh, 150vw); aspect-ratio: 600 / 700; translate: -50% 0; }
+.spm-editor svg { display: block; width: 100%; height: 100%; overflow: visible; }
+.spm-editor .bod { transform-box: view-box; transform-origin: 300px 700px; animation: spm-lunge .35s cubic-bezier(.3, 1.6, .5, 1) .45s both; }
+@keyframes spm-lunge { 0% { transform: none; } 40% { transform: translateY(26px) scale(1.04); } 100% { transform: translateY(8px) scale(1.02); } }
+.spm-editor .mouth { transform-box: fill-box; transform-origin: 50% 0; animation: spm-yell .12s ease-in-out .55s 12 alternate both; }
+@keyframes spm-yell { from { transform: scaleY(.75); } to { transform: scaleY(1.1); } }
+.spm-editor .desk { transform-box: view-box; transform-origin: 300px 700px; animation: spm-desk .3s ease-out .55s both; }
+@keyframes spm-desk { 0% { transform: none; } 30% { transform: translateY(8px); } 100% { transform: none; } }
+/* Papers fly off the desk on the slam. */
+.spm-papers i { position: absolute; left: 50%; bottom: 22vh; width: clamp(28px, 4vw, 52px); aspect-ratio: .78; background: #f3efe6; box-shadow: inset 0 0 0 2px #1a1d2b, inset 0 -8px 0 -6px #9aa0b8; opacity: 0;
+  animation: spm-paper 1.4s cubic-bezier(.2, .7, .4, 1) .55s both; }
+@keyframes spm-paper { 0% { opacity: 1; transform: translate(0, 0) rotate(0deg); } 80% { opacity: 1; } 100% { opacity: 0; transform: translate(var(--dx), var(--dy)) rotate(var(--r)); } }
+/* Speech bubbles. Built from club.json as text. */
+.spm-say { position: absolute; z-index: 2; max-width: min(78vw, 560px); padding: .55em .9em; border-radius: 1.2em; background: #fff; color: #14101f; border: 4px solid #14101f;
+  font-family: Anton, Impact, sans-serif; font-size: clamp(20px, 3.6vw, 44px); line-height: 1.05; text-transform: uppercase; letter-spacing: .01em; box-shadow: 6px 6px 0 #14101f;
+  transform-origin: var(--tail, 30%) 120%; opacity: 0; animation: spm-pop-in .3s cubic-bezier(.3, 1.8, .5, 1) var(--at) both; }
+.spm-say::after { content: ""; position: absolute; left: var(--tail, 30%); top: 100%; width: 26px; height: 30px; margin-top: -2px; background: #fff; border: 4px solid #14101f; border-top: 0; clip-path: polygon(0 0, 100% 0, 30% 100%); }
+.spm-say.a { left: 6vw; top: 8vh; --at: .6s; --tail: 70%; }
+.spm-say.b { right: 6vw; top: 30vh; --at: 1.3s; --tail: 25%; font-size: clamp(18px, 3vw, 36px); background: #ffe9a8; }
+.spm-say.b::after { background: #ffe9a8; }
+@keyframes spm-pop-in { 0% { opacity: 0; transform: scale(.2) rotate(-6deg); } 100% { opacity: 1; transform: scale(1) rotate(-2deg); } }
 
-/* Shot 1, the run. .spm-start carries the big moves (the jump, the pitch over); the
-   bobber inside carries the footfalls, so the two never fight over one transform. */
-.spm-start { animation: spm-lift .34s ease-out 1.38s both, spm-pitch .36s cubic-bezier(.5, 0, .9, .4) 1.72s forwards; }
-@keyframes spm-lift { from { transform: none; } to { transform: translateY(5%) scale(1.04); } }
-@keyframes spm-pitch { from { transform: translateY(5%) scale(1.04); } to { transform: translateY(-130%) scale(1.35); } }
-.spm-bobber { position: absolute; inset: -4%; animation: spm-bob .17s ease-in-out .08s 8 alternate both; }
-@keyframes spm-bob { from { transform: translateY(0) rotate(-.5deg); } to { transform: translateY(1.6%) rotate(.6deg); } }
+/* The whip pan between the two shots. */
+.spm-whip { position: absolute; inset: 0; z-index: 3; pointer-events: none; opacity: 0;
+  background: repeating-linear-gradient(90deg, rgba(255, 255, 255, .0) 0 30px, rgba(255, 255, 255, .22) 30px 34px, rgba(255, 255, 255, 0) 34px 90px);
+  animation: spm-whip .4s ease-out 2.28s both; }
+@keyframes spm-whip { 0% { opacity: 0; transform: translateX(30%); } 40% { opacity: 1; } 100% { opacity: 0; transform: translateX(-30%); } }
 
-/* The rooftop rushes toward us: the parapet comes closer (the roof gets shorter on
-   screen), tar seams stream under us, and two rooftop units sweep past. */
-.spm-roof { position: absolute; left: 0; right: 0; bottom: 0; height: 46vh; overflow: hidden; animation: spm-approach 1.4s cubic-bezier(.45, 0, .85, .6) both, spm-roofaway .3s ease-in 1.4s forwards; }
-@keyframes spm-approach { from { height: 46vh; } to { height: 9vh; } }
-@keyframes spm-roofaway { to { transform: translateY(120%); } }
-.spm-floor { position: absolute; inset: 0; background: linear-gradient(180deg, #1c2036, #0b0d18); overflow: hidden; }
-.spm-floor::before { content: ""; position: absolute; left: -60%; right: -60%; top: 0; height: 300%; transform: perspective(420px) rotateX(64deg); transform-origin: 50% 0;
-  background: repeating-linear-gradient(0deg, rgba(130, 140, 190, .24) 0 2px, transparent 2px 70px), repeating-linear-gradient(90deg, rgba(130, 140, 190, .14) 0 2px, transparent 2px 140px);
-  animation: spm-seams 1.4s cubic-bezier(.4, 0, .9, .7) both; }
-@keyframes spm-seams { from { background-position: 0 0, 0 0; } to { background-position: 0 1400px, 0 0; } }
-.spm-parapet { position: absolute; left: -5%; right: -5%; top: 0; height: 3.4vh; z-index: 1; background: linear-gradient(180deg, #6a72a0, #2a2f4a); box-shadow: 0 8px 14px rgba(0, 0, 0, .55); }
-.spm-unit { position: absolute; bottom: 70%; width: 9vw; aspect-ratio: 1.4; z-index: 2; border-radius: 3px; background: linear-gradient(180deg, #4a5274, #22273e); box-shadow: inset 0 0 0 2px rgba(0, 0, 0, .35); }
-.spm-unit::before { content: ""; position: absolute; left: 18%; right: 18%; top: 20%; height: 40%; border-radius: 50%; background: repeating-linear-gradient(90deg, #14182a 0 3px, #2e3452 3px 6px); }
-.spm-unit.l { left: 28%; animation: spm-passl .8s cubic-bezier(.5, 0, .9, .5) .15s both; }
-.spm-unit.r { right: 28%; animation: spm-passr .8s cubic-bezier(.5, 0, .9, .5) .55s both; }
-@keyframes spm-passl { from { transform: translate(0, 0) scale(.4); opacity: 0; } 15% { opacity: 1; } to { transform: translate(-46vw, 60vh) scale(4); opacity: 1; } }
-@keyframes spm-passr { from { transform: translate(0, 0) scale(.4); opacity: 0; } 15% { opacity: 1; } to { transform: translate(46vw, 60vh) scale(4); opacity: 1; } }
-/* Speed lines at the frame edges as we near the edge. */
-.spm-speed { position: absolute; inset: -20%; z-index: 3; pointer-events: none; opacity: 0; background: repeating-conic-gradient(from 0deg at 50% 60%, rgba(255, 255, 255, .12) 0 .5deg, transparent .5deg 6deg);
-  -webkit-mask: radial-gradient(circle at 50% 60%, transparent 0 30%, #000 60%); mask: radial-gradient(circle at 50% 60%, transparent 0 30%, #000 60%); animation: spm-speed .9s ease-in .6s both; }
-@keyframes spm-speed { 0% { opacity: 0; } 70% { opacity: 1; } 100% { opacity: 0; } }
+/* Shot 2, the photographer's desk at night, over the shoulder. */
+.spm-s2 { background: linear-gradient(180deg, #0b1030 0%, #151a44 70%, #22163a 100%); transform: translateX(110%);
+  transform-origin: 59% 40%; animation: spm-whipin .26s cubic-bezier(0, .4, .4, 1) 2.36s forwards, spm-dive 1s cubic-bezier(.6, 0, .9, .5) 4.05s forwards; }
+@keyframes spm-whipin { from { transform: translateX(110%); filter: blur(10px); } to { transform: none; filter: none; } }
+@keyframes spm-dive { from { transform: none; } to { transform: scale(4.2); } }
+.spm-win { position: absolute; left: 6%; top: 6%; width: 38%; height: 46%; border: 6px solid #2a2f55; border-radius: 4px; overflow: hidden;
+  background: linear-gradient(180deg, #050a24 0%, #141a4a 50%, #5a1e4a 85%, #ff7a5c 100%); }
+.spm-win svg { position: absolute; left: 0; right: 0; bottom: 0; width: 100%; height: 70%; display: block; }
+.spm-win .win { fill: #ffd37a; opacity: .8; }
+.spm-s1 .spm-win { left: 31%; top: 7%; width: 38%; height: 40%; }
+.spm-s1 .spm-win::after { content: ""; position: absolute; inset: 0; background: repeating-linear-gradient(180deg, rgba(44, 51, 94, .85) 0 9px, transparent 9px 26px); }
+.spm-tabletop { position: absolute; left: 0; right: 0; bottom: 0; height: 20%; background: linear-gradient(180deg, #3b2a3a, #20152a); box-shadow: 0 -2px 0 #4a3650; }
+/* The laptop. Its screen is page elements, so the words are crisp at any size. */
+.spm-laptop { position: absolute; left: 50%; top: 40%; width: min(64vw, 720px); aspect-ratio: 16 / 10.4; translate: -36% -50%; }
+.spm-screen { position: absolute; inset: 0; border: clamp(6px, 1vw, 12px) solid #1a1d2b; border-radius: 10px; background: #e9e6f2; overflow: hidden;
+  box-shadow: 0 0 60px rgba(140, 170, 255, .45), 0 0 0 2px #3a3f60; font-family: "Hanken Grotesk", system-ui, sans-serif; color: #1b1033; }
+.spm-base { position: absolute; left: -7%; right: -7%; top: 100%; height: clamp(10px, 1.6vw, 18px); background: linear-gradient(180deg, #7a7f9c, #3a3f5c); border-radius: 0 0 14px 14px; }
+/* The post: the club's photos (our own drawings), a caption and a Post button. */
+.spm-post { position: absolute; inset: 0; padding: 4% 5%; display: grid; grid-template-rows: auto 1fr auto; gap: 3%; font-size: clamp(9px, 1.5vw, 17px); }
+.spm-post .who { display: flex; align-items: center; gap: .6em; font-weight: 700; }
+.spm-post .who b { display: grid; place-items: center; width: 2.2em; aspect-ratio: 1; border-radius: 50%; background: #4b2e83; color: #c9a23f; font-weight: 900; }
+.spm-post .pics { display: grid; grid-template-columns: repeat(3, 1fr); gap: 3%; min-height: 0; }
+.spm-post .pics i { border-radius: 6px; background: radial-gradient(circle at 50% 45%, rgba(255, 196, 110, .55), transparent 60%), #3d1d7a; box-shadow: inset 0 0 0 3px #f3e7d3; position: relative; overflow: hidden; opacity: 0; animation: spm-pic .3s ease-out var(--d) both; }
+.spm-post .pics i::before, .spm-post .pics i::after { content: ""; position: absolute; width: 22%; aspect-ratio: 5 / 7; border-radius: 3px; background: #c9a23f; box-shadow: 0 0 0 2px #1b1033; top: 30%; }
+.spm-post .pics i::before { left: 22%; rotate: -12deg; }
+.spm-post .pics i::after { right: 22%; rotate: 9deg; background: #f1edf9; }
+@keyframes spm-pic { from { opacity: 0; transform: scale(.8); } to { opacity: 1; transform: none; } }
+.spm-post .cap { display: flex; align-items: center; justify-content: space-between; gap: 1em; }
+.spm-post .cap span { font-size: .95em; }
+.spm-post .btn { flex: none; display: grid; padding: .45em 1.2em; border-radius: 999px; background: #4b2e83; color: #fff; font-weight: 800; animation: spm-press .2s ease-out 3.18s both; }
+.spm-post .btn span { grid-area: 1 / 1; text-align: center; }
+.spm-post .btn .d { opacity: 0; animation: spm-on 0s linear 3.28s forwards; }
+.spm-post .btn .p { animation: spm-off 0s linear 3.28s forwards; }
+@keyframes spm-press { 0% { transform: none; } 50% { transform: scale(.88); background: #2e1a55; } 100% { transform: none; background: #2f8f5a; } }
+@keyframes spm-on { to { opacity: 1; } }
+@keyframes spm-off { to { opacity: 0; } }
+/* The pointer moves to Post and clicks. */
+.spm-cursor { position: absolute; left: 30%; top: 70%; z-index: 2; width: clamp(14px, 2vw, 24px); animation: spm-aim .55s cubic-bezier(.4, 0, .2, 1) 2.65s both; }
+.spm-cursor svg { display: block; width: 100%; }
+@keyframes spm-aim { to { left: 86%; top: 88%; } }
+/* "Posted" toast, then the site opens over the post like a new tab. */
+.spm-toast { position: absolute; left: 50%; top: 8%; translate: -50% 0; z-index: 2; padding: .4em 1em; border-radius: 999px; background: #1b1033; color: #fff; font-size: clamp(9px, 1.4vw, 15px); font-weight: 700; opacity: 0; animation: spm-toast .7s ease-out 3.3s both; }
+@keyframes spm-toast { 0% { opacity: 0; transform: translateY(-40%); } 25%, 75% { opacity: 1; transform: none; } 100% { opacity: 0; } }
+.spm-site { position: absolute; inset: 0; z-index: 3; background: #f1edf9; transform: translateY(102%); animation: spm-open .32s cubic-bezier(.2, .8, .3, 1) 3.65s forwards; display: grid; grid-template-rows: auto 1fr; }
+@keyframes spm-open { to { transform: none; } }
+.spm-site .bar { display: flex; align-items: center; justify-content: space-between; padding: 2.2% 4%; background: #1b1033; color: #f1edf9; font-family: Anton, Impact, sans-serif; font-size: clamp(9px, 1.5vw, 17px); letter-spacing: .04em; }
+.spm-site .bar i { width: 30%; height: .5em; border-radius: 99px; background: #4b2e83; }
+.spm-site .hero { display: grid; grid-template-columns: 1.2fr 1fr; align-items: center; gap: 4%; padding: 4% 6%; background: radial-gradient(circle, rgba(75, 46, 131, .12) 1px, transparent 1.5px) 0 0 / 10px 10px; }
+.spm-site h3 { margin: 0; font-family: Anton, Impact, sans-serif; font-weight: 400; font-size: clamp(16px, 4.2vw, 50px); line-height: .95; color: #1b1033; text-transform: uppercase; }
+.spm-site h3 em { font-style: normal; color: #4b2e83; }
+.spm-site .cards { position: relative; width: 100%; aspect-ratio: 1.25; }
+.spm-site .cards i { position: absolute; top: 10%; height: 80%; aspect-ratio: 5 / 7; border-radius: 6px; border: 3px solid #1b1033; }
+.spm-site .cards i:nth-child(1) { left: 0; rotate: -10deg; background: #4b2e83; }
+.spm-site .cards i:nth-child(2) { left: 18%; rotate: -2deg; background: #4b2e83; }
+.spm-site .cards i:nth-child(3) { left: 36%; rotate: 7deg; background: linear-gradient(135deg, #f6e7b0, #c9a23f 40%, #ffd9f0 70%, #b8e8ff); }
+/* The photographer, from behind, in the bottom-left foreground. */
+.spm-kid { position: absolute; left: -2%; bottom: -4%; z-index: 2; height: min(62vh, 120vw); aspect-ratio: 400 / 500; }
+.spm-kid svg { display: block; width: 100%; height: 100%; }
+.spm-kid { animation: spm-lean 1.3s ease-in-out 2.5s both; }
+@keyframes spm-lean { 0% { transform: none; } 50% { transform: translate(1.5%, -1%) rotate(1.5deg); } 100% { transform: translate(-1%, 0) rotate(-1deg); } }
 
-/* Shot 3, the drop, in first person and in real 3D: you look down between the
-   towers as you fall. The canyon is CSS 3D boxes (spm.ts, city3d()); the camera is
-   the visitor's own eyes, so no one is drawn. It pitches from the edge down into
-   the street, the walls rush up past the edges of the frame with a speed ramp (fast
-   off the edge, a slow-motion middle, fast again), and the view rolls slowly. */
-.spm-fall { position: absolute; inset: 0; opacity: 0; overflow: hidden; background: linear-gradient(180deg, #050a24 0%, #121848 55%, #3a1440 100%); animation: spm-show .2s ease-out 1.85s forwards, spm-hide .3s ease-in 4.3s forwards; }
-@keyframes spm-show { to { opacity: 1; } }
-@keyframes spm-hide { to { opacity: 0; } }
-.spm-3d { position: absolute; inset: 0; perspective: 900px; perspective-origin: 50% 50%; animation: spm-shake .09s steps(2) 1.85s 27 alternate both; }
-@keyframes spm-shake { from { transform: translate(0, 0); } to { transform: translate(3px, -2px); } }
-.spm-world { position: absolute; left: 50%; top: 50%; width: 0; height: 0; transform-style: preserve-3d; animation: spm-dive3d 2.45s linear 1.85s both; }
-@keyframes spm-dive3d {
-  0% { transform: rotateZ(0deg) rotateX(-55deg) translate3d(0, -700px, 550px); animation-timing-function: cubic-bezier(.3, .6, .6, 1); }
-  20% { transform: rotateZ(6deg) rotateX(-84deg) translate3d(0, -1300px, 550px); animation-timing-function: cubic-bezier(.3, 0, .7, 1); }
-  55% { transform: rotateZ(16deg) rotateX(-88deg) translate3d(0, -1850px, 550px); animation-timing-function: cubic-bezier(.5, 0, .9, .6); }
-  100% { transform: rotateZ(30deg) rotateX(-88deg) translate3d(0, -3500px, 550px); }
-}
-.spm-b { position: absolute; left: 0; top: 0; transform-style: preserve-3d; }
-.spm-f { position: absolute; left: 0; top: 0; transform-origin: 0 0; background-color: #0d1433;
-  background-image: repeating-linear-gradient(90deg, transparent 0 14px, #0d1433 14px 40px), repeating-linear-gradient(180deg, rgba(255, 214, 120, var(--lit, .7)) 0 14px, transparent 14px 46px);
-  background-size: 100% 100%, 100% 46px; box-shadow: inset 0 0 0 2px rgba(0, 0, 0, .35); }
-.spm-f.side { --lit: .45; filter: brightness(.72); }
-.spm-f.top { background: linear-gradient(135deg, #2a3058, #161b38); box-shadow: inset 0 0 0 3px #3a4170; }
-.spm-ground { position: absolute; left: -1400px; top: 0; width: 2800px; height: 3200px; transform-origin: 0 0; background: radial-gradient(40% 30% at 50% 60%, #ff8a5a 0%, #a2304a 35%, #1a0a20 75%); }
-
-/* Wind: streaks rushing out from the middle of the frame, strong while the fall is
-   fast and faint in the slow-motion middle. */
-.spm-rush { position: absolute; inset: -30%; z-index: 2; pointer-events: none; opacity: 0;
-  background: repeating-conic-gradient(from 0deg at 50% 50%, rgba(255, 255, 255, .16) 0 .4deg, transparent .4deg 5deg);
-  -webkit-mask: radial-gradient(circle at 50% 50%, transparent 0 22%, #000 55%); mask: radial-gradient(circle at 50% 50%, transparent 0 22%, #000 55%);
-  animation: spm-rush 2.45s linear 1.85s both; }
-@keyframes spm-rush { 0% { opacity: 0; transform: rotate(0deg) scale(1); } 12% { opacity: .9; } 30%, 52% { opacity: .25; } 85% { opacity: 1; } 100% { opacity: .6; transform: rotate(14deg) scale(1.15); } }
-.spm-glints i { position: absolute; left: var(--x); top: var(--y); width: var(--s); aspect-ratio: 1; rotate: 45deg; background: linear-gradient(135deg, rgba(255, 255, 255, .9), rgba(160, 200, 255, .2)); opacity: 0; animation: spm-glint 2.2s ease-in-out var(--d) both; }
-@keyframes spm-glint { 0% { opacity: 0; transform: translate(0, 0); } 30% { opacity: .9; } 100% { opacity: 0; transform: translate(var(--dx), -22vh) rotate(160deg); } }
+/* A comic dot screen over everything, and the flash that hands over to the page. */
 .spm-dots { position: absolute; inset: 0; z-index: 3; pointer-events: none; background: radial-gradient(circle, rgba(255, 255, 255, .07) 1.2px, transparent 1.6px) 0 0 / 7px 7px; mix-blend-mode: screen; }
-
-/* Shot 4, the catch: a line snaps taut from above... */
-.spm-line { position: absolute; left: 50%; top: 0; z-index: 3; width: 3px; height: 54vh; margin-left: -1.5px; background: linear-gradient(180deg, #fff, #dbe8ff); box-shadow: 0 0 10px #bfe6ff; transform-origin: 50% 0; transform: scaleY(0); animation: spm-shoot .16s ease-out 4.05s forwards, spm-hide .3s ease-in 4.7s forwards; }
-@keyframes spm-shoot { to { transform: scaleY(1); } }
-/* ...and we swing up and out over the rooftops into open sky. */
-.spm-end { opacity: 0; transform-origin: 50% 0; animation: spm-swing 1s cubic-bezier(.2, .8, .3, 1) 4.2s both; }
-@keyframes spm-swing { 0% { opacity: 0; transform: translateY(70%) rotate(-22deg) scale(1.4); } 15% { opacity: 1; } 100% { opacity: 1; transform: none; } }
-.spm-whoosh { position: absolute; inset: 0; z-index: 2; pointer-events: none; opacity: 0; background: repeating-linear-gradient(170deg, transparent 0 40px, rgba(255, 255, 255, .12) 40px 42px); animation: spm-whoosh .7s ease-out 4.2s both; }
-@keyframes spm-whoosh { 0% { opacity: 0; transform: translateY(20%); } 30% { opacity: 1; } 100% { opacity: 0; transform: translateY(-20%); } }
-
-/* Shot 5: the page is revealed under a warm flash. */
-.spm-flash { position: absolute; inset: 0; z-index: 4; opacity: 0; pointer-events: none; background: radial-gradient(circle at 50% 40%, #fff 0%, #ffe3e4 40%, #ff5a5f 80%, #1b2f6b 100%); animation: spm-flash .5s ease-in 5.05s both; }
+.spm-flash { position: absolute; inset: 0; z-index: 4; opacity: 0; pointer-events: none; background: radial-gradient(circle at 50% 40%, #fff 0%, #f6f2ff 50%, #f1edf9 100%); animation: spm-flash .45s ease-in 4.7s both; }
 @keyframes spm-flash { to { opacity: 1; } }
+
+/* Phones: the bubbles stack at the top; the photographer is smaller. */
+@media (max-width: 700px) {
+  .spm-say.a { left: 5vw; right: 5vw; top: 6vh; }
+  .spm-say.b { left: 12vw; right: 5vw; top: 25vh; }
+  .spm-laptop { width: 90vw; translate: -50% -60%; }
+  .spm-s2 { transform-origin: 50% 36%; }
+  .spm-kid { height: 40vh; }
+  .spm-win { width: 70%; height: 30%; left: 15%; }
+}
 
 /* ---- Eggs ---------------------------------------------------------------------- */
 /* A small spider drops on its thread, bobs, and climbs back up. */

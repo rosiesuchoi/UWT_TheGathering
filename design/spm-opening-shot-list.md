@@ -1,25 +1,24 @@
-# Spider-Man theme opening: director's shot list
+# Spider-Man theme opening: shot list
 
-A brief written the way a film director would hand it to an animation team. It is
-the spec for `src/ui/extras/spm.ts` and the opening section of `src/styles/spm.css`.
+The spec for the opening in `src/ui/extras/spm.ts` and `src/styles/spm.css`.
 
 ## Intent
 
-One unbroken first-person shot, about five seconds, that makes the visitor feel the
-drop in their stomach and then the lift. No words on screen. The club's details are
-everywhere else on the site; this moment is pure feeling. The audience never sees
-who is running or falling: they *are* the one running and falling.
+A five-second comic newsroom gag that ends on this website. A furious editor wants
+photos of the club; a club photographer posts them and pulls up the site; we push
+into the screen and land on the real page.
 
 ## Rules for the whole piece
 
-- **Point of view:** first person throughout. No body, hands, gloves, suit, mask or
-  emblem ever enters frame. The swing is a plain line from above.
-- **Our own world:** an original night city. No shot, character, costume, logo or
-  design is lifted from any film, comic or game. Only general camera language.
-- **Grade (keep the current look):** deep navy sky, magenta haze over the horizon,
-  amber window light, a hot coral street glow far below. A fine comic-print dot screen
-  over the fall. Nothing desaturated or realistic.
-- **No titles, no captions, no logos.**
+- **Our own characters.** The club asked for the comics' newspaper editor and the
+  hero's photographer alter ego. Those are Marvel's characters, so both are our own
+  drawings: an editor who is bald, with round glasses, a bow tie and suspenders (no
+  flat-top, mustache or cigar), and a young club photographer seen from behind in a
+  purple club hoodie with a gold W and a gold beanie. Nobody is named, no line is
+  taken from the comics or films, and there is no hero, mask, suit or emblem.
+- **Words come from club.json** and go in as text: the club's name, the format, the
+  nights and the time.
+- **Grade:** night navy, warm desk-lamp light, a fine comic-print dot screen.
 - **Always skippable:** any click or key ends it at once. Under reduced motion it does
   not play at all.
 
@@ -27,17 +26,14 @@ who is running or falling: they *are* the one running and falling.
 
 | # | Name | Time | Camera | What we see | Notes |
 |---|------|------|--------|-------------|-------|
-| 1 | The run | 0.0 to 1.4 s | Handheld POV, eye height. Forward dolly, accelerating. Footfall bob about three steps a second, slight roll on each step. | The rooftop at night rushing toward camera: tar seams streaming under us, two rooftop units sweeping past left and right, the parapet coming closer, the skyline rising over it. | The bob grows with speed. Speed streaks at the frame edges in the last half second. |
-| 2 | The edge | 1.4 to 1.75 s | The camera lifts off the last step and the bob stops dead. | The parapet drops out under frame; for a beat there is nothing below, only the skyline floating in silence. | The held beat is the whole point. Let it breathe. |
-| 3 | The drop | 1.85 to 4.3 s | POV pitches from the edge to straight down, then falls. Small handheld shake; a slow roll of about 30 degrees through the fall. | A canyon of real 3D towers (lit fronts, shaded sides, roofs) converging on the street glowing far below; the walls rush up past the edges of frame, wind streaks out from the middle, glints of glass. | Speed ramp: fast off the edge, slow motion in the middle, fast again before the catch. Print dot screen on. |
-| 4 | The catch | 4.05 to 5.2 s | A line snaps taut from above, then swing up and forward. | The skyline sweeps up into frame and we rise over the rooftops into open sky. | Whoosh streaks on the upswing. Settle into a calm frame. |
-| 5 | Out | 5.05 to 5.55 s | Hold. | A warm flash fills frame; the page is revealed under it. | The fade is the hand-off to the site. |
+| 1 | The office | 0.0 to 2.3 s | Locked off, slow push in. A short screen shake on the slam. | The editor behind a desk at night, a window with blinds, a filing cabinet, a framed front page with no words. At 0.45 s he slams the desk: papers fly. Bubble one at 0.6 s ("Where are my photos of {club}?!"), bubble two at 1.3 s ("On my desk by deadline!"). | Mouth chatters while he yells. |
+| 2 | Whip pan | 2.3 to 2.6 s | Whip pan right to left with motion blur and streaks. | | |
+| 3 | The post | 2.6 to 3.65 s | Over the shoulder of the photographer at a laptop by a night window. | A post from the club with three photos of a game night (our own drawings) and a caption of the nights. The pointer moves to Post and clicks; the button turns green and a "Posted" toast shows. | |
+| 4 | The site | 3.65 to 4.05 s | Hold. | The website slides up over the post like a new tab: the club's name, "Shuffle up. Draw seven." and the hero's cards. | |
+| 5 | Into the screen | 4.05 to 5.15 s | Push into the laptop screen until it fills the frame. | A pale flash at 4.7 s; the real page is revealed under it. | The fade is the hand-off to the site. |
 
 ## Done when
 
-- No text appears at any point.
-- The run reads as running (bob, passing objects, approaching edge) within the first
-  second, on a laptop and on a phone held upright.
-- The drop keeps the current look and coloring, and the buildings have real depth
-  (sides and roofs visible as the camera circles).
+- Both characters read as our own, at a glance, on a laptop and on a phone held upright.
+- Every word on screen comes from club.json or is our own line.
 - The whole piece is skippable, and nothing is left behind after it ends.

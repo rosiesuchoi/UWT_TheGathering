@@ -3,6 +3,38 @@
 Newest entry first. One entry per working session: what was done, what was
 decided, what is next.
 
+## Spider-Man opening, take six: the newsroom
+
+The club dropped the rooftop fall and asked for a newsroom scene instead: the comics'
+newspaper editor yelling at the hero's photographer for pictures of the club, then the
+photographer posting them and pulling up the website. Committed locally; not pushed yet.
+
+**Decided**
+- Both of those are Marvel's characters, so the scene uses our own: a bald editor with
+  round glasses, a bow tie and suspenders, and a young club photographer from behind in
+  a purple club hoodie with a gold W. Nobody is named and the lines are our own.
+
+**Done**
+- Shot 1: the editor's office at night. A slow push in, a desk slam with a screen
+  shake and flying papers, and two speech bubbles: "Where are my photos of MTG @ UWT?!"
+  and "On my desk by deadline!" (the name comes from club.json).
+- A whip pan to the photographer's desk: a post with three drawn game-night photos and
+  the nights as its caption, the pointer clicks Post, a "Posted" toast, then the site
+  slides up like a new tab and the camera pushes into the screen. A pale flash hands
+  over to the real page.
+- The rooftop run, the 3D fall and the swing are removed. The shot list
+  (design/spm-opening-shot-list.md) and CLAUDE.md are rewritten for the new scene.
+
+**Checked** (dev build, headless Chrome)
+- Type-check passes. Frames at eight moments at 1280 wide and three at phone width.
+  Behavior: the cover shows 0.39 s after the pick, the theme changes at about 5.5 s
+  and the cover is gone at about 6.1 s with nothing left behind; a press skips it in
+  about 0.64 s; reduced motion shows nothing; every egg plays and cleans up. No page
+  errors.
+
+**Not verified**
+- Safari, Firefox and a real phone.
+
 ## Spider-Man opening, take five: the 3D fall in first person
 
 The club asked for the fall to stay first person, so the visitor feels they are the
