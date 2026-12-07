@@ -3,6 +3,37 @@
 Newest entry first. One entry per working session: what was done, what was
 decided, what is next.
 
+## Spider-Man eggs: villains and friends instead of buildings
+
+The club asked for the Spider-Man eggs to drop the buildings and show the comics'
+villains and friends popping up instead: a rhinoceros-themed villain smashing out, a
+goblin villain flying across with the hero chasing. Committed locally; not pushed yet.
+
+**Decided**
+- Those are Marvel's characters, so every egg uses our own: an armored brute in a
+  ram-horned helmet, a small red goblin in an aviator cap on a plain rocket, our club
+  photographer swinging after it on a line, and the editor from the opening. Nobody is
+  named or labeled.
+
+**Done**
+- The smash: a hole cracks open at a screen edge, rubble and dust fly, the screen
+  shakes, and the brute bursts out, pauses and charges across.
+- The chase: the goblin streaks across on a smoking rocket and the photographer swings
+  after it.
+- The boss: the editor pops up from the bottom edge and yells a line of our own
+  ("Where are my photos?!", "Front page. Now!" and two more).
+- The skyline egg is gone. The three new eggs come up most often; the spider, the
+  corner web, the newspaper and the camera flash still play now and then.
+
+**Checked** (dev build, headless Chrome)
+- Type-check passes. Frames of each new egg at 1280 wide and the smash and boss at
+  phone width. Behavior: every egg plays, is hidden from screen readers, ignores the
+  pointer, and is gone afterwards; the opening, skip and reduced motion still behave.
+  No page errors.
+
+**Not verified**
+- Safari, Firefox and a real phone.
+
 ## The favorite-set picker moves to the top of the page
 
 The club asked for the favorite-set picker at the very top, so visitors can pick a

@@ -17,10 +17,13 @@
 //   corner   a web is spun in a corner, spokes first, then the spiral
 //   news     a newspaper spins in with a joke Magic headline
 //   camera   a photographer's flash from a corner (a single flash)
-//   skyline  a skyline rises along the bottom and its windows light up
+//   smash    our own armored brute bursts through a screen edge and charges across
+//   chase    our own red goblin on a rocket streaks across, our club photographer
+//            swinging after it on a plain line
+//   boss     the editor from the opening pops up from the bottom edge and yells
 // Hidden: the Konami code spins webs in all four corners, and pressing the club
 // mark in the nav three times spins in a newspaper about the club's first night.
-// Test switch: ?set=spm&egg=spider (or corner, news, camera, skyline, webs, paper).
+// Test switch: ?set=spm&egg=spider (or corner, news, camera, smash, chase, boss, webs, paper).
 //
 // The set is Marvel's and Sony's. Everything here is our own drawing and generic
 // city imagery: no hero, mask, suit, emblem, logo, lettering in the comics' style,
@@ -140,6 +143,58 @@ const KID = `<svg viewBox="0 0 400 500" aria-hidden="true"><g stroke="#14101f" s
   <rect x="122" y="190" width="156" height="30" rx="10" fill="#b08a2c"/>
 </g></svg>`;
 
+/** Our own armored brute, charging (300 x 300): a ram-horned helmet and steel plates. Not any character from the comics. */
+const BRUTE = `<svg viewBox="0 0 300 300" aria-hidden="true"><g stroke="#14101f" stroke-width="6" stroke-linejoin="round">
+  <path d="M60 300 L82 214 L122 222 L112 300Z M240 300 L218 214 L178 222 L188 300Z" fill="#3a4060"/>
+  <path d="M40 150 C40 108 92 92 150 92 C208 92 260 108 260 150 L246 230 C210 246 90 246 54 230Z" fill="#6a7290"/>
+  <path d="M96 128 L204 128 L192 206 L108 206Z" fill="#828aa8"/>
+  <path d="M70 150 L40 214 L72 236 L98 180Z M230 150 L260 214 L228 236 L202 180Z" fill="#555c7c"/>
+  <circle cx="54" cy="236" r="26" fill="#8a90ac"/><circle cx="246" cy="236" r="26" fill="#8a90ac"/>
+  <path d="M112 60 C112 30 188 30 188 60 L192 112 C170 124 130 124 108 112Z" fill="#555c7c"/>
+  <path d="M118 74 L182 74 L176 92 L124 92Z" fill="#14101f"/>
+  <path d="M128 80 L146 84 M172 80 L154 84" stroke="#ffb84d" stroke-width="7" stroke-linecap="round"/>
+  <path d="M112 54 C78 34 62 66 82 86 C96 98 110 86 100 74 C94 68 86 74 90 80" fill="none" stroke="#d8c8a0" stroke-width="16" stroke-linecap="round"/>
+  <path d="M188 54 C222 34 238 66 218 86 C204 98 190 86 200 74 C206 68 214 74 210 80" fill="none" stroke="#d8c8a0" stroke-width="16" stroke-linecap="round"/>
+  <g fill="#c9cfe4" stroke="none"><circle cx="110" cy="140" r="5"/><circle cx="190" cy="140" r="5"/><circle cx="116" cy="194" r="5"/><circle cx="184" cy="194" r="5"/></g>
+</g></svg>`;
+
+/** A hole punched in the screen's edge, with cracks running out of it (300 x 440). */
+const HOLE = `<svg viewBox="0 0 300 440" aria-hidden="true">
+  <path d="M0 60 L60 40 L90 90 L150 70 L170 140 L230 150 L200 220 L250 290 L170 300 L160 370 L90 350 L60 400 L0 380Z" fill="#07091a" stroke="#d9def0" stroke-width="5" stroke-linejoin="round"/>
+  <path d="M230 150 L290 120 M250 290 L300 330 M160 370 L190 430 M150 70 L180 10 M200 220 L270 214" fill="none" stroke="#d9def0" stroke-width="4" stroke-linecap="round"/>
+</svg>`;
+
+/** Our own red goblin riding a rocket (260 x 160): an aviator cap and goggles. Not any character from the comics. */
+const GOBLIN = `<svg viewBox="0 0 260 160" aria-hidden="true"><g stroke="#14101f" stroke-width="5" stroke-linejoin="round">
+  <path d="M30 96 L20 74 L52 86Z M30 124 L20 146 L52 134Z" fill="#c8283c"/>
+  <path d="M30 96 C30 86 200 82 236 100 C252 108 252 116 236 120 C200 138 30 134 30 124Z" fill="#9aa3c4"/>
+  <path d="M206 92 C224 96 240 104 246 110 C240 116 224 124 206 128Z" fill="#c8283c"/>
+  <path d="M80 92 L84 128 M120 90 L122 130" stroke-width="4"/>
+  <path d="M30 100 L6 104 L14 110 L0 116 L14 122 L6 128 L30 122Z" fill="#ffb84d" stroke="#ff7a4a" stroke-width="3"/>
+  <path d="M112 92 C104 70 112 52 126 48 L150 50 C162 58 160 78 152 92Z" fill="#6a4a2a"/>
+  <path d="M140 56 L176 24 L162 60Z M128 54 L96 30 L114 62Z" fill="#d8553a"/>
+  <circle cx="140" cy="58" r="22" fill="#d8553a"/>
+  <path d="M120 44 C124 30 158 28 162 44 L160 52 L120 52Z" fill="#6a4a2a"/>
+  <circle cx="132" cy="50" r="8" fill="#9fd4ff"/><circle cx="150" cy="50" r="8" fill="#9fd4ff"/>
+  <path d="M128 66 Q141 80 156 66Z" fill="#fff" stroke-width="3"/>
+  <path d="M150 88 L186 98" stroke-width="8" stroke-linecap="round"/>
+</g></svg>`;
+
+/** Our club photographer swinging on a line (200 x 260): purple club hoodie with a gold W, gold beanie, a camera. */
+const SWINGER = `<svg viewBox="0 0 200 260" aria-hidden="true"><g stroke="#14101f" stroke-width="5" stroke-linejoin="round" stroke-linecap="round">
+  <path d="M88 100 L100 14" stroke="#4b2e83" stroke-width="18"/><circle cx="100" cy="12" r="10" fill="${SKIN}"/>
+  <path d="M86 176 L64 214 L92 238 M136 176 L160 206 L134 236" fill="none" stroke="#2f3a66" stroke-width="20"/>
+  <path d="M84 234 L104 240 M128 234 L148 240" stroke="#f1edf9" stroke-width="12"/>
+  <path d="M80 98 C80 92 148 92 150 98 L150 180 L80 180Z" fill="#4b2e83"/>
+  <path d="M98 122 L106 150 L115 132 L124 150 L132 122" fill="none" stroke="#c9a23f" stroke-width="7"/>
+  <path d="M148 106 L178 140" stroke="#4b2e83" stroke-width="16"/>
+  <rect x="164" y="130" width="30" height="22" rx="4" fill="#3a3f5c"/><circle cx="179" cy="141" r="7" fill="#9fd4ff"/>
+  <circle cx="118" cy="70" r="26" fill="${SKIN}"/>
+  <path d="M92 62 C92 34 144 34 144 62Z" fill="#c9a23f"/><rect x="90" y="56" width="56" height="12" rx="5" fill="#b08a2c"/>
+  <circle cx="110" cy="76" r="3" fill="#14101f" stroke="none"/><circle cx="128" cy="76" r="3" fill="#14101f" stroke="none"/>
+  <path d="M110 88 Q119 94 128 88" fill="none" stroke-width="3"/>
+</g></svg>`;
+
 const CURSOR = '<svg viewBox="0 0 20 28" aria-hidden="true"><path d="M2 2 L2 22 L7 17 L11 26 L14 24 L10 16 L17 16Z" fill="#fff" stroke="#14101f" stroke-width="2"/></svg>';
 
 // ---- The opening --------------------------------------------------------------
@@ -253,8 +308,8 @@ function intro(reveal: () => void): { done: Promise<void>; skip: () => void } {
 
 // ---- Eggs ---------------------------------------------------------------------
 
-type Egg = 'spider' | 'corner' | 'news' | 'camera' | 'skyline' | 'webs' | 'paper';
-const EGGS: Egg[] = ['spider', 'corner', 'news', 'camera', 'skyline', 'webs', 'paper'];
+type Egg = 'spider' | 'corner' | 'news' | 'camera' | 'smash' | 'chase' | 'boss' | 'webs' | 'paper';
+const EGGS: Egg[] = ['spider', 'corner', 'news', 'camera', 'smash', 'chase', 'boss', 'webs', 'paper'];
 let busy = false;
 
 function hold(ms: number): void {
@@ -303,24 +358,36 @@ function camera(): void {
   node.style.setProperty('--y', pick(['12%', '88%']));
 }
 
-function skyline(): void {
-  hold(4500);
-  const blocks = [
-    [0, 90, 200], [96, 70, 260], [172, 110, 180], [288, 60, 300], [354, 100, 220], [460, 80, 280],
-    [546, 120, 190], [672, 70, 310], [748, 100, 230], [854, 90, 270], [950, 50, 200],
-  ];
-  let wins = '';
-  let shapes = '';
-  let n = 0;
-  for (const [x, w, h] of blocks) {
-    shapes += `<rect x="${x}" y="${340 - h!}" width="${w}" height="${h}" fill="#0d1433"/>`;
-    for (let wy = 340 - h! + 14; wy < 330; wy += 26) {
-      for (let wx = x! + 10; wx < x! + w! - 10; wx += 18) {
-        if ((wx * 3 + wy * 7) % 4 === 0) wins += `<rect class="win" x="${wx}" y="${wy}" width="8" height="12" style="--d:${(0.8 + (n++ % 40) * 0.05).toFixed(2)}s"/>`;
-      }
-    }
-  }
-  layer('spm-skyline', `<svg viewBox="0 0 1000 340" preserveAspectRatio="xMidYMax slice" aria-hidden="true">${shapes}${wins}</svg>`, 4500);
+/** A screen edge, picked at random, and how far down the screen it happens. */
+const edge = (): 'l' | 'r' => pick(['l', 'r'] as const);
+
+function smash(): void {
+  hold(3500);
+  const debris = Array.from(
+    { length: 10 },
+    () => `<i style="--s:${rand(10, 30).toFixed(0)}px;--dx:${rand(6, 40).toFixed(1)}vw;--dy:${rand(-30, 30).toFixed(1)}vh;--r:${rand(-400, 400).toFixed(0)}deg"></i>`,
+  ).join('');
+  const node = layer(
+    `spm-smash ${edge()}`,
+    `<div class="flip"><div class="hole">${HOLE}</div><div class="dust"></div><div class="debris">${debris}</div><div class="brute">${BRUTE}</div></div>`,
+    3400,
+  );
+  node.style.setProperty('--y', `${rand(45, 62).toFixed(0)}vh`);
+}
+
+function chase(): void {
+  hold(3400);
+  const node = layer(`spm-chase ${edge()}`, `<div class="flip"><div class="gob">${GOBLIN}</div><div class="swing">${SWINGER}</div></div>`, 3300);
+  node.style.setProperty('--y', `${rand(14, 34).toFixed(0)}vh`);
+}
+
+/** The editor's lines. Our own words, not any character's catchphrase. */
+const BOSS_LINES = ['Where are my photos?!', 'Front page. Now!', 'Deadline was five minutes ago!', 'Was that a board wipe? Get a photo!'];
+
+function boss(): void {
+  hold(3400);
+  const node = layer(`spm-boss ${edge()}`, `${EDITOR}<p class="spm-say"></p>`, 3300);
+  node.querySelector('.spm-say')!.textContent = pick(BOSS_LINES); // text, never markup
 }
 
 function webs(): void {
@@ -343,8 +410,12 @@ function play(egg: Egg): void {
       return news();
     case 'camera':
       return camera();
-    case 'skyline':
-      return skyline();
+    case 'smash':
+      return smash();
+    case 'chase':
+      return chase();
+    case 'boss':
+      return boss();
     case 'webs':
       return webs();
     case 'paper':
@@ -375,7 +446,7 @@ function startEggs(): () => void {
   const tick = (): void => {
     if (stopped) return;
     if (!canPlay()) return schedule(EGG_RETRY_MS);
-    const pool: Egg[] = ['spider', 'spider', 'corner', 'news', 'news', 'camera', 'skyline'];
+    const pool: Egg[] = ['smash', 'smash', 'chase', 'chase', 'boss', 'boss', 'spider', 'corner', 'news', 'camera'];
     last = pick(pool.filter((e) => e !== last));
     play(last);
     schedule(EGG_EVERY_MS);

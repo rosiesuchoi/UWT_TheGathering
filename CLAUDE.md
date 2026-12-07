@@ -187,6 +187,15 @@ obvious placeholders and list them under "Content still owed" below.
   W and a gold beanie. Neither is named, and the editor's lines are our own words, not
   the comics' catchphrases. The posted photos and the website on the laptop are our
   own drawings of the club and of this site.
+  The eggs (club's request): the club asked for the comics' villains and friends
+  popping up, such as a rhinoceros-themed villain smashing out of a wall and a goblin
+  villain flying across with the hero chasing. Those are Marvel's characters, so the
+  eggs use our own: an armored brute in a helmet with curled RAM horns (no rhino horn
+  or hide), a small RED goblin of the Magic kind in an aviator cap and goggles riding a
+  plain rocket (no glider, bombs, mask or green-and-purple costume), our club
+  photographer swinging after it on a plain line (no hero, mask or suit), and the
+  editor from the opening. None is named or labeled. The club also asked for no
+  buildings in the eggs, so the skyline egg was removed.
 - Stack: Vite + TypeScript, three.js, GSAP ScrollTrigger, Lenis. No UI framework.
 - Architecture rules learned in discovery: one persistent WebGL canvas behind
   the page; Lenis driven from gsap.ticker so scroll, ScrollTrigger and three.js
@@ -758,14 +767,21 @@ Bright and collectible. The card is the interface.
     and are set as text. Driven by the flash's animationend with an 8 s safety skip;
     a press or any key skips it. Change the timing in the shot list first, then in
     spm.css.
-  - Eggs (every 20 s, see Egg timing): a small spider drops on its thread and climbs
-    back, a web spun in a corner, a spinning newspaper with a joke Magic headline, a
-    single photographer's flash from a corner, and a skyline that rises with its
-    windows lighting up. Hidden: the Konami code spins webs in all four corners; the
+  - Eggs (every 20 s, see Egg timing), drawn as SVG constants in spm.ts (BRUTE, HOLE,
+    GOBLIN, SWINGER, and EDITOR from the opening). The smash: a hole cracks open at a
+    screen edge, rubble and dust fly, the screen shakes (the layer's `translate`; the
+    right-side mirror is on `.flip`'s transform), and the brute bursts out, pauses and
+    charges across. The chase: the goblin's rocket streaks across with a smoke trail,
+    and the photographer swings after it on a line (a pendulum on `.swing`). The boss:
+    the editor pops up from the bottom edge (desk hidden) and yells one of our own lines
+    (BOSS_LINES, set as text). These three come up most often; the small ones still
+    play: a spider drops on its thread and climbs back, a web is spun in a corner, a
+    spinning newspaper with a joke Magic headline, a single photographer's flash.
+    Hidden: the Konami code spins webs in all four corners; the
     club mark three times spins in "{club} meets {first night's day}s at {venue}" (as
     text). None needs a card on screen.
-  - Test: `?set=spm&intro`, `?set=spm&egg=spider` (or corner, news, camera, skyline,
-    webs, paper); in dev, `window.__spmEgg('news')`.
+  - Test: `?set=spm&intro`, `?set=spm&egg=smash` (or chase, boss, spider, corner,
+    news, camera, webs, paper); in dev, `window.__spmEgg('news')`.
   - Returning visitors with a saved theme see the club colors for a moment
     before the theme loads (it loads after the page).
 - design/ - concept board, approved mockup, logo sources. Reference only.
@@ -880,8 +896,8 @@ Bright and collectible. The card is the interface.
   paint, books, finals, office), for Lorwyn Eclipsed `?set=ecl&egg=wisp` (or
   night, petals, vines, shrooms, caption, eclipse, table), for Avatar
   `?set=tla&egg=embers` (or pebbles, ripple, gust, orbs, caption, burst, table), and
-  for Spider-Man `?set=spm&egg=spider` (or corner, news, camera, skyline, webs,
-  paper).
+  for Spider-Man `?set=spm&egg=smash` (or chase, boss, spider, corner, news, camera,
+  webs, paper).
 - Card links and buttons take their accessible name from their visible
   text. Extra words for screen readers go in the `label` option, which adds
   hidden text; do not use aria-label on cards.
