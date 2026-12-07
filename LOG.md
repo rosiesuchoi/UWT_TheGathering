@@ -3,6 +3,39 @@
 Newest entry first. One entry per working session: what was done, what was
 decided, what is next.
 
+## Spider-Man opening, take three: a director's shot list, a run off the roof
+
+The club asked for two things: a prompt written the way a professional cinematic
+director would write it, and, following it, a Spider-Man opening without the club's
+details (they made it feel rushed) where you run off the roof of a skyscraper, fall,
+and swing up, keeping the coloring. Committed locally; not pushed yet.
+
+**Done**
+- design/spm-opening-shot-list.md: the director's brief. Intent, rules for the whole
+  piece (first person, no words, our own world, the current grade, always skippable),
+  a five-shot list with timings and camera moves (the run, the edge, the drop, the
+  catch, out), and when it counts as done. The code follows it.
+- The run: a handheld first-person run across the roof at night, with a footfall bob,
+  tar seams streaming under you, two rooftop units sweeping past, the parapet closing
+  in and speed lines at the edges.
+- The edge: a lift off the last step and a held beat with nothing below but the
+  skyline.
+- The drop: the same look as before (the camera rolls the city upside down, towers at
+  three depths, a slow-motion middle, glints, the print dot screen), now with no titles.
+- The catch: a line snaps taut and you swing up and out over the rooftops; a flash
+  changes the page.
+
+**Checked** (dev build, headless Chrome)
+- Type-check passes. The opening frozen at eight moments at 1280 wide and three at
+  phone width. Behavior: the cover shows 0.38 s after the pick, the theme changes at
+  about 5.9 s and the cover is gone at about 6.5 s with nothing left behind; a press
+  skips it in about 0.65 s; reduced motion shows nothing; every egg still plays and
+  cleans up. No page errors.
+
+**Not verified**
+- Real-time smoothness of the run's perspective floor and the fall on a slower
+  machine, Safari, Firefox, a real phone.
+
 ## Spider-Man opening, take two: the upside-down, slow-motion fall
 
 The club shared a film clip of a famous leap scene and asked for the opening to be

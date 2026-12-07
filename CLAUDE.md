@@ -739,18 +739,20 @@ Bright and collectible. The card is the interface.
     the heading underline, newspaper-slug labels with a red bar, a red rim on buttons
     and a silver thread rim on cards. The table section's own dark background is
     given back.
-  - The opening (about 5.2 s, first person): a long breath at the edge of a roof at
-    night (the skyline ahead, the ledge at your feet, a slow push in); you tip over and
-    the camera rolls (`.spm-cam`, built upright and turned) until the city hangs upside
-    down from the top of the frame. You fall past towers at three depths whose window
-    rows rush past at three speeds, with a speed ramp (fast, a slow-motion middle,
-    fast again), glints of glass and a print dot screen. In the slow middle the club's
-    details appear one by one like film titles (upright, with a pink and cyan print
-    offset), filled from the content files as text: the club's name, the nights and
-    time, the venues, the two events' titles. The camera rolls back upright, a line
-    snaps taut from above and the view swings up and out over the skyline; a flash
-    changes the theme. Driven by the flash's animationend with an 8 s safety skip; a
-    press or any key skips it.
+  - The opening (about 5.5 s, first person, no words on screen) follows the
+    director's shot list in design/spm-opening-shot-list.md. The run: a handheld
+    run across the roof at night (`.spm-bobber` carries the footfall bob, so it never
+    fights `.spm-start`'s jump and pitch), tar seams streaming under you on a
+    perspective floor, two rooftop units sweeping past, the parapet closing in (the
+    roof's height shrinks), speed lines at the edges. The edge: a lift off the last
+    step and a held beat over the skyline. The drop: the camera pitches over and rolls
+    (`.spm-cam`, built upright and turned) until the city hangs upside down; towers at
+    three depths rush past at three speeds with a speed ramp (fast, a slow-motion
+    middle, fast again), glints of glass and a print dot screen. The catch: the camera
+    rolls back upright, a line snaps taut from above and the view swings up and out
+    over the rooftops; a flash changes the theme. Driven by the flash's animationend
+    with an 8 s safety skip; a press or any key skips it. Change the timing in the
+    shot list first, then in spm.css.
   - Eggs (every 20 s, see Egg timing): a small spider drops on its thread and climbs
     back, a web spun in a corner, a spinning newspaper with a joke Magic headline, a
     single photographer's flash from a corner, and a skyline that rises with its
