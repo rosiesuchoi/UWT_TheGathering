@@ -7,7 +7,7 @@ decided, what is next.
 
 The club asked for the Spider-Man eggs to drop the buildings and show the comics'
 villains and friends popping up instead: a rhinoceros-themed villain smashing out, a
-goblin villain flying across with the hero chasing. Committed locally; not pushed yet.
+goblin villain flying across with the hero chasing. Approved and pushed.
 
 **Decided**
 - Those are Marvel's characters, so every egg uses our own: an armored brute in a
