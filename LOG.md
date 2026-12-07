@@ -3,6 +3,52 @@
 Newest entry first. One entry per working session: what was done, what was
 decided, what is next.
 
+## Secrets of Strixhaven: notebook look, owl-post opening, school eggs
+
+The theme that was skipped by mistake, built now at the club's request, the day
+before the final show and tell. Committed locally; not pushed yet.
+
+**Asked for**
+- "Do Secrets of Strixhaven now." No other direction, so the agent picked the ideas
+  (a school of magic) and showed them before pushing.
+
+**Done**
+- The look: every section is a page of ruled notebook paper with a red margin
+  line; gold ink flourishes under headings; ribbon bookmarks for labels; plaque
+  buttons with a gold rim; cards in a gold-leaf frame. The officer cards already
+  show Strixhaven commanders while the set is picked.
+- The opening (about 4.6 s): a moonlit sky over a castle skyline, an owl flies past,
+  an envelope drops in, its wax seal cracks, the flap opens and the letter rises:
+  "Welcome, new student." with the club's name and nights. Five colored sparks
+  swirl in, the light fills the screen and the page changes. A press or key skips it.
+- Eggs every 20 s: an owl, an ink blot, a fractal blooming from a corner, paint arcs,
+  flying books, and a pop quiz with real Commander rules questions (100 cards, 40
+  life, one copy of each card, 21 commander damage, the command zone). Hidden: the
+  Konami code for finals-week fireworks, and the club mark three times for "office
+  hours" built from the first night.
+- All our own drawings; no set symbol, card art, logo, typeface or college names.
+
+**Fixed along the way**
+- The owl's first wings were pointed and read as a bat; they are rounded and
+  feathered now. The letter showed through the envelope before the seal broke; it
+  stays hidden until the flap opens. A stray glow sat beside the moon; removed.
+
+**Checked** (dev build, headless Chrome)
+- Type-check passes; the palette was not changed. The opening frozen at seven
+  moments at 1280 wide and two at phone width; the look on every section; every
+  egg. Behavior: the cover shows 0.35 s after the pick, the theme changes at about
+  4.5 s and the cover is gone at about 5.2 s with nothing left behind; a press skips
+  it in about 0.6 s; every egg is aria-hidden, ignores the pointer and leaves
+  nothing behind; reduced motion shows no opening and no egg. Eggs began at 17.4,
+  37.4 and 57.4 s. No page errors.
+
+**Not verified**
+- Real-time smoothness, Safari, Firefox, a real phone.
+
+**Next**
+- Push it if approved, then get ready for the show and tell. The next themes in
+  order are Lorwyn Eclipsed and Avatar: The Last Airbender.
+
 ## Session summary: what we planned, asked for, decided and dropped
 
 A long working session (Week 8 of 10). The detailed entries below, one per piece of

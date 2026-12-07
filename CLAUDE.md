@@ -153,6 +153,12 @@ obvious placeholders and list them under "Content still owed" below.
   manhole cover, throwing star, drum and pipes are our own drawings too. The
   officer cards (while this set is picked) show the set's real commanders through
   Scryfall by the 2026-11-29 decision above.
+  Secrets of Strixhaven (club's request) is a Magic-only (in-universe) set about
+  a school of magic. Its theme is generic school imagery and our own drawings: a
+  notebook-page look, an owl, a castle skyline, an envelope with a plain wax seal,
+  books, an ink blot, a fractal, paint strokes. No set symbol, card art, logo,
+  typeface or college crest; the colleges are not named. The pop-quiz egg asks
+  real Commander rules questions (facts about the game, not about the club).
 - Stack: Vite + TypeScript, three.js, GSAP ScrollTrigger, Lenis. No UI framework.
 - Architecture rules learned in discovery: one persistent WebGL canvas behind
   the page; Lenis driven from gsap.ticker so scroll, ScrollTrigger and three.js
@@ -481,7 +487,8 @@ Bright and collectible. The card is the interface.
     loaded (with its own CSS) only with that theme. The module's default export
     is `{ intro?, startEggs? }` (type Extras in themes.ts). Four sets have extras
     so far: Star Trek (src/ui/extras/trk.ts, src/styles/trek.css), Reality Fracture,
-    The Hobbit, Marvel Super Heroes and Teenage Mutant Ninja Turtles (below).
+    The Hobbit, Marvel Super Heroes, Teenage Mutant Ninja Turtles and Secrets of
+    Strixhaven (below).
   - Star Trek opening: a cover with stars; our starship glides in, hangs,
     jumps to warp (stars stretch into streaks); a white-blue flash; the page
     changes colors under the flash; a ring pops out and the cover fades. About
@@ -633,6 +640,29 @@ Bright and collectible. The card is the interface.
     property.
   - Test: `?set=tmt&intro`, `?set=tmt&egg=ooze` (or star, pizza, manhole, mutate,
     party, origin); in dev, `window.__tmtEgg('star')`.
+  - Secrets of Strixhaven (src/ui/extras/sos.ts, src/styles/sos.css; lazy chunk with
+    the theme). The look, scoped to `html[data-set="sos"]` and to the nav, page,
+    footer and corner chips: every section is a page of ruled notebook paper with a
+    red margin line (backgrounds on the ::before only; `--rule` and `--margin` are
+    the line colors, lighter on dark sections), headings get a gold ink flourish,
+    labels become ribbon bookmarks (gold on dark sections), buttons are plaques with
+    a gold rim, cards get a gold-leaf frame, and the nav a double gold rule. The table
+    section's own dark background is given back, as in the Marvel theme.
+  - The opening (about 4.6 s): a moonlit sky over our own castle skyline; an owl
+    flies past and an envelope drops in; the wax seal glows and cracks, the flap
+    opens (CSS 3D) and the letter rises, inked with "Welcome, new student." and the
+    club's name and nights (from club.json, as text). Five sparks in five pairs of
+    colors swirl into the letter, its light fills the screen and the theme changes.
+    The letter stays hidden until the flap is open. Driven by the flash's
+    animationend with a 7.5 s safety skip; a press or any key skips it.
+  - Eggs (every 20 s, see Egg timing): an owl crossing, an ink blot, a fractal
+    blooming from a bottom corner (a seven-level tree drawn branch by branch), paint
+    arcs, books flapping like birds, and a pop quiz on an index card (a Commander
+    rules question, the answer a beat later). Hidden: the Konami code sets off
+    finals-week fireworks; the club mark three times shows "Office hours: {first
+    night's day}s, {time}, at {venue}." (as text). None needs a card on screen.
+  - Test: `?set=sos&intro`, `?set=sos&egg=quiz` (or owl, ink, fractal, paint, books,
+    finals, office); in dev, `window.__sosEgg('quiz')`.
   - Returning visitors with a saved theme see the club colors for a moment
     before the theme loads (it loads after the page).
 - design/ - concept board, approved mockup, logo sources. Reference only.
@@ -743,7 +773,8 @@ Bright and collectible. The card is the interface.
   `?set=hob&egg=fireflies` (or ember, glint, map, door, coins), and for Marvel
   Super Heroes `?set=msh&egg=pow` (or streak, caption, variant, teamup, origin), and
   for Ninja Turtles `?set=tmt&egg=ooze` (or star, pizza, manhole, mutate, party,
-  origin).
+  origin), and for Secrets of Strixhaven `?set=sos&egg=quiz` (or owl, ink, fractal,
+  paint, books, finals, office).
 - Card links and buttons take their accessible name from their visible
   text. Extra words for screen readers go in the `label` option, which adds
   hidden text; do not use aria-label on cards.
@@ -802,11 +833,11 @@ session.
    - Reality Fracture - pushed.
    - The Hobbit - pushed.
    - Marvel Super Heroes - pushed.
-   - Secrets of Strixhaven - SKIPPED by mistake (it comes between Marvel
-     Super Heroes and Ninja Turtles). Still to do.
+   - Secrets of Strixhaven - built after the others (it was skipped by
+     mistake at first), awaiting approval.
    - Teenage Mutant Ninja Turtles - pushed (opening reworked twice at the
      club's request).
-   - Still to do, in order: Secrets of Strixhaven, Lorwyn Eclipsed, Avatar: The
+   - Still to do, in order: Lorwyn Eclipsed, Avatar: The
      Last Airbender, Marvel's Spider-Man, Edge of Eternities, Final Fantasy,
      Tarkir: Dragonstorm, Aetherdrift, Innistrad Remastered.
    - Shared by all: Easter eggs every 20 seconds - pushed.

@@ -1,0 +1,159 @@
+/* Secrets of Strixhaven: a magic-school look (every section a notebook page), an
+   owl-post opening and a few school eggs. Loaded only together with the theme
+   (see src/ui/extras/sos.ts).
+
+   Everything here is our own drawing and generic school imagery: ruled paper, a
+   margin line, ink flourishes, ribbon bookmarks, an owl, a castle skyline, an
+   envelope with a plain wax seal, books, ink blots, a fractal, paint strokes. No
+   set symbol, card art, logo or typeface from the set or from Wizards of the
+   Coast. The ink red, the paper of the opening and the five spark colors are
+   fixed on purpose: they are drawings, not brand colors.
+
+   The look is scoped to `html[data-set="sos"]` and to the nav, the page, the footer
+   and the corner chips, so the Reality Fracture rifts and the officer panel are
+   untouched. Layering rules kept: no transform, opacity, filter, clip-path or
+   z-index on .sec or .hero; only their ::before backgrounds are painted on.
+   Decorative layers are aria-hidden and ignore the pointer. */
+
+/* ---- The notebook look -------------------------------------------------------- */
+html[data-set="sos"] :is(main, .nav, .foot, .phases, .tally) { --rule: color-mix(in srgb, var(--purple) 15%, transparent); --margin: rgba(200, 64, 64, .32); }
+html[data-set="sos"] :is(.dark, .violet, .foot, .tablesec) { --rule: color-mix(in srgb, var(--paper) 7%, transparent); --margin: rgba(255, 120, 120, .22); }
+
+/* Every section is a page of ruled paper with a margin line down the left. */
+html[data-set="sos"] :is(main > section, .foot)::before {
+  background-image:
+    linear-gradient(90deg, transparent 0 calc(var(--gut, 40px) - 12px), var(--margin) calc(var(--gut, 40px) - 12px) calc(var(--gut, 40px) - 10px), transparent calc(var(--gut, 40px) - 10px)),
+    repeating-linear-gradient(180deg, transparent 0 33px, var(--rule) 33px 34px);
+  background-size: 100% 100%, 100% 34px;
+}
+/* The table section paints its own dark background with a shorthand; give it its color back under the lines. */
+html[data-set="sos"] .tablesec::before { background-color: var(--espresso); }
+
+/* Headings: a gold ink flourish underneath, like a teacher's underline. */
+html[data-set="sos"] main h2::after { content: ""; display: block; width: 9rem; height: 18px; margin-top: 12px; background: var(--gold);
+  -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='18'%3E%3Cpath d='M2 11 C40 3 80 15 120 8 C140 4 160 6 172 10 M150 4 C160 10 170 14 178 6' fill='none' stroke='black' stroke-width='3' stroke-linecap='round'/%3E%3Ccircle cx='6' cy='11' r='3'/%3E%3C/svg%3E") no-repeat left center / 100% 100%;
+  mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='18'%3E%3Cpath d='M2 11 C40 3 80 15 120 8 C140 4 160 6 172 10 M150 4 C160 10 170 14 178 6' fill='none' stroke='black' stroke-width='3' stroke-linecap='round'/%3E%3Ccircle cx='6' cy='11' r='3'/%3E%3C/svg%3E") no-repeat left center / 100% 100%; }
+
+/* Small labels become ribbon bookmarks. */
+html[data-set="sos"] main .label { display: inline-block; width: fit-content; align-self: flex-start; padding: 5px 20px 4px 12px; background: var(--purple); color: var(--paper) !important;
+  clip-path: polygon(0 0, 100% 0, calc(100% - 9px) 50%, 100% 100%, 0 100%); }
+html[data-set="sos"] main :is(.dark, .violet, .tablesec) .label { background: var(--gold); color: var(--ink) !important; }
+
+/* Buttons are engraved plaques with a gold rim. */
+html[data-set="sos"] :is(main, .nav, .foot) .btn { border-radius: 6px; box-shadow: 0 0 0 2px var(--gold), inset 0 0 0 2px color-mix(in srgb, var(--paper) 30%, transparent); }
+html[data-set="sos"] .nav { border-bottom: 4px double var(--gold); }
+
+/* Cards get a thin gold-leaf frame. */
+html[data-set="sos"] main .face { box-shadow: 0 0 0 .6cqw var(--gold), 0 0 0 1.2cqw color-mix(in srgb, var(--ink) 70%, transparent), 0 5cqw 11cqw rgba(15, 6, 36, .3); }
+html[data-set="sos"] :is(.phases, .tally) { box-shadow: 0 0 0 2px var(--gold); }
+
+/* ---- The opening: owl post ----------------------------------------------------- */
+.sos-intro { position: fixed; inset: 0; z-index: 120; overflow: hidden; cursor: pointer; animation: sos-in .35s ease-out both;
+  background: radial-gradient(120% 90% at 50% 100%, #26346a 0%, #0c1230 55%, #04061a 100%); }
+.sos-intro.is-out { animation: sos-out .6s ease-in both; pointer-events: none; }
+@keyframes sos-in { from { opacity: 0; } }
+@keyframes sos-out { to { opacity: 0; } }
+/* Stars and the moon. */
+.sos-sky { position: absolute; inset: 0; background-image: radial-gradient(1.5px 1.5px at 12% 18%, #fff, transparent), radial-gradient(1.5px 1.5px at 30% 8%, #fff, transparent), radial-gradient(1px 1px at 46% 22%, #fff, transparent), radial-gradient(1.5px 1.5px at 62% 12%, #fff, transparent), radial-gradient(1px 1px at 88% 30%, #fff, transparent), radial-gradient(1px 1px at 22% 34%, #fff, transparent), radial-gradient(1.5px 1.5px at 70% 40%, #fff, transparent), radial-gradient(1px 1px at 8% 46%, #fff, transparent); }
+.sos-moon { position: absolute; right: 16%; top: 10%; width: clamp(60px, 9vmin, 110px); aspect-ratio: 1; border-radius: 50%; background: radial-gradient(circle at 40% 40%, #fffbe8, #f1dfae 70%, #c9b37a); box-shadow: 0 0 60px 18px rgba(255, 236, 180, .25); }
+.sos-castle { position: absolute; left: 0; right: 0; bottom: 0; width: 100%; height: 42vh; display: block; }
+
+/* The owl crosses the sky. */
+.sos-owl { position: absolute; left: 0; top: 16vh; width: clamp(90px, 12vw, 150px); animation: sos-fly 1.6s cubic-bezier(.4, .1, .6, .9) .15s both; }
+.sos-owl svg { display: block; width: 100%; height: auto; overflow: visible; }
+@keyframes sos-fly { 0% { transform: translate(105vw, 8vh) rotate(-6deg); } 50% { transform: translate(48vw, -2vh) rotate(2deg); } 100% { transform: translate(-30vw, 4vh) rotate(-4deg); } }
+.sos-wing { transform-box: view-box; transform-origin: 70px 44px; }
+.sos-wing-l { animation: sos-flapl .24s ease-in-out infinite alternate; }
+.sos-wing-r { animation: sos-flapr .24s ease-in-out infinite alternate; }
+@keyframes sos-flapl { from { transform: rotate(-22deg); } to { transform: rotate(26deg); } }
+@keyframes sos-flapr { from { transform: rotate(22deg); } to { transform: rotate(-26deg); } }
+
+/* The envelope falls in, its seal cracks, the flap opens and the letter rises. */
+.sos-env { --w: min(64vw, 420px); position: absolute; left: 50%; top: 50%; width: var(--w); aspect-ratio: 3 / 2; margin: calc(var(--w) / -3) 0 0 calc(var(--w) / -2); perspective: 900px; animation: sos-drop .7s cubic-bezier(.3, 1.3, .5, 1) .75s both; }
+@keyframes sos-drop { from { opacity: 0; transform: translateY(-70vh) rotate(-24deg); } 20% { opacity: 1; } to { opacity: 1; transform: none; } }
+.sos-env-back, .sos-env-front { position: absolute; inset: 0; border-radius: 6px; }
+.sos-env-back { background: #e8dcc0; box-shadow: 0 24px 50px rgba(0, 0, 0, .55); }
+.sos-env-front { background: linear-gradient(160deg, #f1e6cc, #dccba4); clip-path: polygon(0 34%, 50% 66%, 100% 34%, 100% 100%, 0 100%); z-index: 3; }
+.sos-flap { position: absolute; left: 0; right: 0; top: 0; height: 60%; z-index: 4; background: linear-gradient(180deg, #e3d4b2, #cfbc92); clip-path: polygon(0 0, 100% 0, 50% 100%); transform-origin: 50% 0; animation: sos-flap .45s ease-in-out 1.85s both; backface-visibility: hidden; }
+@keyframes sos-flap { from { transform: rotateX(0); } to { transform: rotateX(178deg); } }
+.sos-seal { position: absolute; left: 50%; top: 60%; z-index: 5; width: 16%; aspect-ratio: 1; margin: -8% 0 0 -8%; animation: sos-glow .5s ease-in-out 1.35s both; }
+.sos-seal i { position: absolute; inset: 0; border-radius: 50%; background: radial-gradient(circle at 38% 34%, #e0605a, #a8201e 60%, #6e0f12); box-shadow: inset 0 0 0 4px rgba(0, 0, 0, .18); }
+.sos-seal i:nth-child(1) { clip-path: polygon(0 0, 52% 0, 44% 30%, 56% 55%, 46% 100%, 0 100%); animation: sos-crackl .5s ease-in 1.8s both; }
+.sos-seal i:nth-child(2) { clip-path: polygon(52% 0, 100% 0, 100% 100%, 46% 100%, 56% 55%, 44% 30%); animation: sos-crackr .5s ease-in 1.8s both; }
+@keyframes sos-glow { 0% { filter: none; } 60% { filter: drop-shadow(0 0 14px #ffd681); } 100% { filter: drop-shadow(0 0 6px #ffd681); } }
+@keyframes sos-crackl { to { transform: translate(-40%, 30%) rotate(-30deg); opacity: 0; } }
+@keyframes sos-crackr { to { transform: translate(40%, 30%) rotate(30deg); opacity: 0; } }
+.sos-paper { position: absolute; left: 7%; right: 7%; top: 8%; bottom: 6%; z-index: 2; border-radius: 3px; padding: 7% 8%; display: grid; align-content: center; gap: 6%; text-align: center; color: #1d2347;
+  background: #fbf7ec repeating-linear-gradient(180deg, transparent 0 calc(var(--w) * .062), rgba(35, 53, 107, .14) calc(var(--w) * .062) calc(var(--w) * .064));
+  animation: sos-show .01s linear 1.95s both, sos-rise .6s cubic-bezier(.3, 1.2, .5, 1) 2.2s both; }
+@keyframes sos-show { from { visibility: hidden; } to { visibility: visible; } }
+@keyframes sos-rise { from { transform: translateY(0); } to { transform: translateY(-62%); } }
+.sos-paper p { margin: 0; opacity: 0; animation: sos-ink .5s ease-out both; }
+.sos-p1 { font: 600 calc(var(--w) * .062) / 1.1 var(--f-h); animation-delay: 2.55s !important; }
+.sos-p2 { font: 400 calc(var(--w) * .09) / 1 var(--f-d); letter-spacing: .02em; text-transform: uppercase; animation-delay: 2.75s !important; }
+.sos-p3 { font: 500 calc(var(--w) * .032) / 1.3 var(--f-m); letter-spacing: .08em; text-transform: uppercase; animation-delay: 2.95s !important; }
+@keyframes sos-ink { from { opacity: 0; filter: blur(4px); } to { opacity: 1; filter: none; } }
+
+/* Five sparks, one in each pair of colors, swirl in and dive into the letter. */
+.sos-sparks i { position: absolute; left: 50%; top: 40%; width: 26px; aspect-ratio: 1; margin: -13px 0 0 -13px; border-radius: 50%; background: radial-gradient(circle at 35% 35%, #fff 0 12%, var(--a) 40%, var(--b) 100%); box-shadow: 0 0 22px 6px var(--a); opacity: 0; animation: sos-spark .8s cubic-bezier(.5, 0, .3, 1) calc(3s + var(--k) * .08s) both; }
+@keyframes sos-spark { 0% { opacity: 0; transform: translate(var(--x), var(--y)) scale(.6); } 20% { opacity: 1; } 70% { opacity: 1; transform: translate(calc(var(--x) * .2), calc(var(--y) * .2)) scale(1.1); } 100% { opacity: 0; transform: translate(0, 0) scale(.3); } }
+
+/* The light from the letter fills the screen; the page changes under it. */
+.sos-flash { position: absolute; inset: 0; z-index: 6; opacity: 0; pointer-events: none; background: radial-gradient(circle at 50% 42%, #fffdf2 0%, #ffe9a6 40%, #e2b54a 100%); animation: sos-flash .5s ease-in 3.7s both; }
+@keyframes sos-flash { to { opacity: 1; } }
+
+/* ---- Eggs ---------------------------------------------------------------------- */
+/* An owl crosses the screen, high up. */
+.sos-owlpass { position: fixed; left: 0; top: var(--y); z-index: 110; width: clamp(70px, 8vw, 110px); pointer-events: none; animation: sos-fly 3s ease-in-out both; }
+.sos-owlpass svg { display: block; width: 100%; height: auto; overflow: visible; filter: drop-shadow(0 6px 6px rgba(0, 0, 0, .3)); }
+
+/* An ink blot spreads and dries. */
+.sos-ink { position: fixed; left: var(--x); top: var(--y); z-index: 108; width: clamp(110px, 14vw, 190px); aspect-ratio: 1; margin: calc(clamp(110px, 14vw, 190px) / -2) 0 0 calc(clamp(110px, 14vw, 190px) / -2); pointer-events: none; animation: sos-blot 3s ease-out both; }
+.sos-ink svg { display: block; width: 100%; height: 100%; }
+@keyframes sos-blot { 0% { opacity: 0; transform: scale(.1) rotate(var(--r)); } 12% { opacity: .9; transform: scale(1) rotate(var(--r)); } 75% { opacity: .85; } 100% { opacity: 0; transform: scale(1.05) rotate(var(--r)); } }
+
+/* A fractal blooms from a corner, branch by branch. */
+.sos-fractal { position: fixed; bottom: 0; z-index: 108; width: min(42vw, 420px); aspect-ratio: 1; pointer-events: none; animation: sos-fade 3.8s ease-in-out both; }
+.sos-fractal.left { left: 0; }
+.sos-fractal.right { right: 0; transform: scaleX(-1); }
+.sos-fractal svg { display: block; width: 100%; height: 100%; overflow: visible; }
+.sos-fractal path { fill: none; stroke: color-mix(in srgb, #2fd59a calc(100% - var(--k) * 14%), #4b8cff); stroke-linecap: round; stroke-dasharray: 1; stroke-dashoffset: 1; animation: sos-draw .3s ease-out calc(var(--k) * .2s) forwards; filter: drop-shadow(0 0 3px rgba(80, 220, 180, .6)); }
+@keyframes sos-draw { to { stroke-dashoffset: 0; } }
+@keyframes sos-fade { 0% { opacity: 1; } 80% { opacity: 1; } 100% { opacity: 0; } }
+
+/* Paint sweeps across the screen in bright arcs. */
+.sos-paint { position: fixed; inset: 0; z-index: 108; pointer-events: none; animation: sos-fade 2.8s ease-in-out both; }
+.sos-paint svg { display: block; width: 100%; height: 100%; }
+.sos-paint path { fill: none; stroke-linecap: round; stroke-dasharray: 1; stroke-dashoffset: 1; animation: sos-draw .9s cubic-bezier(.4, 0, .2, 1) var(--d) forwards; opacity: .85; }
+
+/* Books flap across like birds. */
+.sos-books { position: fixed; inset: 0; z-index: 109; pointer-events: none; overflow: hidden; }
+.sos-books span { position: absolute; left: 0; top: var(--y); width: var(--s); animation: sos-fly var(--t) ease-in-out var(--d) both; }
+.sos-books svg { display: block; width: 100%; height: auto; overflow: visible; filter: drop-shadow(0 6px 5px rgba(0, 0, 0, .3)); }
+.sos-cover { transform-box: view-box; transform-origin: 50px 40px; }
+.sos-cover-l { animation: sos-pagel .3s ease-in-out infinite alternate; }
+.sos-cover-r { animation: sos-pager .3s ease-in-out infinite alternate; }
+@keyframes sos-pagel { from { transform: rotate(-30deg); } to { transform: rotate(10deg); } }
+@keyframes sos-pager { from { transform: rotate(30deg); } to { transform: rotate(-10deg); } }
+
+/* A pop quiz on an index card; the answer appears after a beat. */
+.sos-quiz { position: fixed; left: 3vw; bottom: 14vh; z-index: 110; width: min(360px, 88vw); padding: 14px 18px 16px; border-radius: 4px; pointer-events: none; color: #1d2347; box-shadow: 0 14px 30px rgba(0, 0, 0, .35);
+  background: linear-gradient(180deg, transparent 0 30px, rgba(200, 64, 64, .5) 30px 32px, transparent 32px), repeating-linear-gradient(180deg, transparent 0 23px, rgba(35, 53, 107, .16) 23px 24px), #fffdf5;
+  animation: sos-card 5.6s cubic-bezier(.3, 1.3, .5, 1) both; rotate: -2deg; }
+.sos-quiz b { display: block; font: 600 22px / 1 var(--f-h); color: #a8201e; margin-bottom: 10px; }
+.sos-quiz p { margin: 0; font: 600 16px / 1.35 var(--f-t); }
+.sos-quiz .sos-answer { margin-top: 10px; font: 700 26px / 1.1 var(--f-h); color: #23356b; opacity: 0; animation: sos-ink .4s ease-out 2.2s both; }
+@keyframes sos-card { 0% { opacity: 0; transform: translateY(40px) scale(.85); } 7%, 90% { opacity: 1; transform: none; } 100% { opacity: 0; transform: translateY(20px); } }
+
+/* A caption in the school's hand. */
+.sos-cap { position: fixed; z-index: 110; left: 50%; top: 16vh; translate: -50% 0; max-width: min(560px, 90vw); padding: 12px 22px; border-radius: 999px; pointer-events: none; text-align: center; background: rgba(21, 26, 51, .92); color: #ffe9a6; box-shadow: 0 0 0 2px #e2b54a; font: 600 22px / 1.2 var(--f-h); animation: sos-card 4s ease-out both; }
+
+/* Hidden: finals week, fireworks in five pairs of colors. */
+.sos-finals { position: fixed; inset: 0; z-index: 110; pointer-events: none; }
+.sos-finals .sos-burst { position: absolute; left: var(--x); top: var(--y); width: 0; height: 0; }
+.sos-finals .sos-burst i { position: absolute; left: -2px; top: 0; width: 4px; height: 70px; border-radius: 2px; background: linear-gradient(180deg, var(--a), var(--b)); transform-origin: 50% 0; rotate: var(--r); opacity: 0; animation: sos-ray 1.3s ease-out var(--d) both; }
+@keyframes sos-ray { 0% { opacity: 0; transform: scaleY(.1) translateY(0); } 15% { opacity: 1; } 100% { opacity: 0; transform: scaleY(1) translateY(40px); } }
+
+@media (prefers-reduced-motion: reduce) {
+  .sos-intro, .sos-egg { display: none; }
+}

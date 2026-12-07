@@ -42,6 +42,7 @@ const extras: Record<string, () => Promise<Extras>> = {
   hob: () => import('./extras/hob').then((m) => m.default),
   msh: () => import('./extras/msh').then((m) => m.default),
   tmt: () => import('./extras/tmt').then((m) => m.default),
+  sos: () => import('./extras/sos').then((m) => m.default),
 };
 
 /** Where the tokens apply. #themeFx is the ambient light layer, which sits outside <main>. */
