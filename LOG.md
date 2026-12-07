@@ -6,7 +6,7 @@ decided, what is next.
 ## The favorite-set picker moves to the top of the page
 
 The club asked for the favorite-set picker at the very top, so visitors can pick a
-set without scrolling to the bottom. Committed locally; not pushed yet.
+set without scrolling to the bottom. Approved and pushed.
 
 **Done**
 - The picker (label, drop-down, reset link and the "saved in this browser only" note)
