@@ -6,7 +6,7 @@ decided, what is next.
 ## Spider-Man opening, take four: a third-person fall through real 3D buildings
 
 The club asked for the fall to be in 3D, seen in third person, with buildings that
-have real depth. Committed locally; not pushed yet.
+have real depth. Approved and pushed.
 
 **Done**
 - The drop now cuts to third person: the camera hangs high behind a falling figure and
