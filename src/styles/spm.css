@@ -41,49 +41,54 @@ html[data-set="spm"] .nav { border-bottom: 3px solid var(--gold); }
 html[data-set="spm"] main .face { box-shadow: 0 0 0 .5cqw #cfd6e6, 0 5cqw 11cqw rgba(5, 10, 30, .35); }
 html[data-set="spm"] :is(.phases, .tally) { box-shadow: 0 0 0 2px var(--gold); }
 
-/* ---- The opening: off the roof, into the web, onto the front page ---------------- */
-.spm-intro { position: fixed; inset: 0; z-index: 120; overflow: hidden; cursor: pointer; background: #050816; perspective: 900px; animation: spm-in .3s ease-out both; }
+/* ---- The opening: a first-person fall from a rooftop, and a swing out ----------- */
+/* Seen through the visitor's own eyes, so no one is ever drawn: only the city. */
+.spm-intro { position: fixed; inset: 0; z-index: 120; overflow: hidden; cursor: pointer; background: #050816; animation: spm-in .3s ease-out both; }
 .spm-intro.is-out { animation: spm-out .6s ease-in both; pointer-events: none; }
 @keyframes spm-in { from { opacity: 0; } }
 @keyframes spm-out { to { opacity: 0; } }
 
-/* The fall: two towers rush past, windows streaking, the street glow growing below. */
-.spm-dive { position: absolute; inset: 0; animation: spm-divefade 2.1s linear both; background: radial-gradient(60% 50% at 50% 115%, #ff6a3c 0%, #7a1d3a 35%, transparent 70%), linear-gradient(180deg, #0a1230, #050816); }
-@keyframes spm-divefade { 0%, 85% { opacity: 1; } 100% { opacity: 0; } }
-.spm-tower { position: absolute; top: -10%; bottom: -10%; width: 38vw; background-color: #0d1433;
-  background-image: repeating-linear-gradient(90deg, transparent 0 12px, #0d1433 12px 42px), repeating-linear-gradient(180deg, rgba(255, 214, 120, .55) 0 9px, transparent 9px 44px);
-  background-size: 100% 100%, 100% 44px; animation: spm-streak 1.9s cubic-bezier(.5, 0, .9, .5) both; }
-.spm-tower.l { left: -4vw; clip-path: polygon(0 0, 100% 0, 62% 100%, 0 100%); }
-.spm-tower.r { right: -4vw; clip-path: polygon(0 0, 100% 0, 100% 100%, 38% 100%); }
-@keyframes spm-streak { from { background-position: 0 0, 0 0; } to { background-position: 0 0, 0 -4200px; } }
-.spm-wind { position: absolute; inset: 0; background: repeating-linear-gradient(180deg, transparent 0 60px, rgba(255, 255, 255, .07) 60px 62px); animation: spm-wind .35s linear infinite; }
-@keyframes spm-wind { to { background-position: 0 -62px; } }
+/* The city at dusk, seen from a rooftop. Used twice: before the jump and after the swing. */
+.spm-horizon { position: absolute; inset: 0; background: linear-gradient(180deg, #0b1438 0%, #2a2a6a 40%, #c8506a 68%, #ff9a6a 78%, #2a1030 100%); }
+.spm-horizon svg { position: absolute; left: 0; right: 0; bottom: 0; width: 100%; height: 56vh; display: block; }
+.spm-horizon .win { fill: #ffd37a; opacity: .85; }
+/* Standing at the edge: the ledge is at your feet, and the city waits below. */
+.spm-ledge { position: absolute; left: -5%; right: -5%; bottom: 0; height: 20vh; background: linear-gradient(180deg, #3a4060 0, #1c2138 12%, #0c0f1c 100%); clip-path: polygon(0 18%, 100% 0, 100% 100%, 0 100%); }
+.spm-ledge::before { content: ""; position: absolute; left: 0; right: 0; top: 0; height: 22%; background: linear-gradient(180deg, #5c6490, transparent); clip-path: polygon(0 80%, 100% 0, 100% 40%, 0 100%); }
+/* A breath at the edge, then you tip forward and over: the view pitches down past the ledge. */
+.spm-start { transform-origin: 50% 100%; animation: spm-lean .6s ease-in-out .2s both, spm-pitch .4s cubic-bezier(.5, 0, .9, .4) .85s forwards; }
+@keyframes spm-lean { 0% { transform: none; } 100% { transform: translateY(-4%) scale(1.04); } }
+@keyframes spm-pitch { from { transform: translateY(-4%) scale(1.04); } to { transform: translateY(-130%) scale(1.3); } }
 
-/* The web across the street catches the fall: it stretches and its dew glints. */
-.spm-net { position: absolute; left: 50%; top: 50%; width: min(120vmin, 1100px); aspect-ratio: 1; margin: calc(min(120vmin, 1100px) / -2) 0 0 calc(min(120vmin, 1100px) / -2); opacity: 0; animation: spm-catch .9s cubic-bezier(.2, 1.4, .4, 1) 1.65s both, spm-netfade .4s ease-in 2.6s forwards; }
-.spm-net svg { display: block; width: 100%; height: 100%; overflow: visible; }
-@keyframes spm-catch { 0% { opacity: 0; transform: scale(.25); } 25% { opacity: 1; transform: scale(1.12, .9); } 60% { transform: scale(.96, 1.05); } 100% { opacity: 1; transform: none; } }
-@keyframes spm-netfade { to { opacity: 0; } }
-.spm-net circle { fill: #e8f6ff; filter: drop-shadow(0 0 4px #bfe6ff); }
+/* The fall: looking straight down between the towers, floors rushing past, the street glowing below. */
+.spm-fall { position: absolute; inset: 0; opacity: 0; overflow: hidden; background: radial-gradient(circle at 50% 52%, #ffb27a 0, #ff6a3c 4%, #7a1d3a 14%, #0a1030 42%, #050816 80%); animation: spm-show .25s ease-out .95s forwards, spm-hide .3s ease-in 3.9s forwards; }
+@keyframes spm-show { to { opacity: 1; } }
+@keyframes spm-hide { to { opacity: 0; } }
+.spm-floors i { position: absolute; left: 50%; top: 52%; width: 74vmax; height: 74vmax; margin: -37vmax 0 0 -37vmax; box-sizing: border-box; border: 4vmax solid #0d1433;
+  border-image: repeating-linear-gradient(90deg, #ffd37a 0 3%, #0d1433 3% 9%) 30; opacity: 0; animation: spm-floor 1.2s linear var(--d) infinite; }
+@keyframes spm-floor { 0% { opacity: 0; transform: scale(.06); } 18% { opacity: .9; } 100% { opacity: 1; transform: scale(2.6); } }
+.spm-rush { position: absolute; inset: -20%; background: repeating-conic-gradient(from 0deg at 50% 52%, rgba(255, 255, 255, .1) 0 .6deg, transparent .6deg 7deg);
+  -webkit-mask: radial-gradient(circle at 50% 52%, transparent 0 12%, #000 40%); mask: radial-gradient(circle at 50% 52%, transparent 0 12%, #000 40%); animation: spm-rush .5s linear infinite; }
+@keyframes spm-rush { from { transform: scale(1); } to { transform: scale(1.15); } }
+/* The street comes up fast. */
+.spm-street { position: absolute; left: 50%; top: 52%; width: 30vmin; aspect-ratio: 1; margin: -15vmin 0 0 -15vmin; border-radius: 50%; background: radial-gradient(circle, rgba(255, 200, 140, .9), rgba(255, 106, 60, .4) 45%, transparent 70%); animation: spm-near 2.9s cubic-bezier(.6, 0, 1, .6) 1s both; }
+@keyframes spm-near { from { transform: scale(.4); } to { transform: scale(3.2); } }
 
-/* A camera flash, then the newspaper spins in. */
-.spm-pop { position: absolute; inset: 0; z-index: 3; background: #fff; opacity: 0; pointer-events: none; animation: spm-pop .35s ease-out 2.55s both; }
-@keyframes spm-pop { 0% { opacity: 0; } 15% { opacity: .95; } 100% { opacity: 0; } }
-.spm-paper { --w: min(78vw, 560px); position: absolute; left: 50%; top: 50%; width: var(--w); aspect-ratio: 4 / 3; margin: calc(var(--w) * -.375) 0 0 calc(var(--w) / -2); z-index: 2; padding: 4% 5%; color: #15161a; opacity: 0;
-  background: #f1ecdf repeating-linear-gradient(180deg, transparent 0 7px, rgba(0, 0, 0, .025) 7px 8px); box-shadow: 0 30px 60px rgba(0, 0, 0, .6); display: grid; grid-template-rows: auto auto auto 1fr; gap: 2%;
-  animation: spm-spin .8s cubic-bezier(.2, .9, .3, 1) 2.7s both; }
-@keyframes spm-spin { from { opacity: 0; transform: rotate(900deg) scale(.05); } 20% { opacity: 1; } to { opacity: 1; transform: rotate(-4deg) scale(1); } }
-.spm-paper .spm-extra { font: 400 calc(var(--w) * .085) / 1 var(--f-d); letter-spacing: .06em; text-align: center; border-bottom: 3px double #15161a; padding-bottom: 2%; }
-.spm-paper .spm-head { font: 400 calc(var(--w) * .07) / 1.02 var(--f-d); text-transform: uppercase; text-align: center; }
-.spm-paper .spm-sub { font: 500 calc(var(--w) * .028) / 1.3 var(--f-m); letter-spacing: .06em; text-transform: uppercase; text-align: center; color: #3a3b44; }
-.spm-paper .spm-cols { display: grid; grid-template-columns: 1.2fr 1fr 1fr; gap: 4%; min-height: 0; }
-.spm-paper .spm-photo { background: #cfcabb; border: 2px solid #15161a; position: relative; overflow: hidden; }
-.spm-paper .spm-photo::before { content: ""; position: absolute; left: 12%; right: 12%; bottom: 14%; height: 30%; border-radius: 50%; background: #6b6658; }
-.spm-paper .spm-photo::after { content: ""; position: absolute; left: 30%; bottom: 36%; width: 14%; aspect-ratio: 5 / 7; background: #f1ecdf; box-shadow: 18px 4px 0 #f1ecdf, -16px 6px 0 #f1ecdf; rotate: -8deg; }
-.spm-paper .spm-col { background: repeating-linear-gradient(180deg, #8a8678 0 2px, transparent 2px 9px); opacity: .7; }
+/* The club's details fly past like signs on the way down. */
+.spm-sign { position: absolute; left: 50%; top: var(--ty); z-index: 2; width: max-content; max-width: 84vw; padding: .35em .8em; text-align: center; font: 400 clamp(24px, 4vw, 56px) / 1.05 var(--f-d); letter-spacing: .04em; text-transform: uppercase; color: #fff; background: rgba(12, 18, 48, .88); border: 3px solid #ff5a5f; box-shadow: 0 0 24px rgba(255, 90, 95, .45); opacity: 0; animation: spm-pass 1.3s cubic-bezier(.3, 0, .8, 1) var(--d) both; }
+@keyframes spm-pass { 0% { opacity: 0; transform: translate(-50%, -50%) scale(.15); } 18% { opacity: 1; } 58% { opacity: 1; transform: translate(calc(-50% + var(--dx) * .2), -50%) scale(1); } 78% { opacity: 0; transform: translate(calc(-50% + var(--dx) * .6), -50%) scale(1.7); } 100% { opacity: 0; transform: translate(calc(-50% + var(--dx)), -50%) scale(2.2); } }
+
+/* At the last second a line snaps taut from above... */
+.spm-line { position: absolute; left: 50%; top: 0; z-index: 3; width: 3px; height: 54vh; margin-left: -1.5px; background: linear-gradient(180deg, #fff, #dbe8ff); box-shadow: 0 0 10px #bfe6ff; transform-origin: 50% 0; transform: scaleY(0); animation: spm-shoot .18s ease-out 3.55s forwards, spm-hide .3s ease-in 4.2s forwards; }
+@keyframes spm-shoot { to { transform: scaleY(1); } }
+/* ...and you swing up and out over the street into the open city. */
+.spm-end { opacity: 0; transform-origin: 50% 0; animation: spm-swing 1s cubic-bezier(.2, .8, .3, 1) 3.75s both; }
+@keyframes spm-swing { 0% { opacity: 0; transform: translateY(70%) rotate(-22deg) scale(1.4); } 15% { opacity: 1; } 100% { opacity: 1; transform: none; } }
+.spm-whoosh { position: absolute; inset: 0; z-index: 2; pointer-events: none; opacity: 0; background: repeating-linear-gradient(170deg, transparent 0 40px, rgba(255, 255, 255, .12) 40px 42px); animation: spm-whoosh .7s ease-out 3.75s both; }
+@keyframes spm-whoosh { 0% { opacity: 0; transform: translateY(20%); } 30% { opacity: 1; } 100% { opacity: 0; transform: translateY(-20%); } }
 
 /* The page changes under a last flash. */
-.spm-flash { position: absolute; inset: 0; z-index: 4; opacity: 0; pointer-events: none; background: radial-gradient(circle at 50% 50%, #fff 0%, #ffe3e4 40%, #ff5a5f 80%, #1b2f6b 100%); animation: spm-flash .5s ease-in 3.9s both; }
+.spm-flash { position: absolute; inset: 0; z-index: 4; opacity: 0; pointer-events: none; background: radial-gradient(circle at 50% 40%, #fff 0%, #ffe3e4 40%, #ff5a5f 80%, #1b2f6b 100%); animation: spm-flash .5s ease-in 4.6s both; }
 @keyframes spm-flash { to { opacity: 1; } }
 
 /* ---- Eggs ---------------------------------------------------------------------- */

@@ -3,6 +3,39 @@
 Newest entry first. One entry per working session: what was done, what was
 decided, what is next.
 
+## Spider-Man opening reworked: a first-person leap from a skyscraper
+
+The club asked for the Spider-Man opening to feel first person: a leap off a
+skyscraper, the club's details seen on the way down, and a swing out at the last
+second. Committed locally; not pushed yet.
+
+**Done**
+- On the roof: you look out over the city at dusk with the ledge at your feet, lean,
+  and tip forward over the edge.
+- The fall: straight down between the towers, floors with lit windows rushing up,
+  speed lines, the street glowing larger below. Four signs fly past: the club's name,
+  "Thursdays & Fridays · 6 PM", the two venues, and the raffle and the giveaway (all
+  read from the content files, so officer edits show up here too).
+- The swing: at the last second a line snaps taut from above and the view swings up
+  and out over the skyline; a flash changes the page. A press or key skips it all.
+- It is through the visitor's own eyes, so no one is ever drawn: no hands, gloves,
+  suit or emblem. The old opening (the web catch and the newspaper) is gone; the
+  newspaper still appears in the eggs.
+
+**Fixed along the way**
+- The signs overlapped as they passed and the longest one ran off the screen; each now
+  fades out sooner, and long ones wrap inside the screen.
+
+**Checked** (dev build, headless Chrome)
+- Type-check passes. The opening frozen at eleven moments at 1280 wide and five at
+  phone width. Behavior: the cover shows 0.38 s after the pick, the theme changes at
+  about 5.6 s and the cover is gone at about 6.2 s with nothing left behind; a press
+  skips it in about 0.6 s; reduced motion shows no opening and no egg; every egg still
+  plays and cleans up. No page errors.
+
+**Not verified**
+- Real-time smoothness of the falling floors, Safari, Firefox, a real phone.
+
 ## Marvel's Spider-Man: rooftop-dive opening, night-city look, city eggs
 
 The next theme in reverse release order, at the club's request, with no other

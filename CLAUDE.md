@@ -177,7 +177,10 @@ obvious placeholders and list them under "Content still owed" below.
   a camera flash, an old-fashioned "EXTRA!" newspaper whose headlines are about the
   club or are Magic jokes. No hero, mask, suit, spider emblem, costume web pattern,
   logo, lettering in the comics' style, and no names of characters or newspapers
-  from the comics.
+  from the comics. The club asked for the opening as a first-person leap from a
+  skyscraper and a swing out at the last second: it is seen through the visitor's
+  own eyes, so no one is ever drawn (no hands, gloves or suit), and the swing is a
+  plain line from above.
 - Stack: Vite + TypeScript, three.js, GSAP ScrollTrigger, Lenis. No UI framework.
 - Architecture rules learned in discovery: one persistent WebGL canvas behind
   the page; Lenis driven from gsap.ticker so scroll, ScrollTrigger and three.js
@@ -733,13 +736,15 @@ Bright and collectible. The card is the interface.
     the heading underline, newspaper-slug labels with a red bar, a red rim on buttons
     and a silver thread rim on cards. The table section's own dark background is
     given back.
-  - The opening (about 4.4 s): a fall from a rooftop between two skyscrapers (window
-    rows streak past, the street glows below), a big dewy web across the street
-    catches it and stretches (the web is generated in spm.ts: spokes, then rings
-    that sag between them), a camera flash, and an "EXTRA!" newspaper spins in with
-    "New Commander club in {city}" and the club's name and nights (from club.json, as
-    text). A last flash changes the theme. Driven by the flash's animationend with a
-    7.5 s safety skip; a press or any key skips it.
+  - The opening (about 5.1 s, first person): you stand at the edge of a roof at dusk
+    (the skyline ahead, the ledge at your feet), lean, and tip forward over the edge;
+    then you fall straight down between the towers: floor frames with lit windows
+    rush toward you (a stack of frames scaling up on a loop), speed lines, the street
+    glowing larger below. Four signs fly past on the way down, filled from the content
+    files as text: the club's name, the nights and time, the venues, and the two
+    events' titles. At the last second a line snaps taut from above and the view
+    swings up and out over the skyline; a flash changes the theme. Driven by the
+    flash's animationend with an 8 s safety skip; a press or any key skips it.
   - Eggs (every 20 s, see Egg timing): a small spider drops on its thread and climbs
     back, a web spun in a corner, a spinning newspaper with a joke Magic headline, a
     single photographer's flash from a corner, and a skyline that rises with its

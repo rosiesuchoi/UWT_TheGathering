@@ -3,11 +3,13 @@
 // with the theme (src/ui/themes.ts). Styles, including the night-city look, are in
 // src/styles/spm.css.
 //
-// The opening (about 4.4 s): we fall from a rooftop between two skyscrapers, the
-// windows streaking past and the street glowing below; a big dewy web strung
-// across the street catches the fall and stretches; a camera flash goes off; an
-// "EXTRA!" newspaper spins in with the club's name, city and nights; a last flash
-// fills the screen as the page changes. Any click or key skips it.
+// The opening (about 4.6 s), in the first person, so no one is ever drawn: you
+// stand at the edge of a skyscraper's roof at dusk, tip forward and fall straight
+// down between the towers, floors rushing past and the street glowing below. The
+// club's details fly past like signs on the way down (its name, the nights, the
+// venues, the raffle and the giveaway, all from the content files). At the last
+// second a line snaps taut from above and you swing up and out over the city; a
+// flash fills the screen as the page changes. Any click or key skips it.
 //
 // The eggs, one every 20 seconds while the tab is visible and nobody is editing:
 //   spider   a small spider drops on its thread, bobs and climbs back
@@ -22,7 +24,7 @@
 // The set is Marvel's and Sony's. Everything here is our own drawing and generic
 // city imagery: no hero, mask, suit, emblem, logo, lettering in the comics' style,
 // or names of characters or newspapers from the comics.
-import { club } from '../../content';
+import { club, events } from '../../content';
 import '../../styles/spm.css';
 import type { Extras } from '../themes';
 import { EGG_EVERY_MS, EGG_RETRY_MS } from './timing';
@@ -41,33 +43,6 @@ const div = (className: string, markup = ''): HTMLDivElement => {
 };
 
 // ---- Our own drawings ---------------------------------------------------------
-
-/** An orb-weaver's web: spokes from the middle, then rings that sag between them, with dew. */
-function web(spokes = 14, rings = 9): string {
-  const cx = 500;
-  const cy = 500;
-  const r = 480;
-  const angle = (i: number): number => (i / spokes) * Math.PI * 2 + 0.1;
-  let d = '';
-  for (let i = 0; i < spokes; i++) d += `M${cx} ${cy} L${(cx + Math.cos(angle(i)) * r).toFixed(0)} ${(cy + Math.sin(angle(i)) * r).toFixed(0)}`;
-  let dew = '';
-  for (let k = 1; k <= rings; k++) {
-    const rr = (r * k) / (rings + 0.4);
-    for (let i = 0; i < spokes; i++) {
-      const a0 = angle(i);
-      const a1 = angle(i + 1);
-      const x0 = cx + Math.cos(a0) * rr;
-      const y0 = cy + Math.sin(a0) * rr;
-      const x1 = cx + Math.cos(a1) * rr;
-      const y1 = cy + Math.sin(a1) * rr;
-      const mid = (a0 + a1) / 2;
-      const sag = rr * 0.86; // threads sag toward the middle between spokes
-      d += `M${x0.toFixed(0)} ${y0.toFixed(0)} Q${(cx + Math.cos(mid) * sag).toFixed(0)} ${(cy + Math.sin(mid) * sag).toFixed(0)} ${x1.toFixed(0)} ${y1.toFixed(0)}`;
-      if ((i * 7 + k * 3) % 5 === 0) dew += `<circle cx="${x0.toFixed(0)}" cy="${y0.toFixed(0)}" r="${(3 + (k % 3)).toFixed(0)}"/>`;
-    }
-  }
-  return `<svg viewBox="0 0 1000 1000" aria-hidden="true"><path d="${d}" fill="none" stroke="#dbe8ff" stroke-width="2.2" stroke-opacity=".85"/>${dew}</svg>`;
-}
 
 /** A small garden spider, seen from above. */
 const SPIDER = `<svg viewBox="0 0 40 40" aria-hidden="true"><g stroke="#1a1d2b" stroke-width="2" stroke-linecap="round" fill="none">
@@ -104,23 +79,51 @@ function cornerWeb(): string {
 
 // ---- The opening --------------------------------------------------------------
 
-const SAFETY_MS = 7500;
+const SAFETY_MS = 8000;
 let introActive = false;
 
+/** A city skyline with lit windows, in a 1000 x 340 box. */
+function skylineSvg(): string {
+  const blocks = [
+    [0, 90, 200], [96, 70, 260], [172, 110, 180], [288, 60, 300], [354, 100, 220], [460, 80, 280],
+    [546, 120, 190], [672, 70, 310], [748, 100, 230], [854, 90, 270], [950, 50, 200],
+  ];
+  let shapes = '';
+  for (const [x, w, h] of blocks) {
+    shapes += `<rect x="${x}" y="${340 - h!}" width="${w}" height="${h}" fill="#0d1433"/>`;
+    for (let wy = 340 - h! + 14; wy < 330; wy += 26) {
+      for (let wx = x! + 10; wx < x! + w! - 10; wx += 18) {
+        if ((wx * 3 + wy * 7) % 4 === 0) shapes += `<rect class="win" x="${wx}" y="${wy}" width="8" height="12"/>`;
+      }
+    }
+  }
+  return `<svg viewBox="0 0 1000 340" preserveAspectRatio="xMidYMax slice" aria-hidden="true">${shapes}</svg>`;
+}
+
 function intro(reveal: () => void): { done: Promise<void>; skip: () => void } {
+  const floors = Array.from({ length: 6 }, (_, i) => `<i style="--d:${(-i * 0.2).toFixed(2)}s"></i>`).join('');
+  // Four signs, one after another, alternating sides as they fly past.
+  const signs = [0, 1, 2, 3]
+    .map((i) => `<b class="spm-sign" style="--d:${(1.15 + i * 0.55).toFixed(2)}s;--dx:${i % 2 ? '' : '-'}38vw;--ty:${[40, 58, 44, 60][i]}%"></b>`)
+    .join('');
   const root = div(
     'spm-intro',
-    `<div class="spm-dive"><div class="spm-tower l"></div><div class="spm-tower r"></div><div class="spm-wind"></div></div>
-     <div class="spm-net">${web()}</div>
-     <div class="spm-pop"></div>
-     <div class="spm-paper"><div class="spm-extra">EXTRA!</div><div class="spm-head"></div><div class="spm-sub"></div>
-       <div class="spm-cols"><div class="spm-photo"></div><div class="spm-col"></div><div class="spm-col"></div></div></div>
+    `<div class="spm-horizon spm-start">${skylineSvg()}<div class="spm-ledge"></div></div>
+     <div class="spm-fall"><div class="spm-rush"></div><div class="spm-floors">${floors}</div><div class="spm-street"></div>${signs}</div>
+     <div class="spm-line"></div>
+     <div class="spm-horizon spm-end">${skylineSvg()}</div>
+     <div class="spm-whoosh"></div>
      <div class="spm-flash"></div>`,
   );
-  // Words that officers can change go in as text, never as markup.
-  root.querySelector('.spm-head')!.textContent = `New Commander club in ${club.city}`;
-  const days = club.nights.map((n) => `${n.day}s`).join(' and ');
-  root.querySelector('.spm-sub')!.textContent = [club.name, days, club.nights[0]?.time].filter(Boolean).join(' · ');
+  // The club's details, as text (officers can change these words; never markup).
+  const days = club.nights.map((n) => `${n.day}s`).join(' & ');
+  const words = [
+    club.name,
+    [days, club.nights[0]?.time].filter(Boolean).join(' · '),
+    club.nights.map((n) => n.venue).join(' · '),
+    events.map((e) => e.title).join(' · '),
+  ];
+  root.querySelectorAll('.spm-sign').forEach((sign, i) => (sign.textContent = words[i] ?? ''));
   document.body.append(root);
   introActive = true;
   const flash = root.querySelector<HTMLElement>('.spm-flash')!;
