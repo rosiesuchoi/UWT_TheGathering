@@ -3,13 +3,15 @@
 // with the theme (src/ui/themes.ts). Styles, including the night-city look, are in
 // src/styles/spm.css.
 //
-// The opening (about 4.6 s), in the first person, so no one is ever drawn: you
-// stand at the edge of a skyscraper's roof at dusk, tip forward and fall straight
-// down between the towers, floors rushing past and the street glowing below. The
-// club's details fly past like signs on the way down (its name, the nights, the
-// venues, the raffle and the giveaway, all from the content files). At the last
-// second a line snaps taut from above and you swing up and out over the city; a
-// flash fills the screen as the page changes. Any click or key skips it.
+// The opening (about 5.2 s), in the first person, so no one is ever drawn: a long
+// breath at the edge of a skyscraper's roof at night, then you tip over and the
+// camera rolls until the city hangs upside down from the top of the frame. You
+// fall past towers at three depths in a slow-motion moment while the club's
+// details appear like titles (its name, the nights, the venues, the raffle and
+// the giveaway, all from the content files); the fall speeds up again, the camera
+// rolls back, a line snaps taut from above and you swing up and out over the city.
+// A flash fills the screen as the page changes. Any click or key skips it. The
+// camera language is generic film technique; no shot or character is copied.
 //
 // The eggs, one every 20 seconds while the tab is visible and nobody is editing:
 //   spider   a small spider drops on its thread, bobs and climbs back
@@ -101,15 +103,21 @@ function skylineSvg(): string {
 }
 
 function intro(reveal: () => void): { done: Promise<void>; skip: () => void } {
-  const floors = Array.from({ length: 6 }, (_, i) => `<i style="--d:${(-i * 0.2).toFixed(2)}s"></i>`).join('');
-  // Four signs, one after another, alternating sides as they fly past.
-  const signs = [0, 1, 2, 3]
-    .map((i) => `<b class="spm-sign" style="--d:${(1.15 + i * 0.55).toFixed(2)}s;--dx:${i % 2 ? '' : '-'}38vw;--ty:${[40, 58, 44, 60][i]}%"></b>`)
-    .join('');
+  // Glints of glass drifting past in the slow-motion middle of the fall.
+  const glints = Array.from(
+    { length: 10 },
+    () => `<i style="--x:${(15 + Math.random() * 70).toFixed(1)}%;--y:${(30 + Math.random() * 50).toFixed(1)}%;--s:${(6 + Math.random() * 10).toFixed(0)}px;--d:${(1.5 + Math.random() * 0.8).toFixed(2)}s;--dx:${(Math.random() * 16 - 8).toFixed(1)}vw"></i>`,
+  ).join('');
+  // Four titles, one after another, in the slow-motion moment.
+  const signs = [0, 1, 2, 3].map((i) => `<b class="spm-sign" style="--d:${(1.85 + i * 0.47).toFixed(2)}s"></b>`).join('');
   const root = div(
     'spm-intro',
     `<div class="spm-horizon spm-start">${skylineSvg()}<div class="spm-ledge"></div></div>
-     <div class="spm-fall"><div class="spm-rush"></div><div class="spm-floors">${floors}</div><div class="spm-street"></div>${signs}</div>
+     <div class="spm-fall">
+       <div class="spm-cam"><div class="spm-depth"></div><div class="spm-far">${skylineSvg()}</div>
+         <div class="spm-tower m1"></div><div class="spm-tower m2"></div><div class="spm-tower n1"></div><div class="spm-tower n2"></div>
+         <div class="spm-glints">${glints}</div></div>
+       <div class="spm-dots"></div>${signs}</div>
      <div class="spm-line"></div>
      <div class="spm-horizon spm-end">${skylineSvg()}</div>
      <div class="spm-whoosh"></div>

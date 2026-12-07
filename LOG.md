@@ -3,6 +3,37 @@
 Newest entry first. One entry per working session: what was done, what was
 decided, what is next.
 
+## Spider-Man opening, take two: the upside-down, slow-motion fall
+
+The club shared a film clip of a famous leap scene and asked for the opening to be
+that cinematic. The agent could not watch the video (only its title), so it worked
+from the scene's well-known camera language and kept everything our own: no shot,
+character or design from the film. Committed locally; not pushed yet.
+
+**Done**
+- A long breath at the edge of the roof at night, with a slow push in.
+- The leap: the camera rolls over until the city hangs upside down from the top of
+  the frame, then drifts there while you fall.
+- Towers at three depths rush past at three speeds, with a speed ramp: fast off the
+  roof, a slow-motion middle, fast again. Glints of glass drift by and a comic-print
+  dot screen sits over the fall.
+- In the slow-motion middle the club's details appear one at a time like film titles
+  (white, with a pink and cyan print offset): the club's name, the nights, the venues,
+  the raffle and the giveaway.
+- The camera rolls back upright, a line snaps taut from above, and you swing up and
+  out over the skyline; a flash changes the page. Still first person: no one is drawn.
+
+**Checked** (dev build, headless Chrome)
+- Type-check passes. The opening frozen at nine moments at 1280 wide and two at phone
+  width. Behavior: the cover shows 0.34 s after the pick, the theme changes at about
+  5.6 s and the cover is gone at about 6.2 s with nothing left behind; a press skips it
+  in about 0.6 s; reduced motion shows nothing; every egg still plays and cleans up.
+  No page errors.
+
+**Not verified**
+- Real-time smoothness of the rolling camera and the three tower layers on a slower
+  machine, Safari, Firefox, a real phone.
+
 ## Spider-Man opening reworked: a first-person leap from a skyscraper
 
 The club asked for the Spider-Man opening to feel first person: a leap off a

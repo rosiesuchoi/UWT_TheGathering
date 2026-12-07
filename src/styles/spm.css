@@ -41,54 +41,71 @@ html[data-set="spm"] .nav { border-bottom: 3px solid var(--gold); }
 html[data-set="spm"] main .face { box-shadow: 0 0 0 .5cqw #cfd6e6, 0 5cqw 11cqw rgba(5, 10, 30, .35); }
 html[data-set="spm"] :is(.phases, .tally) { box-shadow: 0 0 0 2px var(--gold); }
 
-/* ---- The opening: a first-person fall from a rooftop, and a swing out ----------- */
-/* Seen through the visitor's own eyes, so no one is ever drawn: only the city. */
+/* ---- The opening: a first-person leap from a rooftop, and a swing out ----------- */
+/* Seen through the visitor's own eyes, so no one is ever drawn: only the city. The
+   camera language (a held breath at the edge, the city turning upside down, slow
+   motion that ramps back up, a slow roll, a comic-print texture) is generic film
+   technique; no shot, character or design from any film is copied. */
 .spm-intro { position: fixed; inset: 0; z-index: 120; overflow: hidden; cursor: pointer; background: #050816; animation: spm-in .3s ease-out both; }
 .spm-intro.is-out { animation: spm-out .6s ease-in both; pointer-events: none; }
 @keyframes spm-in { from { opacity: 0; } }
 @keyframes spm-out { to { opacity: 0; } }
 
-/* The city at dusk, seen from a rooftop. Used twice: before the jump and after the swing. */
-.spm-horizon { position: absolute; inset: 0; background: linear-gradient(180deg, #0b1438 0%, #2a2a6a 40%, #c8506a 68%, #ff9a6a 78%, #2a1030 100%); }
+/* The city at night, seen from a rooftop. Used twice: before the leap and after the swing. */
+.spm-horizon { position: absolute; inset: 0; background: linear-gradient(180deg, #050a24 0%, #141a4a 45%, #5a1e4a 72%, #ff7a5c 86%, #1a0a20 100%); }
 .spm-horizon svg { position: absolute; left: 0; right: 0; bottom: 0; width: 100%; height: 56vh; display: block; }
 .spm-horizon .win { fill: #ffd37a; opacity: .85; }
-/* Standing at the edge: the ledge is at your feet, and the city waits below. */
 .spm-ledge { position: absolute; left: -5%; right: -5%; bottom: 0; height: 20vh; background: linear-gradient(180deg, #3a4060 0, #1c2138 12%, #0c0f1c 100%); clip-path: polygon(0 18%, 100% 0, 100% 100%, 0 100%); }
 .spm-ledge::before { content: ""; position: absolute; left: 0; right: 0; top: 0; height: 22%; background: linear-gradient(180deg, #5c6490, transparent); clip-path: polygon(0 80%, 100% 0, 100% 40%, 0 100%); }
-/* A breath at the edge, then you tip forward and over: the view pitches down past the ledge. */
-.spm-start { transform-origin: 50% 100%; animation: spm-lean .6s ease-in-out .2s both, spm-pitch .4s cubic-bezier(.5, 0, .9, .4) .85s forwards; }
-@keyframes spm-lean { 0% { transform: none; } 100% { transform: translateY(-4%) scale(1.04); } }
-@keyframes spm-pitch { from { transform: translateY(-4%) scale(1.04); } to { transform: translateY(-130%) scale(1.3); } }
+/* A long breath at the edge: everything still, a slow push in. Then you tip over. */
+.spm-start { transform-origin: 50% 100%; animation: spm-breath 1.1s ease-in-out .1s both, spm-pitch .35s cubic-bezier(.5, 0, .9, .4) 1.15s forwards; }
+@keyframes spm-breath { from { transform: none; } to { transform: translateY(-3%) scale(1.05); } }
+@keyframes spm-pitch { from { transform: translateY(-3%) scale(1.05); } to { transform: translateY(-130%) scale(1.35); } }
 
-/* The fall: looking straight down between the towers, floors rushing past, the street glowing below. */
-.spm-fall { position: absolute; inset: 0; opacity: 0; overflow: hidden; background: radial-gradient(circle at 50% 52%, #ffb27a 0, #ff6a3c 4%, #7a1d3a 14%, #0a1030 42%, #050816 80%); animation: spm-show .25s ease-out .95s forwards, spm-hide .3s ease-in 3.9s forwards; }
+/* The fall. Built upright and then turned: the camera rolls over so the city hangs
+   upside down from the top of the frame, drifts there in slow motion, and rolls back. */
+.spm-fall { position: absolute; inset: 0; opacity: 0; overflow: hidden; animation: spm-show .2s ease-out 1.3s forwards, spm-hide .3s ease-in 3.95s forwards; }
 @keyframes spm-show { to { opacity: 1; } }
 @keyframes spm-hide { to { opacity: 0; } }
-.spm-floors i { position: absolute; left: 50%; top: 52%; width: 74vmax; height: 74vmax; margin: -37vmax 0 0 -37vmax; box-sizing: border-box; border: 4vmax solid #0d1433;
-  border-image: repeating-linear-gradient(90deg, #ffd37a 0 3%, #0d1433 3% 9%) 30; opacity: 0; animation: spm-floor 1.2s linear var(--d) infinite; }
-@keyframes spm-floor { 0% { opacity: 0; transform: scale(.06); } 18% { opacity: .9; } 100% { opacity: 1; transform: scale(2.6); } }
-.spm-rush { position: absolute; inset: -20%; background: repeating-conic-gradient(from 0deg at 50% 52%, rgba(255, 255, 255, .1) 0 .6deg, transparent .6deg 7deg);
-  -webkit-mask: radial-gradient(circle at 50% 52%, transparent 0 12%, #000 40%); mask: radial-gradient(circle at 50% 52%, transparent 0 12%, #000 40%); animation: spm-rush .5s linear infinite; }
-@keyframes spm-rush { from { transform: scale(1); } to { transform: scale(1.15); } }
-/* The street comes up fast. */
-.spm-street { position: absolute; left: 50%; top: 52%; width: 30vmin; aspect-ratio: 1; margin: -15vmin 0 0 -15vmin; border-radius: 50%; background: radial-gradient(circle, rgba(255, 200, 140, .9), rgba(255, 106, 60, .4) 45%, transparent 70%); animation: spm-near 2.9s cubic-bezier(.6, 0, 1, .6) 1s both; }
-@keyframes spm-near { from { transform: scale(.4); } to { transform: scale(3.2); } }
+.spm-cam { position: absolute; inset: -18%; animation: spm-roll 2.7s cubic-bezier(.45, 0, .2, 1) 1.3s both; }
+@keyframes spm-roll { 0% { transform: rotate(0deg) scale(1.05); } 18% { transform: rotate(180deg) scale(1.12); } 82% { transform: rotate(194deg) scale(1.2); } 100% { transform: rotate(360deg) scale(1.35); } }
+.spm-depth { position: absolute; inset: 0; background: linear-gradient(180deg, #050a24 0%, #121848 45%, #5a1e4a 80%, #ff7a4a 100%); }
+/* Far skyline: barely moves. */
+.spm-far { position: absolute; left: 0; right: 0; bottom: 6%; height: 55%; opacity: .55; animation: spm-far 2.7s linear 1.3s both; }
+.spm-far svg { display: block; width: 100%; height: 100%; }
+@keyframes spm-far { to { transform: translateY(-12%); } }
+/* Towers at three depths, their windows rushing past at three speeds. The speed
+   ramps: fast off the roof, a slow-motion middle, fast again before the swing. */
+.spm-tower { position: absolute; top: 0; bottom: 0; background-color: #0b1130;
+  background-image: linear-gradient(90deg, rgba(0, 0, 0, .45), transparent 30%, transparent 70%, rgba(0, 0, 0, .45)), repeating-linear-gradient(90deg, transparent 0 var(--gap), #0b1130 var(--gap) var(--cell)), repeating-linear-gradient(180deg, rgba(255, 214, 120, var(--lit)) 0 var(--win), transparent var(--win) var(--row));
+  background-size: 100% 100%, 100% 100%, 100% var(--row); animation: spm-rise 2.7s cubic-bezier(.1, .75, .9, .25) 1.3s both; }
+@keyframes spm-rise { from { background-position: 0 0, 0 0, 0 0; } to { background-position: 0 0, 0 0, 0 var(--far); } }
+.spm-tower.n1 { left: 0; width: 24%; --gap: 18px; --cell: 52px; --win: 16px; --row: 60px; --lit: .75; --far: -3400px; }
+.spm-tower.n2 { right: 0; width: 22%; --gap: 18px; --cell: 52px; --win: 16px; --row: 60px; --lit: .7; --far: -3400px; }
+.spm-tower.m1 { left: 26%; width: 13%; --gap: 10px; --cell: 28px; --win: 9px; --row: 32px; --lit: .5; --far: -1500px; filter: brightness(.8); }
+.spm-tower.m2 { right: 25%; width: 12%; --gap: 10px; --cell: 28px; --win: 9px; --row: 32px; --lit: .5; --far: -1500px; filter: brightness(.8); }
+/* Glints of glass drifting past, slowly. */
+.spm-glints i { position: absolute; left: var(--x); top: var(--y); width: var(--s); aspect-ratio: 1; rotate: 45deg; background: linear-gradient(135deg, rgba(255, 255, 255, .9), rgba(160, 200, 255, .2)); opacity: 0; animation: spm-glint 2.4s ease-in-out var(--d) both; }
+@keyframes spm-glint { 0% { opacity: 0; transform: translate(0, 0); } 30% { opacity: .9; } 100% { opacity: 0; transform: translate(var(--dx), -22vh) rotate(160deg); } }
+/* A comic-print dot screen over the fall. */
+.spm-dots { position: absolute; inset: 0; z-index: 1; pointer-events: none; background: radial-gradient(circle, rgba(255, 255, 255, .07) 1.2px, transparent 1.6px) 0 0 / 7px 7px; mix-blend-mode: screen; }
 
-/* The club's details fly past like signs on the way down. */
-.spm-sign { position: absolute; left: 50%; top: var(--ty); z-index: 2; width: max-content; max-width: 84vw; padding: .35em .8em; text-align: center; font: 400 clamp(24px, 4vw, 56px) / 1.05 var(--f-d); letter-spacing: .04em; text-transform: uppercase; color: #fff; background: rgba(12, 18, 48, .88); border: 3px solid #ff5a5f; box-shadow: 0 0 24px rgba(255, 90, 95, .45); opacity: 0; animation: spm-pass 1.3s cubic-bezier(.3, 0, .8, 1) var(--d) both; }
-@keyframes spm-pass { 0% { opacity: 0; transform: translate(-50%, -50%) scale(.15); } 18% { opacity: 1; } 58% { opacity: 1; transform: translate(calc(-50% + var(--dx) * .2), -50%) scale(1); } 78% { opacity: 0; transform: translate(calc(-50% + var(--dx) * .6), -50%) scale(1.7); } 100% { opacity: 0; transform: translate(calc(-50% + var(--dx)), -50%) scale(2.2); } }
+/* The club's details appear one after another in the slow-motion moment, like titles. */
+.spm-sign { position: absolute; left: 50%; top: 50%; z-index: 2; width: max-content; max-width: 86vw; text-align: center; font: 400 clamp(30px, 5.6vw, 76px) / 1.05 var(--f-d); letter-spacing: .03em; text-transform: uppercase; color: #fff;
+  text-shadow: 4px 0 0 rgba(255, 60, 90, .75), -4px 0 0 rgba(60, 200, 255, .75), 0 0 30px rgba(0, 0, 0, .6); opacity: 0; animation: spm-title .62s ease-in-out var(--d) both; }
+@keyframes spm-title { 0% { opacity: 0; transform: translate(-50%, -50%) scale(.92); filter: blur(6px); } 25%, 72% { opacity: 1; transform: translate(-50%, -50%) scale(1); filter: none; } 100% { opacity: 0; transform: translate(-50%, -50%) scale(1.08); filter: blur(5px); } }
 
 /* At the last second a line snaps taut from above... */
-.spm-line { position: absolute; left: 50%; top: 0; z-index: 3; width: 3px; height: 54vh; margin-left: -1.5px; background: linear-gradient(180deg, #fff, #dbe8ff); box-shadow: 0 0 10px #bfe6ff; transform-origin: 50% 0; transform: scaleY(0); animation: spm-shoot .18s ease-out 3.55s forwards, spm-hide .3s ease-in 4.2s forwards; }
+.spm-line { position: absolute; left: 50%; top: 0; z-index: 3; width: 3px; height: 54vh; margin-left: -1.5px; background: linear-gradient(180deg, #fff, #dbe8ff); box-shadow: 0 0 10px #bfe6ff; transform-origin: 50% 0; transform: scaleY(0); animation: spm-shoot .16s ease-out 3.72s forwards, spm-hide .3s ease-in 4.35s forwards; }
 @keyframes spm-shoot { to { transform: scaleY(1); } }
 /* ...and you swing up and out over the street into the open city. */
-.spm-end { opacity: 0; transform-origin: 50% 0; animation: spm-swing 1s cubic-bezier(.2, .8, .3, 1) 3.75s both; }
+.spm-end { opacity: 0; transform-origin: 50% 0; animation: spm-swing 1s cubic-bezier(.2, .8, .3, 1) 3.88s both; }
 @keyframes spm-swing { 0% { opacity: 0; transform: translateY(70%) rotate(-22deg) scale(1.4); } 15% { opacity: 1; } 100% { opacity: 1; transform: none; } }
-.spm-whoosh { position: absolute; inset: 0; z-index: 2; pointer-events: none; opacity: 0; background: repeating-linear-gradient(170deg, transparent 0 40px, rgba(255, 255, 255, .12) 40px 42px); animation: spm-whoosh .7s ease-out 3.75s both; }
+.spm-whoosh { position: absolute; inset: 0; z-index: 2; pointer-events: none; opacity: 0; background: repeating-linear-gradient(170deg, transparent 0 40px, rgba(255, 255, 255, .12) 40px 42px); animation: spm-whoosh .7s ease-out 3.88s both; }
 @keyframes spm-whoosh { 0% { opacity: 0; transform: translateY(20%); } 30% { opacity: 1; } 100% { opacity: 0; transform: translateY(-20%); } }
 
 /* The page changes under a last flash. */
-.spm-flash { position: absolute; inset: 0; z-index: 4; opacity: 0; pointer-events: none; background: radial-gradient(circle at 50% 40%, #fff 0%, #ffe3e4 40%, #ff5a5f 80%, #1b2f6b 100%); animation: spm-flash .5s ease-in 4.6s both; }
+.spm-flash { position: absolute; inset: 0; z-index: 4; opacity: 0; pointer-events: none; background: radial-gradient(circle at 50% 40%, #fff 0%, #ffe3e4 40%, #ff5a5f 80%, #1b2f6b 100%); animation: spm-flash .5s ease-in 4.75s both; }
 @keyframes spm-flash { to { opacity: 1; } }
 
 /* ---- Eggs ---------------------------------------------------------------------- */
