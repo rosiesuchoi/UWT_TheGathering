@@ -196,6 +196,12 @@ obvious placeholders and list them under "Content still owed" below.
   photographer swinging after it on a plain line (no hero, mask or suit), and the
   editor from the opening. None is named or labeled. The club also asked for no
   buildings in the eggs, so the skyline egg was removed.
+  Edge of Eternities is a Magic-only (in-universe) set set in deep space. Its theme
+  is generic space imagery and our own drawings: a starfield, a nebula, a ringed
+  planet, a black hole with a glowing disk, comets, a probe, a scanner readout, and a
+  plain astronaut in a white suit with a gold visor (no flag, patch, name or agency
+  mark). No set symbol, card art, logo or typeface, and no named characters, ships or
+  places from the set.
 - Stack: Vite + TypeScript, three.js, GSAP ScrollTrigger, Lenis. No UI framework.
 - Architecture rules learned in discovery: one persistent WebGL canvas behind
   the page; Lenis driven from gsap.ticker so scroll, ScrollTrigger and three.js
@@ -526,11 +532,11 @@ Bright and collectible. The card is the interface.
     picks it, not for a returning visitor's saved pick) and Easter eggs, in
     src/ui/extras/<code>.ts, registered in `extras` in src/ui/themes.ts and
     loaded (with its own CSS) only with that theme. The module's default export
-    is `{ intro?, startEggs? }` (type Extras in themes.ts). Four sets have extras
+    is `{ intro?, startEggs? }` (type Extras in themes.ts). Ten sets have extras
     so far: Star Trek (src/ui/extras/trk.ts, src/styles/trek.css), Reality Fracture,
     The Hobbit, Marvel Super Heroes, Teenage Mutant Ninja Turtles, Secrets of
-    Strixhaven, Lorwyn Eclipsed, Avatar: The Last Airbender and Marvel's
-    Spider-Man (below).
+    Strixhaven, Lorwyn Eclipsed, Avatar: The Last Airbender, Marvel's
+    Spider-Man and Edge of Eternities (below).
   - Star Trek opening: a cover with stars; our starship glides in, hangs,
     jumps to warp (stars stretch into streaks); a white-blue flash; the page
     changes colors under the flash; a ring pops out and the cover fades. About
@@ -782,6 +788,28 @@ Bright and collectible. The card is the interface.
     text). None needs a card on screen.
   - Test: `?set=spm&intro`, `?set=spm&egg=smash` (or chase, boss, spider, corner,
     news, camera, webs, paper); in dev, `window.__spmEgg('news')`.
+  - Edge of Eternities (src/ui/extras/eoe.ts, src/styles/eoe.css; lazy chunk with the
+    theme, about 6.6 kB script + 10.6 kB CSS, 6 kB gzip). The look, scoped to
+    `html[data-set="eoe"]` and to the nav, page, footer and corner chips: every
+    section is a starfield panel with two cut corners (a star tile, `--star-tile`,
+    and a chamfered clip-path on the ::before only, over deep space on <html>; light
+    stars on dark sections), a glowing scanner line under headings, labels as HUD
+    readouts with "▸ ", and a cyan glow ring on buttons, cards, the nav and the
+    corner chips. The table section's own dark background is given back.
+  - The opening (about 4.7 s, then the fade): deep space with a nebula and two star
+    layers; a ringed planet drifts past; a black hole grows (a black core with a
+    bright photon ring, a tilted spinning disk whose front half crosses the core, a
+    soft lensed arc above); the stars spiral into it, the view dives into the hole and
+    a flash fills the screen as the theme changes. Driven by the flash's
+    animationend with a 7.5 s safety skip; a press or any key skips it.
+  - Eggs (every 20 s, see Egg timing): a comet on a curved path (CSS offset-path), a
+    probe drifting past with a blinking light, a planet rising at an edge, a scanner
+    sweep followed by a readout (Magic jokes), an astronaut floating past and waving,
+    and a HUD caption with a Magic joke. Hidden: the Konami code is a meteor shower;
+    the club mark three times shows "Next launch: {first night's day}s, {time}, at
+    {venue}." (as text). None needs a card on screen.
+  - Test: `?set=eoe&intro`, `?set=eoe&egg=comet` (or probe, planet, scan, astro,
+    caption, shower, launch); in dev, `window.__eoeEgg('scan')`.
   - Returning visitors with a saved theme see the club colors for a moment
     before the theme loads (it loads after the page).
 - design/ - concept board, approved mockup, logo sources. Reference only.
@@ -897,7 +925,8 @@ Bright and collectible. The card is the interface.
   night, petals, vines, shrooms, caption, eclipse, table), for Avatar
   `?set=tla&egg=embers` (or pebbles, ripple, gust, orbs, caption, burst, table), and
   for Spider-Man `?set=spm&egg=smash` (or chase, boss, spider, corner, news, camera,
-  webs, paper).
+  webs, paper), and for Edge of Eternities `?set=eoe&egg=comet` (or probe, planet,
+  scan, astro, caption, shower, launch).
 - Card links and buttons take their accessible name from their visible
   text. Extra words for screen readers go in the `label` option, which adds
   hidden text; do not use aria-label on cards.
@@ -963,8 +992,9 @@ session.
    - Lorwyn Eclipsed - pushed.
    - Avatar: The Last Airbender - pushed.
    - Marvel's Spider-Man - pushed.
-   - Still to do, in order: Edge of Eternities, Final Fantasy,
-     Tarkir: Dragonstorm, Aetherdrift, Innistrad Remastered.
+   - Edge of Eternities - built, waiting for approval.
+   - Still to do, in order: Final Fantasy, Tarkir: Dragonstorm, Aetherdrift,
+     Innistrad Remastered.
    - Shared by all: Easter eggs every 20 seconds - pushed.
 12. Officer cards wear popular commanders from the picked set, crossover sets
    included (club decision) - approved and pushed.

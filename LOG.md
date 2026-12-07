@@ -3,6 +3,41 @@
 Newest entry first. One entry per working session: what was done, what was
 decided, what is next.
 
+## Edge of Eternities: deep space, a black hole and a scanner HUD
+
+The next set theme in the list. Built and checked; waiting for approval before it is
+pushed.
+
+**Decided**
+- Edge of Eternities is a Magic-only set, but nothing from it is used: no set symbol,
+  card art, logo, typeface or named characters, ships or places. Everything is our own
+  drawing of generic space: stars, a nebula, a ringed planet, a black hole, comets, a
+  probe and a plain astronaut (white suit, gold visor, no flag or patch).
+
+**Done**
+- The look: every section is a starfield panel with two cut corners, headings get a
+  glowing scanner line, labels become HUD readouts, and buttons, cards, the nav and the
+  corner chips get a cyan glow. The table keeps its own dark background.
+- The opening (about 4.7 s): a planet drifts past, a black hole grows with a spinning
+  disk, the stars spiral into it, the view dives in and a flash hands over to the new
+  page. A press or any key skips it.
+- Eggs every 20 s: a comet, a probe, a rising planet, a scanner sweep with a joke
+  readout, a waving astronaut, and a joke caption. Hidden: the Konami code is a meteor
+  shower; the club mark three times shows when the next "launch" is (from club.json).
+
+**Checked** (dev build, headless Chrome and the browser pane)
+- Type-check and build pass. Frames of the opening at 1280 wide and at phone width,
+  and of the hero, club, nights and members sections in the theme, on desktop and phone.
+- Behavior: the cover is up at about 0.4 s, the theme is set under the flash at about
+  4.7 s, and the cover is gone at about 5.3 s. A press skips it in about 0.6 s. Under
+  reduced motion there is no opening and no eggs. Each egg plays, is hidden from
+  screen readers, ignores the pointer and removes itself. No console errors.
+- Egg cadence with no test switch: eggs started at about 17, 37 and 57 s after the
+  measurement began (20 s apart).
+
+**Next**
+- On approval: push, check the live build, then Final Fantasy.
+
 ## Spider-Man eggs: villains and friends instead of buildings
 
 The club asked for the Spider-Man eggs to drop the buildings and show the comics'

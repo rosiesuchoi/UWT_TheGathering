@@ -46,6 +46,7 @@ const extras: Record<string, () => Promise<Extras>> = {
   ecl: () => import('./extras/ecl').then((m) => m.default),
   tla: () => import('./extras/tla').then((m) => m.default),
   spm: () => import('./extras/spm').then((m) => m.default),
+  eoe: () => import('./extras/eoe').then((m) => m.default),
 };
 
 /** Where the tokens apply. #themeFx is the ambient light layer, which sits outside <main>. */
