@@ -895,7 +895,7 @@ session.
    - Teenage Mutant Ninja Turtles - pushed (opening reworked twice at the
      club's request).
    - Lorwyn Eclipsed - pushed.
-   - Avatar: The Last Airbender - built, awaiting approval.
+   - Avatar: The Last Airbender - pushed.
    - Still to do, in order: Marvel's Spider-Man, Edge of Eternities, Final Fantasy,
      Tarkir: Dragonstorm, Aetherdrift, Innistrad Remastered.
    - Shared by all: Easter eggs every 20 seconds - pushed.

@@ -6,8 +6,7 @@ decided, what is next.
 ## Avatar: The Last Airbender: fire, earth, water and air opening, scroll look
 
 The next theme in reverse release order. The club asked for a cinematic opening
-that shows off fire, earth, water and air in that order. Committed locally; not
-pushed yet.
+that shows off fire, earth, water and air in that order. Approved and pushed.
 
 **Done**
 - The opening (about 4.8 s): four scenes of about a second each between cinema
