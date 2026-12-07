@@ -6,7 +6,7 @@ decided, what is next.
 ## Spider-Man opening, take five: the 3D fall in first person
 
 The club asked for the fall to stay first person, so the visitor feels they are the
-one falling, while keeping the real 3D buildings. Committed locally; not pushed yet.
+one falling, while keeping the real 3D buildings. Approved and pushed.
 
 **Done**
 - The falling figure and the line down to it are gone. The camera is the visitor's own
