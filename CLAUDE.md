@@ -163,6 +163,14 @@ obvious placeholders and list them under "Content still owed" below.
   meadow and an eclipse, all our own drawings and generic imagery: petals, leaves,
   vines, a sun and moon, glowing lights, mushrooms, a round tree. No set symbol,
   card art, logo, typeface, and no named characters or peoples from the set.
+  Avatar: The Last Airbender (club's request) is Nickelodeon's and Paramount's
+  property, which the Fan Content Policy does not cover. The club asked for a
+  cinematic opening showing fire, earth, water and air in that order. It is our own
+  drawing of the four elements as nature (flames, rock pillars, a wave, wind
+  spirals, four glowing orbs) with a plain word for each. No characters, nation
+  emblems, arrows or other marks, no lettering in the show's style, no logo, and no
+  lines from the show's opening. The officer cards (while this set is picked) show
+  the set's real commanders through Scryfall by the decision above.
 - Stack: Vite + TypeScript, three.js, GSAP ScrollTrigger, Lenis. No UI framework.
 - Architecture rules learned in discovery: one persistent WebGL canvas behind
   the page; Lenis driven from gsap.ticker so scroll, ScrollTrigger and three.js
@@ -492,7 +500,7 @@ Bright and collectible. The card is the interface.
     is `{ intro?, startEggs? }` (type Extras in themes.ts). Four sets have extras
     so far: Star Trek (src/ui/extras/trk.ts, src/styles/trek.css), Reality Fracture,
     The Hobbit, Marvel Super Heroes, Teenage Mutant Ninja Turtles, Secrets of
-    Strixhaven and Lorwyn Eclipsed (below).
+    Strixhaven, Lorwyn Eclipsed and Avatar: The Last Airbender (below).
   - Star Trek opening: a cover with stars; our starship glides in, hangs,
     jumps to warp (stars stretch into streaks); a white-blue flash; the page
     changes colors under the flash; a ring pops out and the cover fades. About
@@ -688,6 +696,28 @@ Bright and collectible. The card is the interface.
     {venue}." (as text). None needs a card on screen.
   - Test: `?set=ecl&intro`, `?set=ecl&egg=wisp` (or night, petals, vines, shrooms,
     caption, eclipse, table); in dev, `window.__eclEgg('wisp')`.
+  - Avatar: The Last Airbender (src/ui/extras/tla.ts, src/styles/tla.css; lazy chunk
+    with the theme). The look, scoped to `html[data-set="tla"]` and to the nav, page,
+    footer and corner chips: every section is a scroll panel (a framed double border
+    drawn with inset shadows on the ::before, faint cloud swirls from `--swirl`,
+    lighter on dark sections), a brush stroke under headings, red seal stamps for
+    labels, and a thin gold rim on buttons and cards. The table section's own dark
+    background is given back.
+  - The opening (about 4.8 s, then the fade): four scenes in the club's order, each
+    about a second, between cinema bars: fire (flames surge up and flicker, embers),
+    earth (the screen rumbles, rock pillars burst up, dust), water (a great wave
+    sweeps across, spray), air (wind spirals unwind and turn, streaks race across).
+    Then four glowing orbs, one per element, spin together and merge into one light
+    that fills the screen as the theme changes. The scene times live in SCENES in
+    tla.ts; every piece reads its scene's start from `--s`. Driven by the flash's
+    animationend with an 8 s safety skip; a press or any key skips it.
+  - Eggs (every 20 s, see Egg timing): rising embers, pebbles tossed up by a tremor,
+    ripples on still water, a gust of wind, the four orbs circling once, and a
+    four-color Magic joke. Hidden: the Konami code bursts all four elements at once;
+    the club mark three times shows "Meet us at the table: {first night's day}s,
+    {time}, at {venue}." (as text). None needs a card on screen.
+  - Test: `?set=tla&intro`, `?set=tla&egg=embers` (or pebbles, ripple, gust, orbs,
+    caption, burst, table); in dev, `window.__tlaEgg('orbs')`.
   - Returning visitors with a saved theme see the club colors for a moment
     before the theme loads (it loads after the page).
 - design/ - concept board, approved mockup, logo sources. Reference only.
@@ -799,8 +829,9 @@ Bright and collectible. The card is the interface.
   Super Heroes `?set=msh&egg=pow` (or streak, caption, variant, teamup, origin), and
   for Ninja Turtles `?set=tmt&egg=ooze` (or star, pizza, manhole, mutate, party,
   origin), for Secrets of Strixhaven `?set=sos&egg=quiz` (or owl, ink, fractal,
-  paint, books, finals, office), and for Lorwyn Eclipsed `?set=ecl&egg=wisp` (or
-  night, petals, vines, shrooms, caption, eclipse, table).
+  paint, books, finals, office), for Lorwyn Eclipsed `?set=ecl&egg=wisp` (or
+  night, petals, vines, shrooms, caption, eclipse, table), and for Avatar
+  `?set=tla&egg=embers` (or pebbles, ripple, gust, orbs, caption, burst, table).
 - Card links and buttons take their accessible name from their visible
   text. Extra words for screen readers go in the `label` option, which adds
   hidden text; do not use aria-label on cards.
@@ -864,8 +895,8 @@ session.
    - Teenage Mutant Ninja Turtles - pushed (opening reworked twice at the
      club's request).
    - Lorwyn Eclipsed - pushed.
-   - Still to do, in order: Avatar: The
-     Last Airbender, Marvel's Spider-Man, Edge of Eternities, Final Fantasy,
+   - Avatar: The Last Airbender - built, awaiting approval.
+   - Still to do, in order: Marvel's Spider-Man, Edge of Eternities, Final Fantasy,
      Tarkir: Dragonstorm, Aetherdrift, Innistrad Remastered.
    - Shared by all: Easter eggs every 20 seconds - pushed.
 12. Officer cards wear popular commanders from the picked set, crossover sets

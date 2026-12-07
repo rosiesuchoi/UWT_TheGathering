@@ -1,0 +1,146 @@
+/* Avatar: The Last Airbender: a paper-scroll look, a four-element opening (fire,
+   earth, water, air) and a few elemental eggs. Loaded only together with the
+   theme (see src/ui/extras/tla.ts).
+
+   Avatar is Nickelodeon's and Paramount's property, which the Fan Content Policy
+   does not cover. Everything here is our own drawing of the four elements as
+   nature: flames, embers, rock pillars, a wave, ripples, wind spirals, cloud
+   swirls, a red seal stamp. No characters, nation emblems, arrows or other marks,
+   no lettering in the show's style, no logo, and no lines from its opening. The
+   element, paper and seal colors are fixed on purpose: they are drawings, not
+   brand colors.
+
+   The look is scoped to `html[data-set="tla"]` and to the nav, the page, the footer
+   and the corner chips, so the Reality Fracture rifts and the officer panel are
+   untouched. Layering rules kept: no transform, opacity, filter, clip-path or
+   z-index on .sec or .hero; only their ::before backgrounds are painted on.
+   Decorative layers are aria-hidden and ignore the pointer. */
+
+/* ---- The scroll look ------------------------------------------------------------ */
+html[data-set="tla"] :is(main, .nav, .foot, .phases, .tally) {
+  --frame: color-mix(in srgb, var(--purple) 30%, transparent);
+  --swirl: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='120'%3E%3Cg fill='none' stroke='%2310222b' stroke-opacity='.07' stroke-width='2' stroke-linecap='round'%3E%3Cpath d='M20 60 C20 40 50 40 50 56 C50 66 36 66 36 58 C36 52 44 52 44 57'/%3E%3Cpath d='M50 56 C60 70 90 70 96 56'/%3E%3Cpath d='M110 24 C110 10 132 10 132 22 C132 30 122 30 122 24'/%3E%3Cpath d='M132 22 C140 32 156 32 160 24'/%3E%3C/g%3E%3C/svg%3E");
+}
+html[data-set="tla"] :is(.dark, .violet, .foot, .tablesec) {
+  --frame: color-mix(in srgb, var(--gold) 40%, transparent);
+  --swirl: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='120'%3E%3Cg fill='none' stroke='%23f3f1ea' stroke-opacity='.07' stroke-width='2' stroke-linecap='round'%3E%3Cpath d='M20 60 C20 40 50 40 50 56 C50 66 36 66 36 58 C36 52 44 52 44 57'/%3E%3Cpath d='M50 56 C60 70 90 70 96 56'/%3E%3Cpath d='M110 24 C110 10 132 10 132 22 C132 30 122 30 122 24'/%3E%3Cpath d='M132 22 C140 32 156 32 160 24'/%3E%3C/g%3E%3C/svg%3E");
+}
+
+/* Every section is a scroll panel: faint cloud swirls and a framed double border. */
+html[data-set="tla"] :is(main > section, .foot)::before {
+  background-image: var(--swirl);
+  background-size: 160px 120px;
+  box-shadow: inset 0 0 0 10px var(--sec-bg, var(--paper)), inset 0 0 0 12px var(--frame), inset 0 0 0 16px var(--sec-bg, var(--paper)), inset 0 0 0 17px var(--frame);
+}
+html[data-set="tla"] .tablesec::before { background-color: var(--espresso); }
+
+/* Headings: a single brush stroke underneath, thick at the start and trailing off. */
+html[data-set="tla"] main h2::after { content: ""; display: block; width: 9rem; height: 16px; margin-top: 12px; background: var(--gold);
+  -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='16'%3E%3Cpath d='M2 9 C10 2 40 3 90 6 C130 8 160 7 178 8 C150 11 110 12 70 13 C40 14 14 15 4 13 C0 12 0 10 2 9Z'/%3E%3C/svg%3E") no-repeat left center / 100% 100%;
+  mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='16'%3E%3Cpath d='M2 9 C10 2 40 3 90 6 C130 8 160 7 178 8 C150 11 110 12 70 13 C40 14 14 15 4 13 C0 12 0 10 2 9Z'/%3E%3C/svg%3E") no-repeat left center / 100% 100%; }
+
+/* Labels are red seal stamps; buttons and cards get a thin gold rim. */
+html[data-set="tla"] main .label { display: inline-block; width: fit-content; align-self: flex-start; padding: 5px 11px 4px; border-radius: 3px; background: #a8281e; color: #fbf3e4 !important; box-shadow: inset 0 0 0 2px rgba(251, 243, 228, .35); }
+html[data-set="tla"] :is(main, .nav, .foot) .btn { border-radius: 4px; box-shadow: 0 0 0 2px var(--gold); }
+html[data-set="tla"] .nav { border-bottom: 3px solid var(--gold); }
+html[data-set="tla"] main .face { box-shadow: 0 0 0 .6cqw var(--gold), 0 5cqw 11cqw rgba(10, 25, 30, .3); }
+html[data-set="tla"] :is(.phases, .tally) { box-shadow: 0 0 0 2px var(--gold); }
+
+/* ---- The opening: fire, earth, water, air ---------------------------------------- */
+.tla-intro { position: fixed; inset: 0; z-index: 120; overflow: hidden; cursor: pointer; background: #07090c; animation: tla-in .3s ease-out both; }
+.tla-intro.is-out { animation: tla-out .6s ease-in both; pointer-events: none; }
+@keyframes tla-in { from { opacity: 0; } }
+@keyframes tla-out { to { opacity: 0; } }
+.tla-intro::before, .tla-intro::after { content: ""; position: absolute; left: 0; right: 0; height: 8vh; background: #000; z-index: 5; }
+.tla-intro::before { top: 0; }
+.tla-intro::after { bottom: 0; }
+
+/* Each element is its own scene; it fades in, plays, and fades out to the next. */
+.tla-scene { position: absolute; inset: 0; opacity: 0; overflow: hidden; animation: tla-scene var(--l) linear var(--s) both; }
+@keyframes tla-scene { 0% { opacity: 0; } 12% { opacity: 1; } 86% { opacity: 1; } 100% { opacity: 0; } }
+.tla-word { position: absolute; left: 0; right: 0; top: 18vh; z-index: 3; text-align: center; font: 400 clamp(40px, 8vw, 110px) / 1 var(--f-d); letter-spacing: .3em; text-transform: uppercase; color: rgba(255, 255, 255, .92); text-shadow: 0 0 30px var(--glow); opacity: 0; animation: tla-word var(--l) ease-out var(--s) both; }
+@keyframes tla-word { 0% { opacity: 0; transform: translateY(14px); letter-spacing: .5em; } 25% { opacity: 1; transform: none; letter-spacing: .3em; } 75% { opacity: 1; } 100% { opacity: 0; } }
+
+/* Fire: flames surge up from the bottom and flicker, embers rise. */
+.tla-fire { --glow: #ff7a2a; background: radial-gradient(120% 80% at 50% 110%, #ff7a2a 0%, #8a1d0e 40%, #1a0605 80%); }
+.tla-flames { position: absolute; left: 0; right: 0; bottom: 0; display: flex; justify-content: center; align-items: flex-end; gap: 0; }
+.tla-flame { width: var(--w); height: var(--h); margin: 0 -2vw; transform-origin: 50% 100%; animation: tla-surge .5s cubic-bezier(.3, 1.4, .5, 1) calc(var(--s) + var(--d)) both, tla-flicker .22s ease-in-out calc(var(--s) + var(--d) + .5s) 4 alternate; }
+.tla-flame svg { display: block; width: 100%; height: 100%; }
+@keyframes tla-surge { from { transform: scaleY(0); } to { transform: scaleY(1); } }
+@keyframes tla-flicker { from { transform: scaleY(1) skewX(-2deg); } to { transform: scaleY(.9) skewX(2deg); } }
+.tla-embers i { position: absolute; left: var(--x); bottom: 10vh; width: var(--sz); aspect-ratio: 1; border-radius: 50%; background: #ffd27a; box-shadow: 0 0 10px 3px #ff7a2a; opacity: 0; animation: tla-ember 1s ease-out calc(var(--s) + var(--d)) both; }
+@keyframes tla-ember { 0% { opacity: 0; transform: translate(0, 0); } 20% { opacity: 1; } 100% { opacity: 0; transform: translate(var(--dx), -60vh); } }
+
+/* Earth: the ground rumbles and rock pillars burst up. */
+.tla-earth { --glow: #8fd36a; background: linear-gradient(180deg, #2a3a2e 0%, #4a4232 60%, #2a2219 100%); animation: tla-scene var(--l) linear var(--s) both, tla-rumble .12s linear calc(var(--s) + .15s) 6; }
+@keyframes tla-rumble { 0%, 100% { translate: 0 0; } 25% { translate: -6px 3px; } 50% { translate: 5px -3px; } 75% { translate: -4px -2px; } }
+.tla-rocks { position: absolute; left: 0; right: 0; bottom: 0; display: flex; justify-content: center; align-items: flex-end; gap: 2vw; }
+.tla-rock { width: var(--w); height: var(--h); background: linear-gradient(90deg, #5d5141 0%, #8a7a60 30%, #6b5d48 60%, #3e352a 100%); clip-path: polygon(0 100%, 0 14%, 18% 4%, 40% 10%, 58% 0, 80% 8%, 100% 3%, 100% 100%); transform-origin: 50% 100%; animation: tla-thrust .45s cubic-bezier(.2, 1.5, .4, 1) calc(var(--s) + var(--d)) both; }
+@keyframes tla-thrust { from { transform: translateY(105%); } to { transform: none; } }
+.tla-dust i { position: absolute; left: var(--x); bottom: 6vh; width: 16vw; aspect-ratio: 2; border-radius: 50%; background: radial-gradient(closest-side, rgba(200, 180, 140, .6), transparent); opacity: 0; animation: tla-dust .9s ease-out calc(var(--s) + var(--d)) both; }
+@keyframes tla-dust { 0% { opacity: 0; transform: scale(.3); } 30% { opacity: 1; } 100% { opacity: 0; transform: scale(1.6) translateY(-6vh); } }
+
+/* Water: a great wave sweeps across, throwing spray. */
+.tla-water { --glow: #5ec8ff; background: linear-gradient(180deg, #071a33 0%, #0d3a66 55%, #0a2a4d 100%); }
+.tla-wave { position: absolute; inset: 0; width: 100%; height: 100%; display: block; overflow: visible; animation: tla-sweep 1.05s cubic-bezier(.3, .1, .3, 1) var(--s) both; }
+@keyframes tla-sweep { from { transform: translateX(-40%); } to { transform: translateX(6%); } }
+.tla-spray i { position: absolute; left: var(--x); top: var(--y); width: var(--sz); aspect-ratio: 1; border-radius: 50% 50% 50% 0; rotate: -45deg; background: #bfe9ff; opacity: 0; animation: tla-spray .8s ease-out calc(var(--s) + var(--d)) both; }
+@keyframes tla-spray { 0% { opacity: 0; transform: translate(0, 0); } 20% { opacity: 1; } 100% { opacity: 0; transform: translate(var(--dx), -18vh); } }
+
+/* Air: wind spirals unwind and streaks race across. */
+.tla-air { --glow: #ffffff; background: linear-gradient(180deg, #a9d4ec 0%, #e3f1f8 60%, #f6efe0 100%); }
+.tla-air .tla-word { color: rgba(16, 34, 43, .85); text-shadow: 0 0 24px #fff; }
+.tla-spirals { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
+.tla-spirals path { fill: none; stroke: #fff; stroke-width: 6; stroke-linecap: round; stroke-dasharray: 1; stroke-dashoffset: 1; opacity: .9; filter: drop-shadow(0 0 6px rgba(120, 170, 200, .7)); animation: tla-draw .8s ease-out calc(var(--s) + var(--d)) forwards; }
+.tla-spirals g { transform-box: fill-box; transform-origin: 50% 50%; animation: tla-turn 1.1s linear var(--s) both; }
+@keyframes tla-draw { to { stroke-dashoffset: 0; } }
+@keyframes tla-turn { from { transform: rotate(0); } to { transform: rotate(160deg); } }
+.tla-streaks i { position: absolute; left: 0; top: var(--y); width: var(--w); height: 3px; border-radius: 2px; background: linear-gradient(90deg, transparent, rgba(255, 255, 255, .95)); animation: tla-streak .7s ease-in calc(var(--s) + var(--d)) both; }
+@keyframes tla-streak { from { transform: translateX(-40vw); opacity: 0; } 20% { opacity: 1; } to { transform: translateX(120vw); opacity: 0; } }
+
+/* All four: four orbs spin together and merge into one light. */
+.tla-balance { position: absolute; inset: 0; opacity: 0; animation: tla-fadein .3s ease-out var(--s) forwards; background: radial-gradient(circle, #1a2230 0%, #07090c 70%); }
+@keyframes tla-fadein { to { opacity: 1; } }
+.tla-orbit { position: absolute; left: 50%; top: 50%; width: 0; height: 0; animation: tla-spin .9s cubic-bezier(.5, 0, .6, 1) var(--s) both; }
+@keyframes tla-spin { from { transform: rotate(0); } to { transform: rotate(540deg); } }
+.tla-orbit i { position: absolute; left: -22px; top: -22px; width: 44px; aspect-ratio: 1; border-radius: 50%; background: radial-gradient(circle, #fff 0 20%, var(--c) 50%, color-mix(in srgb, var(--c) 50%, transparent) 72%); box-shadow: 0 0 30px 10px var(--c); rotate: var(--a); animation: tla-in2 .9s cubic-bezier(.5, 0, .6, 1) var(--s) both; }
+@keyframes tla-in2 { from { transform: translateY(-26vmin); } to { transform: translateY(0); } }
+.tla-flash { position: absolute; inset: 0; z-index: 6; opacity: 0; pointer-events: none; background: radial-gradient(circle at 50% 50%, #fff 0%, #ffe6b0 35%, #f0a830 70%, #164e63 100%); animation: tla-flash .5s ease-in 4.3s both; }
+@keyframes tla-flash { to { opacity: 1; } }
+
+/* ---- Eggs ---------------------------------------------------------------------- */
+/* Embers drift up from the bottom of the screen. */
+.tla-embers-egg { position: fixed; inset: 0; z-index: 109; pointer-events: none; overflow: hidden; }
+.tla-embers-egg i { position: absolute; left: var(--x); bottom: -10px; width: var(--sz); aspect-ratio: 1; border-radius: 50%; background: #ffd27a; box-shadow: 0 0 10px 3px #ff7a2a; opacity: 0; animation: tla-ember var(--t) ease-out var(--d) both; }
+
+/* A tremor tosses pebbles up from the bottom edge. */
+.tla-pebbles { position: fixed; inset: 0; z-index: 109; pointer-events: none; overflow: hidden; }
+.tla-pebbles i { position: absolute; left: var(--x); bottom: -20px; width: var(--sz); aspect-ratio: 1.3; border-radius: 45% 55% 50% 40%; background: linear-gradient(135deg, #a8977a, #5d5141); animation: tla-toss 1.4s cubic-bezier(.3, .6, .5, 1) var(--d) both; }
+@keyframes tla-toss { 0% { transform: translate(0, 0) rotate(0); } 50% { transform: translate(calc(var(--dx) / 2), calc(var(--up) * -1)) rotate(180deg); } 100% { transform: translate(var(--dx), 40px) rotate(360deg); } }
+
+/* Ripples spread on still water. */
+.tla-ripple { position: fixed; left: var(--x); top: var(--y); z-index: 108; width: 0; height: 0; pointer-events: none; }
+.tla-ripple i { position: absolute; left: -110px; top: -38px; width: 220px; height: 76px; border-radius: 50%; border: 3px solid rgba(94, 200, 255, .75); opacity: 0; animation: tla-ring 2.4s ease-out var(--d) both; }
+@keyframes tla-ring { 0% { opacity: 0; transform: scale(.05); } 15% { opacity: 1; } 100% { opacity: 0; transform: scale(1.6); } }
+
+/* A gust: streaks and a spiral race across. */
+.tla-gust { position: fixed; inset: 0; z-index: 109; pointer-events: none; overflow: hidden; }
+.tla-gust i { position: absolute; left: 0; top: var(--y); width: var(--w); height: 3px; border-radius: 2px; background: linear-gradient(90deg, transparent, rgba(120, 170, 200, .9)); animation: tla-streak 1.1s ease-in var(--d) both; }
+
+/* The four orbs in balance, circling once and fading. */
+.tla-orbs { position: fixed; left: var(--x); top: var(--y); z-index: 109; width: 0; height: 0; pointer-events: none; animation: tla-spin 3s linear both, tla-orbsfade 3s ease-in-out both; }
+.tla-orbs i { position: absolute; left: -14px; top: -14px; width: 28px; aspect-ratio: 1; border-radius: 50%; background: radial-gradient(circle, #fff 0 20%, var(--c) 50%, color-mix(in srgb, var(--c) 50%, transparent) 72%); box-shadow: 0 0 18px 6px var(--c); rotate: var(--a); transform: translateY(-60px); }
+@keyframes tla-orbsfade { 0% { opacity: 0; } 15%, 80% { opacity: 1; } 100% { opacity: 0; } }
+
+/* A caption on a scroll. */
+.tla-cap { position: fixed; z-index: 110; left: 50%; top: 16vh; translate: -50% 0; max-width: min(560px, 90vw); padding: 12px 24px; border-radius: 4px; pointer-events: none; text-align: center; background: #f6efe0; color: #10222b; box-shadow: 0 0 0 2px #f0a830, 0 12px 30px rgba(0, 0, 0, .3); font: 600 22px / 1.2 var(--f-h); animation: tla-cap 4s ease-out both; }
+@keyframes tla-cap { 0% { opacity: 0; transform: translateY(16px); } 10%, 88% { opacity: 1; transform: none; } 100% { opacity: 0; } }
+
+/* Hidden: all four elements burst at once from the middle. */
+.tla-burst { position: fixed; left: 50%; top: 50%; z-index: 110; width: 0; height: 0; pointer-events: none; }
+.tla-burst i { position: absolute; left: -6px; top: 0; width: 12px; height: 34vmin; border-radius: 6px; transform-origin: 50% 0; rotate: var(--a); background: linear-gradient(180deg, var(--c), transparent); opacity: 0; animation: tla-ray 1.6s ease-out var(--d) both; }
+@keyframes tla-ray { 0% { opacity: 0; transform: scaleY(.05); } 20% { opacity: 1; } 100% { opacity: 0; transform: scaleY(1); } }
+
+@media (prefers-reduced-motion: reduce) {
+  .tla-intro, .tla-egg { display: none; }
+}

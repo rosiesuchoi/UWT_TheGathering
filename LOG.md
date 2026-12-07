@@ -3,6 +3,51 @@
 Newest entry first. One entry per working session: what was done, what was
 decided, what is next.
 
+## Avatar: The Last Airbender: fire, earth, water and air opening, scroll look
+
+The next theme in reverse release order. The club asked for a cinematic opening
+that shows off fire, earth, water and air in that order. Committed locally; not
+pushed yet.
+
+**Done**
+- The opening (about 4.8 s): four scenes of about a second each between cinema
+  bars. Fire: flames surge up from the bottom and flicker, embers rise. Earth: the
+  screen rumbles and rock pillars burst up through dust. Water: a great wave sweeps
+  across, throwing spray. Air: wind spirals unwind and streaks race across. Then
+  four glowing orbs, one for each element, spin together and merge into one light,
+  and the page changes under it. A press or key skips it.
+- The look: every section is a scroll panel with a framed double border and faint
+  cloud swirls; a brush stroke under headings; red seal stamps for labels; a thin
+  gold rim on buttons and cards. The officer cards show the set's commanders while
+  it is picked.
+- Eggs every 20 s: rising embers, pebbles tossed by a tremor, ripples, a gust of
+  wind, the four orbs circling, and four-color Magic jokes. Hidden: the Konami code
+  bursts all four elements, and the club mark three times shows the first night.
+- Avatar is Nickelodeon's and Paramount's: everything is our own drawing of the
+  elements as nature, with a plain word for each; no characters, emblems, marks,
+  lettering in the show's style, logo or lines from its opening.
+
+**Fixed along the way**
+- The wave left a hard edge on the right while it swept; it now runs past both
+  sides of the screen. The four orbs looked like dark-sided marbles; they glow
+  evenly now.
+
+**Checked** (dev build, headless Chrome)
+- Type-check passes; the palette was not changed. The opening frozen at eight moments
+  at 1280 wide and two at phone width; the look on every section; every egg.
+  Behavior: the cover shows 0.37 s after the pick, the theme changes at about 5.2 s
+  and the cover is gone at about 5.8 s with nothing left behind; a press skips it in
+  about 0.65 s; every egg is aria-hidden, ignores the pointer and leaves nothing
+  behind; reduced motion shows no opening and no egg. Eggs began at 17.4, 37.4 and
+  57.4 s. No page errors.
+
+**Not verified**
+- Real-time smoothness (four scenes with many moving pieces), Safari, Firefox, a
+  real phone.
+
+**Next**
+- Push it if approved. The next theme in order is Marvel's Spider-Man.
+
 ## Lorwyn Eclipsed: meadow look, eclipse opening, meadow eggs
 
 The next theme in reverse release order, at the club's request. No other direction,
