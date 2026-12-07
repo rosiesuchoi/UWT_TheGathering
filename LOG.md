@@ -7,7 +7,7 @@ decided, what is next.
 
 The club dropped the rooftop fall and asked for a newsroom scene instead: the comics'
 newspaper editor yelling at the hero's photographer for pictures of the club, then the
-photographer posting them and pulling up the website. Committed locally; not pushed yet.
+photographer posting them and pulling up the website. Approved and pushed.
 
 **Decided**
 - Both of those are Marvel's characters, so the scene uses our own: a bald editor with
