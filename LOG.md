@@ -3,6 +3,28 @@
 Newest entry first. One entry per working session: what was done, what was
 decided, what is next.
 
+## The favorite-set picker moves to the top of the page
+
+The club asked for the favorite-set picker at the very top, so visitors can pick a
+set without scrolling to the bottom. Committed locally; not pushed yet.
+
+**Done**
+- The picker (label, drop-down, reset link and the "saved in this browser only" note)
+  moved from the join section into the hero, under the tagline. It keeps its ids and
+  edit keys, so the theme code and the officer panel work as before; the panel now
+  lists its label under "Top of the page".
+- A compact look in hero.css: a small mono label, a shorter drop-down, a smaller note.
+  It rises in with the rest of the hero's words.
+
+**Checked** (dev build, browser pane)
+- At 800 x 600, 1280 x 720 and phone width (375 x 812) the picker sits under the tagline
+  with room to spare below the menu bar. Picking The Hobbit from it changed the colors,
+  showed the reset link and announced the change; the reset link brought the club
+  colors back. The join section reads well without it. The build passes.
+
+**Not verified**
+- Safari, Firefox and a real phone.
+
 ## Spider-Man opening, take six: the newsroom
 
 The club dropped the rooftop fall and asked for a newsroom scene instead: the comics'

@@ -63,7 +63,7 @@ export function initTheme(): void {
   if (code) void show(code, params.has('intro'));
 }
 
-/** The "Favorite set" drop-down in the join section. */
+/** The "Favorite set" drop-down at the top of the page, in the hero. */
 export function initSetPicker(): void {
   const select = document.getElementById('setPick');
   const reset = document.getElementById('setReset');

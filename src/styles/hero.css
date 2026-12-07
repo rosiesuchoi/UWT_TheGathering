@@ -61,6 +61,14 @@
 @keyframes hero-fan { 0% { opacity: 0; rotate: 5deg; translate: 0 0; } 12% { opacity: 1; } }
 @keyframes hero-ring { 0% { opacity: .9; transform: scale(.98); } 70%, 100% { opacity: 0; transform: scale(1.1); } }
 
+/* The favorite-set picker, at the top of the page so nobody has to scroll for it.
+   A compact version of the join form's look (.signup in join.css). */
+.hero-copy > .setpick { animation-delay: .24s; gap: 6px; max-width: 25rem; margin-top: .4cqw; }
+.hero .setpick label { font-family: var(--f-m); font-weight: 400; font-size: clamp(11px, 1.05cqw, 13px); letter-spacing: .1em; text-transform: uppercase; color: var(--purple); }
+.hero .setpick .signup-row { align-items: center; gap: 6px 14px; }
+.hero .setpick select { flex: 0 1 19rem; padding: 9px 12px; font-size: 15px; }
+.hero .setpick .signup-note { font-size: 13px; max-width: 34ch; }
+
 @media (max-width: 700px) {
   .hero { aspect-ratio: auto; max-height: none; min-height: 0; padding: 36px var(--gut) 0; }
   .hero::after { inset: 44% 0 0 0; clip-path: polygon(0 14%, 100% 0, 100% 100%, 0 100%); }

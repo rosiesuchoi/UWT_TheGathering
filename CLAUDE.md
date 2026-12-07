@@ -469,8 +469,12 @@ Bright and collectible. The card is the interface.
   - The Videos tab in the officer panel (panels.ts videosPanel) edits
     videos.json and the stream. videos.json is a doc in admin.ts.
   - Nothing here loops, so nothing was added to the [data-offscreen] list.
-- Favorite-set themes. A visitor picks a favorite Magic set in the join
-  section and the whole site takes on its colors and a mood. Only sets
+- Favorite-set themes. A visitor picks a favorite Magic set at the top of the
+  page (in the hero, under the tagline; moved up from the join section at the
+  club's request so nobody has to scroll for it) and the whole site takes on its
+  colors and a mood. The markup keeps its ids (#setPick, #setReset, #setStatus)
+  and its edit keys (join-setlabel, join-setnote); hero.css holds its compact
+  sizes. Only sets
   released 2024-11-21 to 2026-11-21 are offered (the club's rule): 14 sets.
   Secret Lair is parked for now (club decision 2026-11-22; see fetch-sets.mjs
   for how to bring it back). The pick is kept in this browser only (`mtguwt:set`); there are no
