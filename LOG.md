@@ -8,7 +8,7 @@ decided, what is next.
 The club shared a film clip of a famous leap scene and asked for the opening to be
 that cinematic. The agent could not watch the video (only its title), so it worked
 from the scene's well-known camera language and kept everything our own: no shot,
-character or design from the film. Committed locally; not pushed yet.
+character or design from the film. Approved and pushed.
 
 **Done**
 - A long breath at the edge of the roof at night, with a slow push in.
@@ -38,7 +38,7 @@ character or design from the film. Committed locally; not pushed yet.
 
 The club asked for the Spider-Man opening to feel first person: a leap off a
 skyscraper, the club's details seen on the way down, and a swing out at the last
-second. Committed locally; not pushed yet.
+second. Approved and pushed (together with take two).
 
 **Done**
 - On the roof: you look out over the city at dusk with the ledge at your feet, lean,
