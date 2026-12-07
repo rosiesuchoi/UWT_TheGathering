@@ -6,7 +6,7 @@ decided, what is next.
 ## Secrets of Strixhaven: notebook look, owl-post opening, school eggs
 
 The theme that was skipped by mistake, built now at the club's request, the day
-before the final show and tell. Committed locally; not pushed yet.
+before the final show and tell. Approved and pushed.
 
 **Asked for**
 - "Do Secrets of Strixhaven now." No other direction, so the agent picked the ideas

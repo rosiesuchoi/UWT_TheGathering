@@ -833,8 +833,8 @@ session.
    - Reality Fracture - pushed.
    - The Hobbit - pushed.
    - Marvel Super Heroes - pushed.
-   - Secrets of Strixhaven - built after the others (it was skipped by
-     mistake at first), awaiting approval.
+   - Secrets of Strixhaven - pushed (built after the others; it was skipped
+     by mistake at first).
    - Teenage Mutant Ninja Turtles - pushed (opening reworked twice at the
      club's request).
    - Still to do, in order: Lorwyn Eclipsed, Avatar: The
