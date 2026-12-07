@@ -3,6 +3,48 @@
 Newest entry first. One entry per working session: what was done, what was
 decided, what is next.
 
+## Marvel's Spider-Man: rooftop-dive opening, night-city look, city eggs
+
+The next theme in reverse release order, at the club's request, with no other
+direction. Committed locally; not pushed yet.
+
+**Done**
+- The opening (about 4.4 s): a fall from a rooftop between two skyscrapers with the
+  windows streaking past; a big dewy web strung across the street catches the fall
+  and stretches; a camera flash; an "EXTRA!" newspaper spins in: "New Commander club
+  in Tacoma", with the club's name and nights. A last flash changes the page. A press
+  or key skips it.
+- The look: faint webs in the section corners, a thread with a tiny spider under
+  headings, newspaper-slug labels, red-rimmed buttons, cards with a silver thread
+  rim. The officer cards show the set's commanders while it is picked.
+- Eggs every 20 s: a little spider drops on its thread and climbs back, a web spun in
+  a corner, a newspaper with a joke Magic headline ("Local player draws seven, keeps
+  all seven"), a photographer's flash, and a skyline whose windows light up. Hidden:
+  the Konami code spins webs in every corner, and the club mark three times spins in
+  a newspaper about the club's first night.
+- The set is Marvel's and Sony's: everything is our own drawing of a city at night,
+  with an ordinary garden spider. No hero, mask, suit, emblem, logo, lettering in the
+  comics' style, or names of characters or newspapers from the comics.
+
+**Fixed along the way**
+- The falling towers' window grid read as plaid; the windows are smaller and dimmer
+  now, so the towers read as buildings.
+
+**Checked** (dev build, headless Chrome)
+- Type-check passes; the palette was not changed. The opening frozen at five moments
+  at 1280 wide and one at phone width; the look on every section; every egg. Behavior:
+  the cover shows 0.28 s after the pick, the theme changes at about 4.7 s and the
+  cover is gone at about 5.4 s with nothing left behind; a press skips it in about
+  0.6 s; every egg is aria-hidden, ignores the pointer and leaves nothing behind;
+  reduced motion shows no opening and no egg. Eggs began at 17.4, 37.4 and 57.4 s. No
+  page errors.
+
+**Not verified**
+- Real-time smoothness of the falling towers, Safari, Firefox, a real phone.
+
+**Next**
+- Push it if approved. The next theme in order is Edge of Eternities.
+
 ## Avatar: The Last Airbender: fire, earth, water and air opening, scroll look
 
 The next theme in reverse release order. The club asked for a cinematic opening

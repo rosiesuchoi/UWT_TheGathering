@@ -171,6 +171,13 @@ obvious placeholders and list them under "Content still owed" below.
   emblems, arrows or other marks, no lettering in the show's style, no logo, and no
   lines from the show's opening. The officer cards (while this set is picked) show
   the set's real commanders through Scryfall by the decision above.
+  Marvel's Spider-Man (club's request) is Marvel's and Sony's property, which the
+  Fan Content Policy does not cover. Its theme is our own drawing and generic city
+  imagery: skyscrapers, lit windows, an ordinary garden spider and its web, dew,
+  a camera flash, an old-fashioned "EXTRA!" newspaper whose headlines are about the
+  club or are Magic jokes. No hero, mask, suit, spider emblem, costume web pattern,
+  logo, lettering in the comics' style, and no names of characters or newspapers
+  from the comics.
 - Stack: Vite + TypeScript, three.js, GSAP ScrollTrigger, Lenis. No UI framework.
 - Architecture rules learned in discovery: one persistent WebGL canvas behind
   the page; Lenis driven from gsap.ticker so scroll, ScrollTrigger and three.js
@@ -500,7 +507,8 @@ Bright and collectible. The card is the interface.
     is `{ intro?, startEggs? }` (type Extras in themes.ts). Four sets have extras
     so far: Star Trek (src/ui/extras/trk.ts, src/styles/trek.css), Reality Fracture,
     The Hobbit, Marvel Super Heroes, Teenage Mutant Ninja Turtles, Secrets of
-    Strixhaven, Lorwyn Eclipsed and Avatar: The Last Airbender (below).
+    Strixhaven, Lorwyn Eclipsed, Avatar: The Last Airbender and Marvel's
+    Spider-Man (below).
   - Star Trek opening: a cover with stars; our starship glides in, hangs,
     jumps to warp (stars stretch into streaks); a white-blue flash; the page
     changes colors under the flash; a ring pops out and the cover fades. About
@@ -718,6 +726,28 @@ Bright and collectible. The card is the interface.
     {time}, at {venue}." (as text). None needs a card on screen.
   - Test: `?set=tla&intro`, `?set=tla&egg=embers` (or pebbles, ripple, gust, orbs,
     caption, burst, table); in dev, `window.__tlaEgg('orbs')`.
+  - Marvel's Spider-Man (src/ui/extras/spm.ts, src/styles/spm.css; lazy chunk with
+    the theme). The look, scoped to `html[data-set="spm"]` and to the nav, page, footer
+    and corner chips: a faint web in one top corner of every section, alternating
+    sides (`--web`, light on dark sections), a thread with a tiny spider hanging from
+    the heading underline, newspaper-slug labels with a red bar, a red rim on buttons
+    and a silver thread rim on cards. The table section's own dark background is
+    given back.
+  - The opening (about 4.4 s): a fall from a rooftop between two skyscrapers (window
+    rows streak past, the street glows below), a big dewy web across the street
+    catches it and stretches (the web is generated in spm.ts: spokes, then rings
+    that sag between them), a camera flash, and an "EXTRA!" newspaper spins in with
+    "New Commander club in {city}" and the club's name and nights (from club.json, as
+    text). A last flash changes the theme. Driven by the flash's animationend with a
+    7.5 s safety skip; a press or any key skips it.
+  - Eggs (every 20 s, see Egg timing): a small spider drops on its thread and climbs
+    back, a web spun in a corner, a spinning newspaper with a joke Magic headline, a
+    single photographer's flash from a corner, and a skyline that rises with its
+    windows lighting up. Hidden: the Konami code spins webs in all four corners; the
+    club mark three times spins in "{club} meets {first night's day}s at {venue}" (as
+    text). None needs a card on screen.
+  - Test: `?set=spm&intro`, `?set=spm&egg=spider` (or corner, news, camera, skyline,
+    webs, paper); in dev, `window.__spmEgg('news')`.
   - Returning visitors with a saved theme see the club colors for a moment
     before the theme loads (it loads after the page).
 - design/ - concept board, approved mockup, logo sources. Reference only.
@@ -830,8 +860,10 @@ Bright and collectible. The card is the interface.
   for Ninja Turtles `?set=tmt&egg=ooze` (or star, pizza, manhole, mutate, party,
   origin), for Secrets of Strixhaven `?set=sos&egg=quiz` (or owl, ink, fractal,
   paint, books, finals, office), for Lorwyn Eclipsed `?set=ecl&egg=wisp` (or
-  night, petals, vines, shrooms, caption, eclipse, table), and for Avatar
-  `?set=tla&egg=embers` (or pebbles, ripple, gust, orbs, caption, burst, table).
+  night, petals, vines, shrooms, caption, eclipse, table), for Avatar
+  `?set=tla&egg=embers` (or pebbles, ripple, gust, orbs, caption, burst, table), and
+  for Spider-Man `?set=spm&egg=spider` (or corner, news, camera, skyline, webs,
+  paper).
 - Card links and buttons take their accessible name from their visible
   text. Extra words for screen readers go in the `label` option, which adds
   hidden text; do not use aria-label on cards.
@@ -896,7 +928,8 @@ session.
      club's request).
    - Lorwyn Eclipsed - pushed.
    - Avatar: The Last Airbender - pushed.
-   - Still to do, in order: Marvel's Spider-Man, Edge of Eternities, Final Fantasy,
+   - Marvel's Spider-Man - built, awaiting approval.
+   - Still to do, in order: Edge of Eternities, Final Fantasy,
      Tarkir: Dragonstorm, Aetherdrift, Innistrad Remastered.
    - Shared by all: Easter eggs every 20 seconds - pushed.
 12. Officer cards wear popular commanders from the picked set, crossover sets

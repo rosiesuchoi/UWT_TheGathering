@@ -1,0 +1,347 @@
+// Marvel's Spider-Man extras: a rooftop-dive opening when the visitor picks the
+// theme, and, while it is on, a few city eggs and two hidden ones. Loaded only
+// with the theme (src/ui/themes.ts). Styles, including the night-city look, are in
+// src/styles/spm.css.
+//
+// The opening (about 4.4 s): we fall from a rooftop between two skyscrapers, the
+// windows streaking past and the street glowing below; a big dewy web strung
+// across the street catches the fall and stretches; a camera flash goes off; an
+// "EXTRA!" newspaper spins in with the club's name, city and nights; a last flash
+// fills the screen as the page changes. Any click or key skips it.
+//
+// The eggs, one every 20 seconds while the tab is visible and nobody is editing:
+//   spider   a small spider drops on its thread, bobs and climbs back
+//   corner   a web is spun in a corner, spokes first, then the spiral
+//   news     a newspaper spins in with a joke Magic headline
+//   camera   a photographer's flash from a corner (a single flash)
+//   skyline  a skyline rises along the bottom and its windows light up
+// Hidden: the Konami code spins webs in all four corners, and pressing the club
+// mark in the nav three times spins in a newspaper about the club's first night.
+// Test switch: ?set=spm&egg=spider (or corner, news, camera, skyline, webs, paper).
+//
+// The set is Marvel's and Sony's. Everything here is our own drawing and generic
+// city imagery: no hero, mask, suit, emblem, logo, lettering in the comics' style,
+// or names of characters or newspapers from the comics.
+import { club } from '../../content';
+import '../../styles/spm.css';
+import type { Extras } from '../themes';
+import { EGG_EVERY_MS, EGG_RETRY_MS } from './timing';
+
+const html = document.documentElement;
+
+const rand = (min: number, max: number): number => min + Math.random() * (max - min);
+const pick = <T>(list: readonly T[]): T => list[Math.floor(Math.random() * list.length)]!;
+
+const div = (className: string, markup = ''): HTMLDivElement => {
+  const node = document.createElement('div');
+  node.className = className;
+  node.setAttribute('aria-hidden', 'true');
+  node.innerHTML = markup;
+  return node;
+};
+
+// ---- Our own drawings ---------------------------------------------------------
+
+/** An orb-weaver's web: spokes from the middle, then rings that sag between them, with dew. */
+function web(spokes = 14, rings = 9): string {
+  const cx = 500;
+  const cy = 500;
+  const r = 480;
+  const angle = (i: number): number => (i / spokes) * Math.PI * 2 + 0.1;
+  let d = '';
+  for (let i = 0; i < spokes; i++) d += `M${cx} ${cy} L${(cx + Math.cos(angle(i)) * r).toFixed(0)} ${(cy + Math.sin(angle(i)) * r).toFixed(0)}`;
+  let dew = '';
+  for (let k = 1; k <= rings; k++) {
+    const rr = (r * k) / (rings + 0.4);
+    for (let i = 0; i < spokes; i++) {
+      const a0 = angle(i);
+      const a1 = angle(i + 1);
+      const x0 = cx + Math.cos(a0) * rr;
+      const y0 = cy + Math.sin(a0) * rr;
+      const x1 = cx + Math.cos(a1) * rr;
+      const y1 = cy + Math.sin(a1) * rr;
+      const mid = (a0 + a1) / 2;
+      const sag = rr * 0.86; // threads sag toward the middle between spokes
+      d += `M${x0.toFixed(0)} ${y0.toFixed(0)} Q${(cx + Math.cos(mid) * sag).toFixed(0)} ${(cy + Math.sin(mid) * sag).toFixed(0)} ${x1.toFixed(0)} ${y1.toFixed(0)}`;
+      if ((i * 7 + k * 3) % 5 === 0) dew += `<circle cx="${x0.toFixed(0)}" cy="${y0.toFixed(0)}" r="${(3 + (k % 3)).toFixed(0)}"/>`;
+    }
+  }
+  return `<svg viewBox="0 0 1000 1000" aria-hidden="true"><path d="${d}" fill="none" stroke="#dbe8ff" stroke-width="2.2" stroke-opacity=".85"/>${dew}</svg>`;
+}
+
+/** A small garden spider, seen from above. */
+const SPIDER = `<svg viewBox="0 0 40 40" aria-hidden="true"><g stroke="#1a1d2b" stroke-width="2" stroke-linecap="round" fill="none">
+  <path d="M16 18 L6 10 L2 14 M16 21 L4 20 L1 24 M16 24 L6 30 L3 36 M17 26 L10 36 L8 40"/>
+  <path d="M24 18 L34 10 L38 14 M24 21 L36 20 L39 24 M24 24 L34 30 L37 36 M23 26 L30 36 L32 40"/></g>
+  <ellipse cx="20" cy="25" rx="6.5" ry="8" fill="#1a1d2b"/><circle cx="20" cy="15" r="4.2" fill="#1a1d2b"/>
+  <circle cx="18.4" cy="14" r="1" fill="#ff9a9e"/><circle cx="21.6" cy="14" r="1" fill="#ff9a9e"/></svg>`;
+
+/** A web in a corner, as threads drawn one after another. */
+function cornerWeb(): string {
+  const paths: string[] = [];
+  const spokes = [0, 18, 36, 54, 72, 90];
+  spokes.forEach((deg, i) => {
+    const a = (deg * Math.PI) / 180;
+    paths.push(`<path pathLength="1" style="--d:${(i * 0.08).toFixed(2)}s" d="M0 0 L${(Math.cos(a) * 300).toFixed(0)} ${(Math.sin(a) * 300).toFixed(0)}"/>`);
+  });
+  for (let k = 1; k <= 6; k++) {
+    const r = k * 44;
+    let d = '';
+    spokes.forEach((deg, i) => {
+      const a = (deg * Math.PI) / 180;
+      const x = Math.cos(a) * r;
+      const y = Math.sin(a) * r;
+      if (i === 0) d += `M${x.toFixed(0)} ${y.toFixed(0)}`;
+      else {
+        const m = ((deg - 9) * Math.PI) / 180;
+        d += ` Q${(Math.cos(m) * r * 0.88).toFixed(0)} ${(Math.sin(m) * r * 0.88).toFixed(0)} ${x.toFixed(0)} ${y.toFixed(0)}`;
+      }
+    });
+    paths.push(`<path pathLength="1" style="--d:${(0.5 + k * 0.14).toFixed(2)}s" d="${d}"/>`);
+  }
+  return `<svg viewBox="0 0 300 300" aria-hidden="true">${paths.join('')}</svg>`;
+}
+
+// ---- The opening --------------------------------------------------------------
+
+const SAFETY_MS = 7500;
+let introActive = false;
+
+function intro(reveal: () => void): { done: Promise<void>; skip: () => void } {
+  const root = div(
+    'spm-intro',
+    `<div class="spm-dive"><div class="spm-tower l"></div><div class="spm-tower r"></div><div class="spm-wind"></div></div>
+     <div class="spm-net">${web()}</div>
+     <div class="spm-pop"></div>
+     <div class="spm-paper"><div class="spm-extra">EXTRA!</div><div class="spm-head"></div><div class="spm-sub"></div>
+       <div class="spm-cols"><div class="spm-photo"></div><div class="spm-col"></div><div class="spm-col"></div></div></div>
+     <div class="spm-flash"></div>`,
+  );
+  // Words that officers can change go in as text, never as markup.
+  root.querySelector('.spm-head')!.textContent = `New Commander club in ${club.city}`;
+  const days = club.nights.map((n) => `${n.day}s`).join(' and ');
+  root.querySelector('.spm-sub')!.textContent = [club.name, days, club.nights[0]?.time].filter(Boolean).join(' · ');
+  document.body.append(root);
+  introActive = true;
+  const flash = root.querySelector<HTMLElement>('.spm-flash')!;
+
+  const timers: number[] = [];
+  let revealed = false;
+  let ended = false;
+  let finish!: () => void;
+  const done = new Promise<void>((resolve) => (finish = resolve));
+
+  const doReveal = (): void => {
+    if (revealed) return;
+    revealed = true;
+    reveal();
+  };
+  const end = (): void => {
+    if (ended) return;
+    ended = true;
+    timers.forEach((t) => window.clearTimeout(t));
+    document.removeEventListener('keydown', skip);
+    doReveal();
+    root.remove();
+    introActive = false;
+    finish();
+  };
+  function skip(): void {
+    if (ended) return;
+    timers.forEach((t) => window.clearTimeout(t));
+    timers.length = 0;
+    doReveal();
+    root.classList.add('is-out');
+    timers.push(window.setTimeout(end, 650));
+  }
+
+  // The last flash fills the screen: change the page now and fade.
+  flash.addEventListener('animationend', (e) => {
+    if (e.animationName !== 'spm-flash') return;
+    doReveal();
+    root.classList.add('is-out');
+  });
+  root.addEventListener('animationend', (e) => {
+    if (e.target === root && e.animationName === 'spm-out') end();
+  });
+  root.addEventListener('pointerdown', skip);
+  document.addEventListener('keydown', skip);
+  // If the animations never run (a hidden tab), the page still ends up revealed and the cover gone.
+  timers.push(window.setTimeout(skip, SAFETY_MS));
+  return { done, skip };
+}
+
+// ---- Eggs ---------------------------------------------------------------------
+
+type Egg = 'spider' | 'corner' | 'news' | 'camera' | 'skyline' | 'webs' | 'paper';
+const EGGS: Egg[] = ['spider', 'corner', 'news', 'camera', 'skyline', 'webs', 'paper'];
+let busy = false;
+
+function hold(ms: number): void {
+  busy = true;
+  window.setTimeout(() => (busy = false), ms);
+}
+
+function layer(className: string, markup: string, lasts: number): HTMLElement {
+  const node = div(`spm-egg ${className}`, markup);
+  document.body.append(node);
+  window.setTimeout(() => node.remove(), lasts);
+  return node;
+}
+
+function spider(): void {
+  hold(4300);
+  const node = layer('spm-spider', SPIDER, 4300);
+  node.style.setProperty('--x', `${rand(8, 92).toFixed(0)}vw`);
+  node.style.setProperty('--y', `${rand(22, 55).toFixed(0)}vh`);
+}
+
+function corner(where?: string): void {
+  hold(4300);
+  layer(`spm-corner ${where ?? pick(['tl', 'tr', 'bl', 'br'])}`, cornerWeb(), 4300);
+}
+
+/** Joke headlines about the game. Not about the club, and no real newspaper's name. */
+const HEADLINES = [
+  'Local player draws seven, keeps all seven',
+  'Commander deck found with 99 cards. Owner baffled',
+  'Board wipe hits downtown. Nobody saw it coming',
+  'Mulligan crisis deepens',
+  'Player passes turn, forgets to draw',
+];
+
+function news(headline?: string): void {
+  hold(4100);
+  const node = layer('spm-news', '<b>EXTRA!</b><p></p>', 4000);
+  node.querySelector('p')!.textContent = headline ?? pick(HEADLINES); // text, never markup
+}
+
+function camera(): void {
+  hold(900);
+  const node = layer('spm-camera', '', 800);
+  node.style.setProperty('--x', pick(['8%', '92%']));
+  node.style.setProperty('--y', pick(['12%', '88%']));
+}
+
+function skyline(): void {
+  hold(4500);
+  const blocks = [
+    [0, 90, 200], [96, 70, 260], [172, 110, 180], [288, 60, 300], [354, 100, 220], [460, 80, 280],
+    [546, 120, 190], [672, 70, 310], [748, 100, 230], [854, 90, 270], [950, 50, 200],
+  ];
+  let wins = '';
+  let shapes = '';
+  let n = 0;
+  for (const [x, w, h] of blocks) {
+    shapes += `<rect x="${x}" y="${340 - h!}" width="${w}" height="${h}" fill="#0d1433"/>`;
+    for (let wy = 340 - h! + 14; wy < 330; wy += 26) {
+      for (let wx = x! + 10; wx < x! + w! - 10; wx += 18) {
+        if ((wx * 3 + wy * 7) % 4 === 0) wins += `<rect class="win" x="${wx}" y="${wy}" width="8" height="12" style="--d:${(0.8 + (n++ % 40) * 0.05).toFixed(2)}s"/>`;
+      }
+    }
+  }
+  layer('spm-skyline', `<svg viewBox="0 0 1000 340" preserveAspectRatio="xMidYMax slice" aria-hidden="true">${shapes}${wins}</svg>`, 4500);
+}
+
+function webs(): void {
+  hold(4300);
+  for (const where of ['tl', 'tr', 'bl', 'br']) layer(`spm-corner ${where}`, cornerWeb(), 4300);
+}
+
+function paper(): void {
+  const night = club.nights[0];
+  news(night ? `${club.name} meets ${night.day}s at ${night.venue}` : `${club.name} deals in`);
+}
+
+function play(egg: Egg): void {
+  switch (egg) {
+    case 'spider':
+      return spider();
+    case 'corner':
+      return corner();
+    case 'news':
+      return news();
+    case 'camera':
+      return camera();
+    case 'skyline':
+      return skyline();
+    case 'webs':
+      return webs();
+    case 'paper':
+      return paper();
+  }
+}
+
+function canPlay(): boolean {
+  return (
+    document.visibilityState === 'visible' &&
+    !introActive &&
+    !busy &&
+    !html.classList.contains('cutscene') &&
+    !document.querySelector('.adm-bar') // not while an officer is editing
+  );
+}
+
+const KONAMI = ['arrowup', 'arrowup', 'arrowdown', 'arrowdown', 'arrowleft', 'arrowright', 'arrowleft', 'arrowright', 'b', 'a'];
+
+function startEggs(): () => void {
+  let timer = 0;
+  let stopped = false;
+  let last: Egg | null = null;
+
+  const schedule = (ms: number): void => {
+    timer = window.setTimeout(tick, ms);
+  };
+  const tick = (): void => {
+    if (stopped) return;
+    if (!canPlay()) return schedule(EGG_RETRY_MS);
+    const pool: Egg[] = ['spider', 'spider', 'corner', 'news', 'news', 'camera', 'skyline'];
+    last = pick(pool.filter((e) => e !== last));
+    play(last);
+    schedule(EGG_EVERY_MS);
+  };
+
+  // Hidden ways in.
+  let typed: string[] = [];
+  const onKey = (e: KeyboardEvent): void => {
+    typed = [...typed, e.key.toLowerCase()].slice(-KONAMI.length);
+    if (typed.length === KONAMI.length && typed.every((k, i) => k === KONAMI[i])) {
+      typed = [];
+      if (canPlay()) webs();
+    }
+  };
+  let presses = 0;
+  let reset = 0;
+  const onBrand = (): void => {
+    presses += 1;
+    window.clearTimeout(reset);
+    reset = window.setTimeout(() => (presses = 0), 1500);
+    if (presses >= 3) {
+      presses = 0;
+      if (canPlay()) paper();
+    }
+  };
+  const brand = document.querySelector('.nav .brand');
+  document.addEventListener('keydown', onKey);
+  brand?.addEventListener('click', onBrand);
+
+  const wanted = new URLSearchParams(window.location.search).get('egg');
+  if (wanted && (EGGS as string[]).includes(wanted)) timer = window.setTimeout(() => play(wanted as Egg), 1500);
+  else schedule(EGG_EVERY_MS);
+
+  return () => {
+    stopped = true;
+    window.clearTimeout(timer);
+    window.clearTimeout(reset);
+    document.removeEventListener('keydown', onKey);
+    brand?.removeEventListener('click', onBrand);
+    document.querySelectorAll('.spm-egg').forEach((node) => node.remove());
+    busy = false;
+  };
+}
+
+// Development only: lets a test play an egg at a chosen moment (window.__spmEgg('spider')).
+if (import.meta.env.DEV) Object.assign(window, { __spmEgg: play });
+
+const extras: Extras = { intro, startEggs };
+export default extras;
