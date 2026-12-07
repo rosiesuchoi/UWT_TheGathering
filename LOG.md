@@ -8,7 +8,7 @@ decided, what is next.
 The club asked for two things: a prompt written the way a professional cinematic
 director would write it, and, following it, a Spider-Man opening without the club's
 details (they made it feel rushed) where you run off the roof of a skyscraper, fall,
-and swing up, keeping the coloring. Committed locally; not pushed yet.
+and swing up, keeping the coloring. Approved and pushed.
 
 **Done**
 - design/spm-opening-shot-list.md: the director's brief. Intent, rules for the whole
