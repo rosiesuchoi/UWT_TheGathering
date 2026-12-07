@@ -159,6 +159,10 @@ obvious placeholders and list them under "Content still owed" below.
   books, an ink blot, a fractal, paint strokes. No set symbol, card art, logo,
   typeface or college crest; the colleges are not named. The pop-quiz egg asks
   real Commander rules questions (facts about the game, not about the club).
+  Lorwyn Eclipsed (club's request) is a Magic-only set. Its theme is a fairy-tale
+  meadow and an eclipse, all our own drawings and generic imagery: petals, leaves,
+  vines, a sun and moon, glowing lights, mushrooms, a round tree. No set symbol,
+  card art, logo, typeface, and no named characters or peoples from the set.
 - Stack: Vite + TypeScript, three.js, GSAP ScrollTrigger, Lenis. No UI framework.
 - Architecture rules learned in discovery: one persistent WebGL canvas behind
   the page; Lenis driven from gsap.ticker so scroll, ScrollTrigger and three.js
@@ -487,8 +491,8 @@ Bright and collectible. The card is the interface.
     loaded (with its own CSS) only with that theme. The module's default export
     is `{ intro?, startEggs? }` (type Extras in themes.ts). Four sets have extras
     so far: Star Trek (src/ui/extras/trk.ts, src/styles/trek.css), Reality Fracture,
-    The Hobbit, Marvel Super Heroes, Teenage Mutant Ninja Turtles and Secrets of
-    Strixhaven (below).
+    The Hobbit, Marvel Super Heroes, Teenage Mutant Ninja Turtles, Secrets of
+    Strixhaven and Lorwyn Eclipsed (below).
   - Star Trek opening: a cover with stars; our starship glides in, hangs,
     jumps to warp (stars stretch into streaks); a white-blue flash; the page
     changes colors under the flash; a ring pops out and the cover fades. About
@@ -663,6 +667,27 @@ Bright and collectible. The card is the interface.
     night's day}s, {time}, at {venue}." (as text). None needs a card on screen.
   - Test: `?set=sos&intro`, `?set=sos&egg=quiz` (or owl, ink, fractal, paint, books,
     finals, office); in dev, `window.__sosEgg('quiz')`.
+  - Lorwyn Eclipsed (src/ui/extras/ecl.ts, src/styles/ecl.css; lazy chunk with the
+    theme). The look, scoped to `html[data-set="ecl"]` and to the nav, page, footer and
+    corner chips: every section ends in a row of petal scallops (a CSS mask on the
+    ::before only, over deep green on <html>) and carries a faint leaf pattern
+    (`--leaf-tile`, light leaves on dark sections); headings get a leafy vine
+    underline, labels are leaf-shaped tags, buttons are cut like leaves, and cards
+    glow softly at the edge. The table section's own dark background is given back.
+  - The opening (about 4.2 s): a meadow at midday under a blue sky; the moon slides
+    over the sun and the sky and meadow turn to violet dusk (the meadow's fill is
+    animated), stars come out, the corona flares with a last bead of light at its rim,
+    glowing lights rise from the grass, and the corona's flash fills the screen as the
+    theme changes. Driven by the flash's animationend with a 7 s safety skip; a press
+    or any key skips it.
+  - Eggs (every 20 s, see Egg timing): a glowing light that zips along a random curve
+    with a trail (CSS offset-path), a moment of night with "Day becomes night.",
+    drifting petals, vines creeping in from an edge, a row of glowing mushrooms, and a
+    caption with a Magic joke. Hidden: the Konami code makes a full eclipse; the club
+    mark three times shows "The table is set: {first night's day}s, {time}, at
+    {venue}." (as text). None needs a card on screen.
+  - Test: `?set=ecl&intro`, `?set=ecl&egg=wisp` (or night, petals, vines, shrooms,
+    caption, eclipse, table); in dev, `window.__eclEgg('wisp')`.
   - Returning visitors with a saved theme see the club colors for a moment
     before the theme loads (it loads after the page).
 - design/ - concept board, approved mockup, logo sources. Reference only.
@@ -773,8 +798,9 @@ Bright and collectible. The card is the interface.
   `?set=hob&egg=fireflies` (or ember, glint, map, door, coins), and for Marvel
   Super Heroes `?set=msh&egg=pow` (or streak, caption, variant, teamup, origin), and
   for Ninja Turtles `?set=tmt&egg=ooze` (or star, pizza, manhole, mutate, party,
-  origin), and for Secrets of Strixhaven `?set=sos&egg=quiz` (or owl, ink, fractal,
-  paint, books, finals, office).
+  origin), for Secrets of Strixhaven `?set=sos&egg=quiz` (or owl, ink, fractal,
+  paint, books, finals, office), and for Lorwyn Eclipsed `?set=ecl&egg=wisp` (or
+  night, petals, vines, shrooms, caption, eclipse, table).
 - Card links and buttons take their accessible name from their visible
   text. Extra words for screen readers go in the `label` option, which adds
   hidden text; do not use aria-label on cards.
@@ -837,7 +863,8 @@ session.
      by mistake at first).
    - Teenage Mutant Ninja Turtles - pushed (opening reworked twice at the
      club's request).
-   - Still to do, in order: Lorwyn Eclipsed, Avatar: The
+   - Lorwyn Eclipsed - built, awaiting approval.
+   - Still to do, in order: Avatar: The
      Last Airbender, Marvel's Spider-Man, Edge of Eternities, Final Fantasy,
      Tarkir: Dragonstorm, Aetherdrift, Innistrad Remastered.
    - Shared by all: Easter eggs every 20 seconds - pushed.

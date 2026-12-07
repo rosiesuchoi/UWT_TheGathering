@@ -3,6 +3,47 @@
 Newest entry first. One entry per working session: what was done, what was
 decided, what is next.
 
+## Lorwyn Eclipsed: meadow look, eclipse opening, meadow eggs
+
+The next theme in reverse release order, at the club's request. No other direction,
+so the agent picked the ideas from the set's name (a fairy-tale meadow and an
+eclipse). Committed locally; not pushed yet.
+
+**Done**
+- The look: every section ends in a row of petal scallops and carries a faint leaf
+  pattern; a leafy vine under headings; leaf-shaped labels and buttons; cards that
+  glow softly at the edge. The officer cards show the set's commanders while it is
+  picked.
+- The opening (about 4.2 s): a meadow at midday; the moon slides over the sun, the
+  sky and meadow turn to violet dusk, stars come out, the corona flares with a last
+  bead of light, glowing lights rise from the grass, and the corona's flash changes
+  the page. A press or key skips it.
+- Eggs every 20 s: a glowing light that zips around with a trail, a moment of night
+  ("Day becomes night."), drifting petals, creeping vines, a row of glowing
+  mushrooms, and Magic-joke captions. Hidden: the Konami code makes a full eclipse,
+  and the club mark three times shows the club's first night.
+- All our own drawings; no set symbol, card art, logo or named characters.
+
+**Fixed along the way**
+- A thin brown ring of sun showed around the moon at full eclipse; the moon is now a
+  touch larger, so only the corona shows.
+
+**Checked** (dev build, headless Chrome)
+- Type-check passes; the palette was not changed. The opening frozen at six moments at
+  1280 wide and one at phone width; the look on every section; every egg. Behavior:
+  the cover shows 0.37 s after the pick, the theme changes at about 4.6 s and the cover
+  is gone at about 5.1 s with nothing left behind; a press skips it in about 0.6 s;
+  every egg is aria-hidden, ignores the pointer and leaves nothing behind; reduced
+  motion shows no opening and no egg. Eggs began at 17.4, 37.4 and 57.4 s. No page
+  errors.
+
+**Not verified**
+- Real-time smoothness, Safari, Firefox, a real phone. The phone frame was taken
+  before the moon fix.
+
+**Next**
+- Push it if approved. The next theme in order is Avatar: The Last Airbender.
+
 ## Secrets of Strixhaven: notebook look, owl-post opening, school eggs
 
 The theme that was skipped by mistake, built now at the club's request, the day
