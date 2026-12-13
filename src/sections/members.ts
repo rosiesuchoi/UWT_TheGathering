@@ -19,7 +19,39 @@ import { onVisitorName, visitorCommander, visitorName } from '../ui/visitor';
 import { addCreditSource } from '../ui/credits';
 import { applyArtCredits } from '../ui/chrome';
 import type { Commander } from '../content/commanders';
-import { approvedGuests, guestListOn, loadGuests, myEntry, onGuests } from '../content/guestlist';
+import { approvedGuests, guestListOn, loadGuests, myEntry, onGuests, playersAtTable } from '../content/guestlist';
+
+/**
+ * "N players at the table so far": the members plus the approved guest-list cards,
+ * the same people every visitor sees in the binder. Counts up when it grows.
+ */
+let shownCount = 0;
+function updateTableCount(): void {
+  const el = document.getElementById('tableCount');
+  if (!el || !guestListOn()) return;
+  const target = playersAtTable();
+  el.hidden = false;
+  const num = document.createElement('b');
+  const paint = (n: number): void => {
+    num.textContent = String(n);
+  };
+  el.replaceChildren(num, ` ${target === 1 ? 'player' : 'players'} at the table so far. Every new card makes the next pod easier to fill.`);
+  const from = shownCount;
+  shownCount = target;
+  if (reducedMotion || from === 0 || target <= from) return paint(target);
+  // A short count-up, then a little lift, when someone new joins.
+  const start = performance.now();
+  const step = (now: number): void => {
+    const t = Math.min(1, (now - start) / 700);
+    paint(Math.round(from + (target - from) * t));
+    if (t < 1) requestAnimationFrame(step);
+  };
+  paint(from);
+  requestAnimationFrame(step);
+  el.classList.remove('grew');
+  void el.offsetWidth;
+  el.classList.add('grew');
+}
 
 const ROWS = 3;
 const PLACEHOLDER_COUNT = 8;
@@ -571,6 +603,7 @@ export function initMembers(): void {
     onGuests(() => {
       applyArtCredits();
       render();
+      updateTableCount();
     });
     const near = new IntersectionObserver(
       (entries) => {

@@ -3,6 +3,34 @@
 Newest entry first. One entry per working session: what was done, what was
 decided, what is next.
 
+## Final update, part 4: the joining moment
+
+Joining should feel like it matters. Built, checked, and waiting for approval to push.
+
+**What it does (only while the guest list is on)**
+- The members section now says how many players are at the table: the officers plus
+  every approved card, the same people every visitor sees in the binder. When it
+  grows, the number counts up and lifts.
+- When a visitor ticks the box and signs, sparks in the five colors and gold burst
+  from their card, the card pops, and a ribbon on it says "In line". A line under the
+  form says how many players their card joins once an officer approves it.
+- The first time that browser finds the card approved, it celebrates again, the
+  ribbon says "Player #N" (their seat: after the members, in the order cards were
+  approved), and the line says "You are one of N players at the table".
+- Every number comes from the binder. Original words, no new facts about the club.
+
+**Checked** (against a pretend Supabase in the page, so nothing went into the real
+guest list)
+- Count: 4 officers plus 2 approved cards read "6 players"; it became 7 after an
+  approval.
+- Sharing: "In line", the line under the form, the pop and the sparks (18).
+- Approval: "Player #7", the second celebration happens once and is remembered.
+- Phone width and desktop; reduced motion (ribbon and words only, no sparks, pop or
+  count-up); no console errors; build clean.
+- Not tested: a screen reader (the ribbon and sparks are hidden from it; the note
+  under the form says the same in words), and a real officer approval (no officer
+  accounts yet).
+
 ## The guest list is set up on Supabase
 
 The owner created the Supabase project ("mtguwtclub") and signed in to it in the

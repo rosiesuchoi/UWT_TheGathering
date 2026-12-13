@@ -5,7 +5,98 @@ import { siteCard } from '../content/cards';
 import { createCard } from '../ui/card';
 import { attachTilt } from '../ui/tilt';
 import { commanderNames, findCommander } from '../content/commanders';
-import { addMyCard, checkMyCard, guestListOn, myCardStatus, myEntry, onGuests, withdrawMyCard } from '../content/guestlist';
+import { addMyCard, approvedGuests, checkMyCard, guestListOn, guestsLoaded, loadGuests, myCardStatus, myEntry, onGuests, playersAtTable, withdrawMyCard } from '../content/guestlist';
+import { members } from '../content';
+import { reducedMotion } from '../core/scroll';
+
+// ---- The joining moment -----------------------------------------------------
+// When a visitor shares their card, and again the first time they find it
+// approved: sparks in the five colors and gold burst from their card, and a
+// ribbon on it says where they stand. Under reduced motion only the ribbon and
+// the words change. All numbers come from the binder (members plus approved
+// cards); nothing is made up.
+
+const SPARK_COLORS = ['gold', 'chalk', 'tide', 'dusk', 'ember', 'grove'];
+const CELEBRATED_KEY = 'mtguwt:guest-celebrated';
+
+function celebrate(): void {
+  const mount = document.getElementById('joinCard');
+  if (!mount || reducedMotion) return;
+  mount.querySelector('.join-burst')?.remove();
+  const burst = document.createElement('div');
+  burst.className = 'join-burst';
+  burst.setAttribute('aria-hidden', 'true');
+  for (let i = 0; i < 18; i++) {
+    const spark = document.createElement('i');
+    spark.style.setProperty('--a', `${i * 20 + (i % 2) * 7}deg`);
+    spark.style.setProperty('--d', `${130 + (i % 3) * 45}px`);
+    spark.style.setProperty('--c', `var(--${SPARK_COLORS[i % SPARK_COLORS.length]})`);
+    spark.style.setProperty('--t', `${(i % 4) * 40}ms`);
+    burst.append(spark);
+  }
+  mount.append(burst);
+  mount.classList.remove('joined-pop');
+  void mount.offsetWidth;
+  mount.classList.add('joined-pop');
+  window.setTimeout(() => burst.remove(), 1800);
+}
+
+/** This visitor's seat number once approved: after the members, in the order cards were approved. */
+function seatNumber(): number | null {
+  const mine = myEntry();
+  if (!mine) return null;
+  const i = approvedGuests().findIndex((g) => g.id === mine.id);
+  return i < 0 ? null : members.length + i + 1;
+}
+
+/** The ribbon on the visitor's card and the line under the form. */
+function paintPlace(shareOn: boolean): void {
+  const place = document.getElementById('joinPlace');
+  const mount = document.getElementById('joinCard');
+  const status = shareOn ? myCardStatus() : 'none';
+  const seat = status === 'approved' ? seatNumber() : null;
+  const others = playersAtTable() - (seat ? 1 : 0);
+  let ribbon = '';
+  let line = '';
+  if (status === 'approved') {
+    ribbon = seat ? `Player #${seat}` : 'At the table';
+    line = `You are one of ${playersAtTable()} players at the table, and your card is in the binder for everyone.`;
+  } else if (status === 'waiting') {
+    ribbon = 'In line';
+    line = `Your card joins the ${others} ${others === 1 ? 'player' : 'players'} already at the table as soon as an officer approves it.`;
+  }
+  if (place) {
+    place.hidden = !line;
+    place.textContent = line;
+  }
+  let tag = mount?.querySelector<HTMLElement>('.join-stamp') ?? null;
+  if (!ribbon) return tag?.remove();
+  if (mount && !tag) {
+    tag = document.createElement('span');
+    tag.className = 'join-stamp';
+    tag.setAttribute('aria-hidden', 'true');
+    mount.append(tag);
+  }
+  if (tag) tag.textContent = ribbon;
+  // The first time this browser sees its card approved, celebrate once more.
+  const mine = myEntry();
+  if (status === 'approved' && mine) {
+    let seen = '';
+    try {
+      seen = localStorage.getItem(CELEBRATED_KEY) ?? '';
+    } catch {
+      // storage blocked: celebrate anyway, once per page
+    }
+    if (seen !== mine.id) {
+      try {
+        localStorage.setItem(CELEBRATED_KEY, mine.id);
+      } catch {
+        // not kept
+      }
+      celebrate();
+    }
+  }
+}
 import { bindVisitorCard, onVisitorName, setVisitorCommander, setVisitorName, visitorCommander, visitorName } from '../ui/visitor';
 
 /** Fill the suggestions under the commander box the first time it is used. */
@@ -75,6 +166,7 @@ function initSignup(): void {
       }
       note.textContent = problem || [lead, where].filter(Boolean).join(' ');
     }
+    paintPlace(shareOn);
   };
 
   form.addEventListener('submit', (e) => {
@@ -94,7 +186,15 @@ function initSignup(): void {
       const mine = myEntry();
       // Add the card (or replace it if the name or commander changed), or take it off.
       const same = mine && mine.name === saved && mine.commander === (found?.name ?? null) && myCardStatus() !== 'gone';
-      const job = saved && wantsShare ? (same ? null : addMyCard(saved, found)) : mine ? withdrawMyCard() : null;
+      const adding = Boolean(saved && wantsShare && !same);
+      // The count of players needs the approved cards; ask for them if the binder has not yet.
+      const job = adding
+        ? (guestsLoaded() ? Promise.resolve() : loadGuests()).then(() => addMyCard(saved!, found)).then(celebrate)
+        : saved && wantsShare
+          ? null
+          : mine
+            ? withdrawMyCard()
+            : null;
       job?.catch((err: unknown) => {
         problem = err instanceof Error ? err.message : 'The guest list could not be reached.';
         show(visitorName());
@@ -126,7 +226,7 @@ function initSignup(): void {
   onVisitorName(show);
   onGuests(() => show(visitorName()));
   show(visitorName());
-  if (shareOn && myEntry()) void checkMyCard();
+  if (shareOn && myEntry()) void (guestsLoaded() ? Promise.resolve() : loadGuests()).then(checkMyCard);
 }
 
 /** When and where, one more time, right under the button. */

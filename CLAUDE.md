@@ -480,6 +480,18 @@ Bright and collectible. The card is the interface.
     screen, not at page load, and shows them after the members as "Legendary
     Creature — Player" cards; the visitor's own card stays their 100/100
     pocket. Their commanders' art is credited in the footer.
+  - The joining moment (src/sections/join.ts, join.css; the count in members.ts,
+    members.css). Only while the guest list is on. The members section says "N
+    players at the table so far" (#tableCount: members plus approved cards, the
+    same people every visitor sees; it counts up when it grows). When a visitor
+    shares their card: sparks in the five colors and gold burst from their card,
+    the card pops, a ribbon on it says "In line", and a line under the form says
+    how many players it joins. The first time that browser finds the card
+    approved (remembered in localStorage `mtguwt:guest-celebrated`), it celebrates
+    again and the ribbon says "Player #N" (after the members, in approval order).
+    Every number comes from the binder; nothing is made up. The ribbon and sparks
+    are aria-hidden (the note under the form already says it in words). Under
+    reduced motion only the ribbon and the words change.
   - Every row is re-checked before it is shown (rowToGuest): names are cut to
     24 characters and always set as text; art is dropped unless it matches
     the Scryfall art-crop pattern; unknown colors are dropped.
@@ -1247,7 +1259,7 @@ session.
      cards) - pushed and switched on (Supabase set up). Storage: Supabase (owner's choice,
      2026-12-13), with officer approval before a name shows. Works once the owner
      sets up the project (supabase/README.md).
-   - A joining moment that shows the visitor counted - to do.
+   - A joining moment that shows the visitor counted - built, waiting for approval.
 13. Wrap-up for the course - to do:
    - Get the site ready for the final show and tell (Monday, December 7).
    - Fill in the Artifact 5 portfolio card: title, link

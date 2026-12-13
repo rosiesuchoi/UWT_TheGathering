@@ -29,3 +29,21 @@
 /* The favorite-set picker shares the name box's look; it now lives in the hero
    (hero.css has its compact sizes). */
 .signup select { flex: 1 1 14rem; min-width: 0; font: inherit; color: var(--ink); background: var(--white); border: 2px solid var(--ink); border-radius: 10px; padding: 12px 14px; }
+
+/* The joining moment (src/sections/join.ts): a ribbon on the visitor's card, a line
+   under the form, and a one-off burst of sparks. Transform, scale and opacity only. */
+#joinCard { position: relative; }
+#joinCard.joined-pop { animation: join-pop .9s cubic-bezier(.3, 1.5, .5, 1); }
+@keyframes join-pop { 0% { scale: 1; } 30% { scale: 1.07; } 100% { scale: 1; } }
+.join-stamp { position: absolute; top: -14px; right: -10px; z-index: 2; rotate: 9deg; padding: 7px 12px 6px; font-family: var(--f-m); font-size: 13px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: var(--gold); background: var(--ink); border: 2px solid var(--gold); border-radius: 8px; box-shadow: 0 6px 16px color-mix(in srgb, var(--ink) 35%, transparent); pointer-events: none; }
+.joined { margin: 4px 0 0; padding: 8px 12px; font-weight: 700; line-height: 1.4; color: var(--ink); background: color-mix(in srgb, var(--gold) 28%, var(--paper)); border-left: 4px solid var(--gold); border-radius: 6px; }
+.joined[hidden] { display: none; }
+.join-burst { position: absolute; left: 50%; top: 50%; width: 0; height: 0; z-index: 3; pointer-events: none; }
+.join-burst i { position: absolute; left: -6px; top: -6px; width: 12px; height: 12px; background: var(--c); border: 1.5px solid color-mix(in srgb, var(--ink) 55%, transparent); opacity: 0; transform: rotate(var(--a)) translateY(0) rotate(45deg) scale(.6); animation: join-spark 1.15s cubic-bezier(.15, .7, .3, 1) var(--t) forwards; }
+@keyframes join-spark {
+  10% { opacity: 1; }
+  70% { opacity: 1; }
+  100% { opacity: 0; transform: rotate(var(--a)) translateY(calc(-1 * var(--d))) rotate(225deg) scale(.35); }
+}
+@media (prefers-reduced-motion: reduce) { #joinCard.joined-pop, .join-burst i { animation: none; } .join-burst { display: none; } }
+.reduce-motion #joinCard.joined-pop, .reduce-motion .join-burst i { animation: none; }

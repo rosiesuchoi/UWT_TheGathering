@@ -72,3 +72,9 @@
 @media (prefers-reduced-motion: reduce) {
   .pocket .c-foil, .pocket .c-glare, .slotcard { transition: none; }
 }
+
+/* "N players at the table so far": officers plus approved guest-list cards. */
+.m-count { margin-top: 14px; font-size: 15px; line-height: 1.45; max-width: 26rem; }
+.m-count b { display: inline-block; min-width: 1.4ch; font-family: var(--f-d); font-size: 30px; font-weight: 400; line-height: 1; color: var(--purple); vertical-align: -3px; margin-right: 4px; }
+.m-count.grew b { animation: m-count-grew .7s cubic-bezier(.3, 1.6, .5, 1); }
+@keyframes m-count-grew { 0% { transform: scale(1); } 40% { transform: scale(1.35); color: var(--gold); } 100% { transform: scale(1); } }

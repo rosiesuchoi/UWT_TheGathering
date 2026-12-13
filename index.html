@@ -139,6 +139,8 @@
           <p data-rv data-edit="members-text">Every member gets a card in the binder. Each card takes the colors of that member's favorite commander.</p>
           <!-- Removed by src/sections/members.ts once members.json has entries. -->
           <p id="membersNote" data-rv><span class="tbd">Placeholder cards</span> The member list comes later.</p>
+          <!-- Officers plus approved guest-list cards; filled by src/sections/members.ts. -->
+          <p class="m-count" id="tableCount" hidden></p>
         </div>
         <!-- One pocket per member, built from members.json by src/sections/members.ts -->
         <div class="binder" id="binder" data-rv></div>
@@ -199,6 +201,8 @@
               <label class="signup-check"><input type="checkbox" id="signShare" aria-describedby="signShareNote"> <span data-edit="join-sharelabel" data-edit-in="panel">Also put my card in the binder for everyone</span></label>
               <p class="signup-hint" id="signShareNote" data-edit="join-sharenote">This makes it public: once an officer approves it, your name and favorite commander show on this site for anyone who visits. Nothing else is collected, and you can take your card off here at any time.</p>
             </div>
+            <!-- After a visitor shares their card: their place at the table (src/sections/join.ts). -->
+            <p class="joined" id="joinPlace" hidden></p>
             <p class="signup-note" id="signNote" aria-live="polite">Your name is saved in this browser only. To be added to the binder for everyone, say hello on Discord.</p>
             <button class="linkbtn" id="signClear" type="button" hidden>Take my name off</button>
           </form>

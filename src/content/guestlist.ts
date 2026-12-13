@@ -10,7 +10,7 @@
 // Until club.json has a `guestList` the feature is off and the site behaves as
 // before: a visitor's card stays in their own browser.
 import { cleanCommander, type Commander } from './commanders';
-import { club } from './index';
+import { club, members } from './index';
 
 export interface Guest {
   id: string;
@@ -97,6 +97,13 @@ let approved: Guest[] = [];
 const listeners = new Set<() => void>();
 
 export const approvedGuests = (): readonly Guest[] => approved;
+
+let loaded = false;
+/** True once the approved cards have been asked for (whether or not the list answered). */
+export const guestsLoaded = (): boolean => loaded;
+
+/** Everyone in the binder for every visitor: the members plus the approved cards. */
+export const playersAtTable = (): number => members.length + approved.length;
 export function onGuests(fn: () => void): void {
   listeners.add(fn);
 }
@@ -112,6 +119,7 @@ export async function loadGuests(): Promise<void> {
   } catch {
     approved = [];
   }
+  loaded = true;
   announce();
 }
 
