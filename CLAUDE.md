@@ -202,6 +202,15 @@ obvious placeholders and list them under "Content still owed" below.
   plain astronaut in a white suit with a gold visor (no flag, patch, name or agency
   mark). No set symbol, card art, logo or typeface, and no named characters, ships or
   places from the set.
+  Final Fantasy is Square Enix's property, which the Fan Content Policy does not
+  cover. Its theme is generic role-playing-game imagery and our own drawings: menu
+  windows with a double border, a triangle cursor, damage numbers, a plain gem-shaped
+  crystal, a balloon airship of our own, a wooden chest, a circle of light. No
+  characters or creatures from the games, no logo, typeface, music, item or spell
+  names, no white-glove cursor and no copy of any game's menus. The dialogue lines are
+  our own words and Magic jokes; "Level up!", "Victory!" and "has joined your party"
+  are ordinary genre phrases. A line that echoed another game's catchphrase ("A wild
+  ... appears!") was dropped.
 - Stack: Vite + TypeScript, three.js, GSAP ScrollTrigger, Lenis. No UI framework.
 - Architecture rules learned in discovery: one persistent WebGL canvas behind
   the page; Lenis driven from gsap.ticker so scroll, ScrollTrigger and three.js
@@ -532,11 +541,11 @@ Bright and collectible. The card is the interface.
     picks it, not for a returning visitor's saved pick) and Easter eggs, in
     src/ui/extras/<code>.ts, registered in `extras` in src/ui/themes.ts and
     loaded (with its own CSS) only with that theme. The module's default export
-    is `{ intro?, startEggs? }` (type Extras in themes.ts). Ten sets have extras
+    is `{ intro?, startEggs? }` (type Extras in themes.ts). Eleven sets have extras
     so far: Star Trek (src/ui/extras/trk.ts, src/styles/trek.css), Reality Fracture,
     The Hobbit, Marvel Super Heroes, Teenage Mutant Ninja Turtles, Secrets of
     Strixhaven, Lorwyn Eclipsed, Avatar: The Last Airbender, Marvel's
-    Spider-Man and Edge of Eternities (below).
+    Spider-Man, Edge of Eternities and Final Fantasy (below).
   - Star Trek opening: a cover with stars; our starship glides in, hangs,
     jumps to warp (stars stretch into streaks); a white-blue flash; the page
     changes colors under the flash; a ring pops out and the cover fades. About
@@ -810,6 +819,32 @@ Bright and collectible. The card is the interface.
     {venue}." (as text). None needs a card on screen.
   - Test: `?set=eoe&intro`, `?set=eoe&egg=comet` (or probe, planet, scan, astro,
     caption, shower, launch); in dev, `window.__eoeEgg('scan')`.
+  - Final Fantasy (src/ui/extras/fin.ts, src/styles/fin.css; lazy chunk with the
+    theme, about 9.1 kB script + 11.2 kB CSS, 7 kB gzip). The look, scoped to
+    `html[data-set="fin"]` and to the nav, page, footer and corner chips: every
+    section is a menu window with rounded corners and a double border (a rounded
+    clip-path inset and inset shadows on the ::before only, over a dark screen on
+    <html>; `--frame` is the border color, purple on light sections and the pale
+    accent on dark ones, and `--fin-bg` repeats the section's own color between the
+    lines). Labels get a "▶" cursor, buttons show it beside them on hover or
+    keyboard focus, cards get a silver edge, and the nav and corner chips are framed.
+    The table section's own dark background is given back.
+  - The opening (about 4.4 s, then the fade): a calm sea at night; our crystal rises
+    from the water and glows; a dialogue window slides up and types "{club} has joined
+    your party." and the nights (from club.json, as text); the screen swirls and bursts
+    into crystal shards, a flash fills it and the theme changes. Driven by the flash's
+    animationend with an 8 s safety skip; a press or any key skips it.
+  - Eggs (every 20 s, see Egg timing): damage numbers (Commander numbers, a "Miss" and
+    a green heal) pop and bounce off a card on screen, which flinches (or the middle of
+    the screen if no card shows); a "Level up!" window with three joke stats; our
+    airship drifts across; small crystals float up; a chest pops up and opens on a joke
+    prize (its window goes to the top of the screen); a dialogue window with a Magic
+    joke. Hidden: the Konami code is a victory (every card on screen hops, "Victory!",
+    crystals); the club mark three times shows a circle of light and "Progress saved.
+    Next session: {first night's day}s, {time}, at {venue}." (as text). Window lines
+    are typed in with a clip-path reveal and wrap when they are long.
+  - Test: `?set=fin&intro`, `?set=fin&egg=damage` (or levelup, airship, crystals,
+    chest, caption, victory, save); in dev, `window.__finEgg('chest')`.
   - Returning visitors with a saved theme see the club colors for a moment
     before the theme loads (it loads after the page).
 - design/ - concept board, approved mockup, logo sources. Reference only.
@@ -925,8 +960,9 @@ Bright and collectible. The card is the interface.
   night, petals, vines, shrooms, caption, eclipse, table), for Avatar
   `?set=tla&egg=embers` (or pebbles, ripple, gust, orbs, caption, burst, table), and
   for Spider-Man `?set=spm&egg=smash` (or chase, boss, spider, corner, news, camera,
-  webs, paper), and for Edge of Eternities `?set=eoe&egg=comet` (or probe, planet,
-  scan, astro, caption, shower, launch).
+  webs, paper), for Edge of Eternities `?set=eoe&egg=comet` (or probe, planet,
+  scan, astro, caption, shower, launch), and for Final Fantasy `?set=fin&egg=damage`
+  (or levelup, airship, crystals, chest, caption, victory, save).
 - Card links and buttons take their accessible name from their visible
   text. Extra words for screen readers go in the `label` option, which adds
   hidden text; do not use aria-label on cards.
@@ -993,15 +1029,16 @@ session.
    - Avatar: The Last Airbender - pushed.
    - Marvel's Spider-Man - pushed.
    - Edge of Eternities - pushed.
-   - Still to do, in order: Final Fantasy, Tarkir: Dragonstorm, Aetherdrift,
-     Innistrad Remastered.
+   - Final Fantasy - built, waiting for approval.
+   - Still to do, in order: Tarkir: Dragonstorm, Aetherdrift, Innistrad Remastered.
    - Shared by all: Easter eggs every 20 seconds - pushed.
 12. Officer cards wear popular commanders from the picked set, crossover sets
    included (club decision) - approved and pushed.
 13. Wrap-up for the course - to do:
    - Get the site ready for the final show and tell (Monday, December 7).
    - Fill in the Artifact 5 portfolio card: title, link
-     (https://rosiesuchoi.github.io/UWT_TheGathering/), a short reflection.
+     (https://rosiesuchoi.github.io/UWT_TheGathering/), a short reflection. A draft
+     is in design/portfolio-card.md, to be edited into the owner's own words.
    - Submit the portfolio link on Canvas by Sunday, December 13, 11:59 PM.
 
 Verify by running the site and looking at it. If something is not working or

@@ -3,6 +3,56 @@
 Newest entry first. One entry per working session: what was done, what was
 decided, what is next.
 
+## Final Fantasy: menu windows, a crystal opening and RPG eggs; the portfolio card draft
+
+The next set theme in the list, and the start of the course wrap-up. Built and
+checked; waiting for approval before it is pushed.
+
+**Decided**
+- Final Fantasy is Square Enix's property and the Fan Content Policy does not cover
+  it, so the theme uses only generic role-playing-game imagery and our own drawings:
+  menu windows, a triangle cursor, damage numbers, a plain crystal, our own airship, a
+  wooden chest. No characters or creatures from the games, no logo, typeface, music,
+  item or spell names, and no white-glove cursor. A joke line that echoed another
+  game's catchphrase was reworded before anything was shown.
+
+**Done**
+- The look: every section is a rounded menu window with a double border; labels and
+  focused buttons get a triangle cursor; cards get a silver edge.
+- The opening (about 4.4 s): a crystal rises over a night sea, a dialogue window types
+  "MTG @ UWT has joined your party." and the nights, then the screen bursts into
+  crystal shards and a flash hands over to the new page. A press or any key skips it.
+- Eggs every 20 s: damage numbers off a card, a joke level-up, our airship, floating
+  crystals, a chest with a joke prize, joke dialogue. Hidden: the Konami code is a
+  victory; the club mark three times "saves your progress" and shows the next night.
+- A draft of the Artifact 5 portfolio card (title, link, reflection) in
+  design/portfolio-card.md, written only from what this log and CLAUDE.md record.
+
+**Fixed while checking**
+- Long window lines were cut off; they now wrap.
+- The chest hid behind its own window; that window now opens at the top.
+- The burst shards sat visible in the middle of the screen before they burst; they
+  now start hidden.
+
+**Checked** (dev build, browser pane)
+- Type-check and build pass. Frames of the opening (crystal and dialogue, the burst)
+  at desktop and phone width, and of the hero, club and nights sections in the theme.
+- Behavior: a key press switches the theme at once and the cover is gone in about
+  0.7 s, with no class left and no scroll change. Under reduced motion there is no
+  opening and no eggs. Every egg plays, is hidden from screen readers, ignores the
+  pointer and removes itself, and no card keeps an egg class. No console errors.
+- Not checked this time: the opening's natural end in real time and the egg cadence.
+  Headless Chrome would not open its debugging port on this machine any more, and the
+  browser pane was hidden, so animations only moved when frames were taken. The
+  opening ends on the same flash-driven code as Edge of Eternities, whose timing was
+  measured, and the eggs use the shared 20 s timer.
+
+**Next**
+- On approval: push, check the live build. Then Tarkir: Dragonstorm, or stop adding
+  themes for the course.
+- The course: edit the portfolio card into your own words, post it, and submit the
+  portfolio link on Canvas by Sunday, December 13, 11:59 PM.
+
 ## Edge of Eternities: deep space, a black hole and a scanner HUD
 
 The next set theme in the list. Approved and pushed.
