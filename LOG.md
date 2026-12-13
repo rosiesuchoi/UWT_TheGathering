@@ -6,7 +6,7 @@ decided, what is next.
 ## Tarkir: Dragonstorm: storm-steppe look, a dragon out of the storm, storm eggs
 
 The next set theme in the list. Final Fantasy was pushed and checked on the live
-site first. Built and checked; waiting for approval before it is pushed.
+site first. Approved and pushed.
 
 **Decided**
 - Tarkir: Dragonstorm is a Magic-only set, but nothing from it is used: no set
@@ -49,7 +49,7 @@ site first. Built and checked; waiting for approval before it is pushed.
   was hidden). The opening ends on the same flash-driven code as the others.
 
 **Next**
-- On approval: push, check the live build. Then Aetherdrift, the second to last.
+- Aetherdrift, the second to last.
 
 ## Final Fantasy: menu windows, a crystal opening and RPG eggs; the portfolio card draft
 

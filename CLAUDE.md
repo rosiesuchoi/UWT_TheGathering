@@ -1066,7 +1066,7 @@ session.
    - Marvel's Spider-Man - pushed.
    - Edge of Eternities - pushed.
    - Final Fantasy - pushed.
-   - Tarkir: Dragonstorm - built, waiting for approval.
+   - Tarkir: Dragonstorm - pushed.
    - Still to do, in order: Aetherdrift, Innistrad Remastered.
    - Shared by all: Easter eggs every 20 seconds - pushed.
 12. Officer cards wear popular commanders from the picked set, crossover sets
