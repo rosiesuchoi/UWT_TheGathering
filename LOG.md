@@ -5,7 +5,7 @@ decided, what is next.
 
 ## Final update, part 3: a shared binder (Supabase guest list)
 
-Built and tested against a pretend Supabase, waiting for approval. It stays off until
+Built and tested against a pretend Supabase. Approved and pushed. It stays off until
 the owner creates the Supabase project and puts its address and publishable key in
 club.json.
 
