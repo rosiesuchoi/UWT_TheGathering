@@ -3,6 +3,52 @@
 Newest entry first. One entry per working session: what was done, what was
 decided, what is next.
 
+## Innistrad Remastered: a gothic look, a moonrise opening, gothic eggs
+
+The last set theme. Aetherdrift was pushed and checked on the live site first. Built
+and checked; waiting for approval before it is pushed. With it, all fourteen sets in
+the picker have an opening and Easter eggs.
+
+**Decided**
+- Innistrad Remastered is a Magic-only set of gothic horror, but nothing from it is
+  used: no set symbol, card art, logo or typeface, and no named characters, places or
+  factions. The wolf, bats, manor, ghost and candles are our own generic drawings.
+
+**Done**
+- The look: faint window tracery on every section, a row of iron fence spikes along
+  each section's bottom over a dark night, an ornamental rule under headings, arched
+  labels and buttons, cards that glow in the moonlight.
+- The opening (about 4.2 s): a full moon rises over a hill with an old manor, fog
+  drifts in, our wolf howls in front of the moon, bats burst out of the bell tower at
+  us, and the moon's light fills the screen as the page changes. A press or any key
+  skips it.
+- Eggs every 20 s: a flock of bats, a moonrise with the howling wolf, a floating sheet
+  ghost, candles that blow out into smoke, a bank of fog, a card that transforms (flips
+  over and back), joke plaques. Hidden: the Konami code makes night fall; the club mark
+  three times says "the candles are lit" (the first night, from club.json).
+
+**Fixed while checking**
+- The first wolf read as a cat; it now has a long snout, a ruff and a bushy tail, and
+  lifts its head higher to howl.
+- On a phone the wolf vanished against the manor's dark roofs; portrait screens now put
+  it on a rock spire against the moon.
+- The candles sat on top of the turn tracker in the corner; they rise further in now.
+  The ghost is a little bigger and the fog a little darker, so both show on light pages.
+
+**Checked** (dev build, browser pane)
+- Type-check and build pass. Frames of the opening (moonrise, the howl, the bats, the
+  moon swelling) at desktop and phone width, of the hero, club, nights and members
+  sections, and of every egg.
+- Behavior: a press switches the theme at once and the cover is gone in about 0.7 s,
+  with no class left and no scroll change. Under reduced motion there is no opening and
+  no eggs. Every egg plays, is hidden from screen readers, ignores the pointer and
+  removes itself; no card keeps the flip class. No console errors.
+- Not checked, as before: the opening's natural end in real time and the egg cadence
+  (headless Chrome still will not open its debugging port).
+
+**Next**
+- On approval: push, check the live build. That finishes the set extras.
+
 ## Aetherdrift: a race-track look, a lights-out opening, racing eggs
 
 The second to last set theme. Tarkir: Dragonstorm was pushed and checked on the

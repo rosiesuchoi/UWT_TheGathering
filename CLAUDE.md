@@ -222,6 +222,11 @@ obvious placeholders and list them under "Content still owed" below.
   checkered flag, skid marks, and our own hover racer (a low wedge with a canopy and
   two thrusters) with no number, name or logo. No set symbol, card art, logo or
   typeface, and no named racers, teams, places or characters from the set.
+  Innistrad Remastered is a Magic-only (in-universe) set of gothic horror. Its theme
+  is generic gothic imagery and our own drawings: a full moon, fog, bats, an old manor
+  with a bell tower, candles, a sheet ghost, window tracery, an iron fence and our own
+  wolf. No set symbol, card art, logo or typeface, and no named characters, places or
+  factions from the set.
 - Stack: Vite + TypeScript, three.js, GSAP ScrollTrigger, Lenis. No UI framework.
 - Architecture rules learned in discovery: one persistent WebGL canvas behind
   the page; Lenis driven from gsap.ticker so scroll, ScrollTrigger and three.js
@@ -552,12 +557,12 @@ Bright and collectible. The card is the interface.
     picks it, not for a returning visitor's saved pick) and Easter eggs, in
     src/ui/extras/<code>.ts, registered in `extras` in src/ui/themes.ts and
     loaded (with its own CSS) only with that theme. The module's default export
-    is `{ intro?, startEggs? }` (type Extras in themes.ts). Thirteen sets have extras
+    is `{ intro?, startEggs? }` (type Extras in themes.ts). Fourteen sets have extras
     so far: Star Trek (src/ui/extras/trk.ts, src/styles/trek.css), Reality Fracture,
     The Hobbit, Marvel Super Heroes, Teenage Mutant Ninja Turtles, Secrets of
     Strixhaven, Lorwyn Eclipsed, Avatar: The Last Airbender, Marvel's
-    Spider-Man, Edge of Eternities, Final Fantasy, Tarkir: Dragonstorm and
-    Aetherdrift (below).
+    Spider-Man, Edge of Eternities, Final Fantasy, Tarkir: Dragonstorm, Aetherdrift
+    and Innistrad Remastered (below).
   - Star Trek opening: a cover with stars; our starship glides in, hangs,
     jumps to warp (stars stretch into streaks); a white-blue flash; the page
     changes colors under the flash; a ring pops out and the cover fades. About
@@ -913,6 +918,33 @@ Bright and collectible. The card is the interface.
     {time}, at {venue}." (as text).
   - Test: `?set=dft&intro`, `?set=dft&egg=racer` (or flag, lights, boost, skid,
     caption, finish, grid); in dev, `window.__dftEgg('boost')`.
+  - Innistrad Remastered (src/ui/extras/inr.ts, src/styles/inr.css; lazy chunk with
+    the theme, about 7.6 kB script + 11.5 kB CSS, 6.5 kB gzip). The look, scoped to
+    `html[data-set="inr"]` and to the nav, page, footer and corner chips: every
+    section carries faint gothic window tracery (`--tracery`, light on dark sections)
+    and ends in a row of iron fence spikes (a CSS mask on the ::before only, over a
+    dark night on <html>); headings get an ornamental rule with a diamond, labels are
+    arched plaques, buttons are arched and candle-lit, and cards glow in the
+    moonlight. The table section's own dark background is given back.
+  - The drawings are SVG constants in inr.ts: BAT (wings flap), MANOR (a hill and our
+    old manor with a bell tower and one lit window), WOLF (sitting on a crag; its head
+    lifts to howl), GHOST and CANDLE.
+  - The opening (about 4.2 s, then the fade): a starry night over the hill and manor;
+    a full moon rises behind thin clouds and fog drifts in; our wolf in front of the
+    moon lifts its head and howls; a swarm of bats (seeded, so every run is the same)
+    bursts out of the bell tower and flies at us; the moon swells until its light fills
+    the screen and the theme changes under it. Portrait screens put the wolf on a rock
+    spire to the right, because the manor fills the middle. Driven by the flash's
+    animationend with an 8 s safety skip; a press or any key skips it.
+  - Eggs (every 20 s, see Egg timing): a flock of bats; a moon rising at an edge with
+    the wolf howling; a sheet ghost floating up; three candles that rise, flicker and
+    blow out into smoke; a bank of fog; a card on screen transforms (flips over under a
+    pale glow and back; bats instead if no card shows); a gothic plaque with a Magic
+    joke. Hidden: the Konami code makes night fall (the page darkens under a moon, and
+    bats); the club mark three times shows "The candles are lit: {first night's day}s,
+    {time}, at {venue}." (as text).
+  - Test: `?set=inr&intro`, `?set=inr&egg=bats` (or moon, ghost, candles, fog, flip,
+    caption, night, candlelit); in dev, `window.__inrEgg('flip')`.
   - Returning visitors with a saved theme see the club colors for a moment
     before the theme loads (it loads after the page).
 - design/ - concept board, approved mockup, logo sources. Reference only.
@@ -1032,8 +1064,9 @@ Bright and collectible. The card is the interface.
   scan, astro, caption, shower, launch), for Final Fantasy `?set=fin&egg=damage`
   (or levelup, airship, crystals, chest, caption, victory, save), for Tarkir:
   Dragonstorm `?set=tdm&egg=shadow` (or strike, gust, storm, banners, dragon,
-  caption, dragonstorm, gather), and for Aetherdrift `?set=dft&egg=racer` (or flag,
-  lights, boost, skid, caption, finish, grid).
+  caption, dragonstorm, gather), for Aetherdrift `?set=dft&egg=racer` (or flag,
+  lights, boost, skid, caption, finish, grid), and for Innistrad Remastered
+  `?set=inr&egg=bats` (or moon, ghost, candles, fog, flip, caption, night, candlelit).
 - Card links and buttons take their accessible name from their visible
   text. Extra words for screen readers go in the `label` option, which adds
   hidden text; do not use aria-label on cards.
@@ -1103,7 +1136,8 @@ session.
    - Final Fantasy - pushed.
    - Tarkir: Dragonstorm - pushed.
    - Aetherdrift - pushed.
-   - Still to do: Innistrad Remastered.
+   - Innistrad Remastered - built, waiting for approval. With it, every set in the
+     picker has its extras.
    - Shared by all: Easter eggs every 20 seconds - pushed.
 12. Officer cards wear popular commanders from the picked set, crossover sets
    included (club decision) - approved and pushed.
