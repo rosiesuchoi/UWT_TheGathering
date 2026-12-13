@@ -5,9 +5,8 @@ decided, what is next.
 
 ## Innistrad Remastered: a gothic look, a moonrise opening, gothic eggs
 
-The last set theme. Aetherdrift was pushed and checked on the live site first. Built
-and checked; waiting for approval before it is pushed. With it, all fourteen sets in
-the picker have an opening and Easter eggs.
+The last set theme. Aetherdrift was pushed and checked on the live site first. Approved
+and pushed. With it, all fourteen sets in the picker have an opening and Easter eggs.
 
 **Decided**
 - Innistrad Remastered is a Magic-only set of gothic horror, but nothing from it is
@@ -47,7 +46,8 @@ the picker have an opening and Easter eggs.
   (headless Chrome still will not open its debugging port).
 
 **Next**
-- On approval: push, check the live build. That finishes the set extras.
+- The set extras are finished. Left for the course: the portfolio card in the
+  owner's own words and the Canvas submission.
 
 ## Aetherdrift: a race-track look, a lights-out opening, racing eggs
 

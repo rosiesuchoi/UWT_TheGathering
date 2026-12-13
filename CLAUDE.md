@@ -1136,8 +1136,7 @@ session.
    - Final Fantasy - pushed.
    - Tarkir: Dragonstorm - pushed.
    - Aetherdrift - pushed.
-   - Innistrad Remastered - built, waiting for approval. With it, every set in the
-     picker has its extras.
+   - Innistrad Remastered - pushed. With it, every set in the picker has its extras.
    - Shared by all: Easter eggs every 20 seconds - pushed.
 12. Officer cards wear popular commanders from the picked set, crossover sets
    included (club decision) - approved and pushed.
