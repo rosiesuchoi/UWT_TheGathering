@@ -2,7 +2,24 @@
 // seventh is the visitor's. They are built from club.json and events.json, so
 // editing those files changes the cards everywhere they appear.
 import type { CardData } from '../ui/card';
-import { cardTexts, club, events } from './index';
+import { photoPreviews } from '../ui/edits';
+import { cardTexts, club, events, type CardGlyph, type CardLook, type CardTone } from './index';
+
+/** Where a card's picture is shown from: the temporary preview while an officer has not saved it yet. */
+export function cardImageSrc(name: string): string {
+  return photoPreviews.get(name) ?? `${import.meta.env.BASE_URL}cards/${name}`;
+}
+
+/** A card's look from the card editor, falling back to its usual one. */
+function look(l: CardLook & { tone?: CardTone; glyph?: CardGlyph }, usual: { tone: CardTone; glyph: CardGlyph; rare?: boolean; foil?: boolean }): Pick<CardData, 'tone' | 'glyph' | 'rare' | 'foil' | 'image' | 'imageAlt'> {
+  return {
+    tone: l.tone ?? usual.tone,
+    glyph: l.glyph ?? usual.glyph,
+    rare: l.rare ?? usual.rare ?? false,
+    foil: l.foil ?? usual.foil ?? false,
+    ...(l.image ? { image: cardImageSrc(l.image), imageAlt: l.imageAlt ?? '' } : {}),
+  };
+}
 
 export interface SiteCard extends CardData {
   /** Slot on the table this card is dealt to. See index.html, [data-card]. */
@@ -20,9 +37,12 @@ function build(): SiteCard[] {
     {
       slot: 'club',
       href: '#club',
-      ...cardTexts.club,
-      tone: 'gold',
-      glyph: 'mark',
+      label: cardTexts.club.label,
+      name: cardTexts.club.name,
+      type: cardTexts.club.type,
+      text: cardTexts.club.text,
+      flavor: cardTexts.club.flavor,
+      ...look(cardTexts.club, { tone: 'gold', glyph: 'mark' }),
     },
     ...club.nights.map((n, i) => ({
       slot: `night-${i}`,
@@ -32,15 +52,17 @@ function build(): SiteCard[] {
       type: `Land — ${n.venueShort}`,
       text: `${n.day}s, ${n.time}.`,
       flavor: n.flavor,
-      tone: n.tone,
-      glyph: n.glyph,
+      ...look(n, { tone: n.tone, glyph: n.glyph }),
     })),
     {
       slot: 'members',
       href: '#members',
-      ...cardTexts.members,
-      tone: 'grove',
-      glyph: 'people',
+      label: cardTexts.members.label,
+      name: cardTexts.members.name,
+      type: cardTexts.members.type,
+      text: cardTexts.members.text,
+      flavor: cardTexts.members.flavor,
+      ...look(cardTexts.members, { tone: 'grove', glyph: 'people' }),
     },
     ...events.map((e, i) => ({
       slot: `event-${i}`,
@@ -50,10 +72,7 @@ function build(): SiteCard[] {
       type: `${e.cardType?.trim() || 'Event'} — ${e.cadenceShort}`,
       text: e.cardText,
       flavor: e.flavor,
-      tone: e.tone,
-      glyph: e.glyph,
-      rare: e.rare,
-      foil: e.rare,
+      ...look(e, { tone: e.tone, glyph: e.glyph, rare: e.rare, foil: e.rare }),
     })),
   ];
   const numberedCards: SiteCard[] = cards.map((c, i) => ({ ...c, number: numbered(i + 1) }));
@@ -68,9 +87,7 @@ function build(): SiteCard[] {
     text: cardTexts.you.text,
     flavor: cardTexts.you.flavor,
     number: '100/100',
-    tone: 'foil',
-    glyph: 'plus',
-    foil: true,
+    ...look(cardTexts.you, { tone: 'foil', glyph: 'plus', foil: true }),
   });
   return numberedCards;
 }

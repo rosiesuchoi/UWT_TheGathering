@@ -12,7 +12,25 @@ export type CardColor = 'chalk' | 'tide' | 'dusk' | 'ember' | 'grove';
 /** Pictures available for a card's art box. See src/ui/glyphs.ts. */
 export type CardGlyph = 'mark' | 'cup' | 'd20' | 'people' | 'person' | 'ticket' | 'deck' | 'plus' | 'play';
 
-export interface Night {
+/** The five accent colors, plus gold (club) and foil (the visitor's card). */
+export type CardTone = CardColor | 'gold' | 'foil';
+
+/**
+ * How a table card looks, as set in the officer panel's card editor. Anything
+ * missing keeps the card's usual look (see src/content/cards.ts).
+ */
+export interface CardLook {
+  /** A picture for the art box, as a file name in public/cards/. Replaces the drawing. */
+  image?: string | null;
+  /** What the picture shows, for screen readers. Needed when there is a picture. */
+  imageAlt?: string;
+  /** Gold frame. */
+  rare?: boolean;
+  /** Holographic layer that follows the pointer. */
+  foil?: boolean;
+}
+
+export interface Night extends CardLook {
   id: string;
   day: string;
   time: string;
@@ -70,7 +88,7 @@ export interface Video {
   consent: boolean;
 }
 
-export interface ClubEvent {
+export interface ClubEvent extends CardLook {
   id: string;
   title: string;
   /** Short name for the card's name bar. */
@@ -89,7 +107,7 @@ export interface ClubEvent {
   owed: string[];
   tone: CardColor;
   glyph: CardGlyph;
-  /** Gold frame. */
+  /** Gold frame. Also the foil layer, unless `foil` says otherwise. */
   rare: boolean;
   /**
    * Something the event gives away. Shown as a box the visitor can turn
@@ -141,8 +159,12 @@ export interface Member {
   art?: ArtRecord | null;
 }
 
-/** The words on one of the table's cards. */
-export interface CardWords {
+/** The words on one of the table's cards, and its look. */
+export interface CardWords extends CardLook {
+  /** Card color. Missing keeps the card's usual one. */
+  tone?: CardTone;
+  /** The drawing in the art box when there is no picture. */
+  glyph?: CardGlyph;
   /** Handwritten label under the card on the table. */
   label: string;
   name: string;
@@ -156,7 +178,7 @@ export interface CardWords {
 export interface CardTexts {
   club: CardWords;
   members: CardWords;
-  you: { type: string; text: string; flavor?: string };
+  you: { type: string; text: string; flavor?: string; tone?: CardTone; glyph?: CardGlyph } & CardLook;
 }
 
 export const club = clubData as Club;

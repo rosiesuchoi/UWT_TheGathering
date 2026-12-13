@@ -1,9 +1,8 @@
 // Builds a card element. Styles are in src/styles/card.css.
-import type { CardColor } from '../content';
+import type { CardTone } from '../content';
 import { GLYPHS, type GlyphName } from './glyphs';
 
-/** The five accent colors, plus gold (club) and foil (the visitor's card). */
-export type CardTone = CardColor | 'gold' | 'foil';
+export type { CardTone };
 
 export interface CardData {
   name: string;

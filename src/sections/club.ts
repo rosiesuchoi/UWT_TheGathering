@@ -7,6 +7,16 @@ import { createCard } from '../ui/card';
 import { onEnter } from '../ui/motion';
 import { attachTilt } from '../ui/tilt';
 
+/** Redraw the club's card after the officer panel's card editor changes it. */
+export function refreshClubCard(): void {
+  const mount = document.getElementById('clubCard');
+  const data = siteCard('club');
+  if (!mount || !data) return;
+  const card = createCard(data);
+  attachTilt(card);
+  mount.replaceChildren(card);
+}
+
 export function initClub(): void {
   const section = document.getElementById('club');
   if (!section) return;

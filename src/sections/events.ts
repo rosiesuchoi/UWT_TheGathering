@@ -53,6 +53,23 @@ export function initEvents(): void {
 }
 
 /**
+ * Rebuild the prize boxes after the officer panel changes a prize (its photos,
+ * proportions, name or colors). Each box starts again from its resting pose.
+ */
+export function refreshPrizes(): void {
+  const list = document.getElementById('eventList');
+  if (!list) return;
+  events.forEach((event, i) => {
+    const entry = list.children[i];
+    if (!entry) return;
+    entry.querySelector(':scope > .prize')?.remove();
+    const prize = createPrizeBox(event);
+    entry.classList.toggle('has-prize', Boolean(prize));
+    if (prize) entry.append(prize);
+  });
+}
+
+/**
  * Redraw the words after the admin panel edits events.json: the pile's cards
  * and each entry's label, title and paragraph. The prize boxes are left alone,
  * so they keep their place and do not reload their photos.

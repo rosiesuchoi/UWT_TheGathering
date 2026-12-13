@@ -3,6 +3,47 @@
 Newest entry first. One entry per working session: what was done, what was
 decided, what is next.
 
+## Final update, part 1: a card editor and prize box editing
+
+The first of four features asked for after the set themes: officers can now change
+the parts of the site that were still fixed. Built and checked against a pretend
+GitHub, waiting for approval.
+
+**Decided**
+- The cards get their own "Card editor" button in the officer bar, separate from
+  "Edit details", because the request asked for a separate editor. The old Cards tab
+  (words only) moved into it.
+- Night and event cards keep to the five colors (no gold or foil), because the Nights
+  section and the event entries are tinted with the same color.
+- Replacing a prize box photo starts a new photo folder and copies the other five
+  sides into it, so the live box never shows half old and half new photos.
+- Card pictures need a description before saving, like the alt text on member art.
+
+**Done**
+- Card editor: for each of the seven table cards, a small live copy and its color,
+  drawing, picture (uploaded, shrunk in the browser, saved to public/cards/), gold
+  frame and foil; the club, members and visitor cards' words are there too.
+- Prize box editing in the Events tab: give or take away a prize, its name, kind,
+  colors, height and depth, photos or the drawing, and each of the six sides with a
+  note on how the top and bottom must face. The box on the page updates as you go.
+- One save still makes one commit: the JSON and every new picture together.
+- Fixed while testing: three quick presses of "Officer sign-in" opened three editing
+  bars; switching a prize's photos off and on counted as a change; a replaced prize
+  box kept its animation clock running.
+
+**Checked**
+- Against a pretend GitHub (all calls answered in the page, a made-up test token): a
+  card color, drawing, frame and picture change plus a new box front saved as one
+  commit with events.json, cards.json, the card picture and the six sides in a new
+  folder; saving was blocked until the picture had a description, and for a new box
+  until all six sides were picked.
+- Desktop and phone (375 px) drawer layout; type-check and build; no console errors.
+- Not tested: a real save to GitHub, and a real phone photo of a box side.
+
+**Next**
+- Part 2, a favorite commander on the join form. The shared binder waits for the club
+  to choose how names are stored.
+
 ## Innistrad Remastered: a gothic look, a moonrise opening, gothic eggs
 
 The last set theme. Aetherdrift was pushed and checked on the live site first. Approved

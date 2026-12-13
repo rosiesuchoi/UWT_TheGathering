@@ -12,6 +12,7 @@
 // on each side, --sheen on the box, --sw on the shadow.
 import type { ClubEvent } from '../content';
 import { gsap, reducedMotion } from '../core/scroll';
+import { photoPreviews } from './edits';
 
 type Vec = [number, number, number];
 
@@ -136,7 +137,9 @@ export function createPrizeBox(event: ClubEvent): HTMLElement | null {
     img.alt = '';
     img.decoding = 'async';
     img.draggable = false;
-    img.dataset.src = `${import.meta.env.BASE_URL}prizes/${prize.photos}/${name}.webp`;
+    // A side an officer has just picked shows from its temporary address until it is saved.
+    const key = `${prize.photos}/${name}.webp`;
+    img.dataset.src = photoPreviews.get(key) ?? `${import.meta.env.BASE_URL}prizes/${key}`;
     photoSides.push(img);
     const face = side(name, img);
     face.classList.add('pz-photo');
@@ -236,7 +239,14 @@ export function createPrizeBox(event: ClubEvent): HTMLElement | null {
 
   const section = (): Element | null => root.closest('section');
   let last = performance.now();
-  gsap.ticker.add(() => {
+  let placed = false;
+  const tick = (): void => {
+    // A box the officer panel replaced is gone from the page: stop its clock.
+    if (!root.isConnected) {
+      if (placed) gsap.ticker.remove(tick);
+      return;
+    }
+    placed = true;
     const now = performance.now();
     const dt = Math.min(64, now - last);
     last = now;
@@ -255,7 +265,8 @@ export function createPrizeBox(event: ClubEvent): HTMLElement | null {
       }
     }
     if (dirty) draw();
-  });
+  };
+  gsap.ticker.add(tick);
 
   scene.addEventListener('pointerdown', (e) => {
     if (e.pointerType === 'mouse' && e.button !== 0) return;

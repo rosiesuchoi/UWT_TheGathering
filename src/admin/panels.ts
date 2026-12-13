@@ -2,11 +2,13 @@
 // the words on the table's cards. They change the same objects the site reads
 // (club, members, events, cardTexts), in place, and call onChange so the page
 // shows the result straight away.
-import { cardTexts, club, events, members, videos, type CardColor, type CardWords, type Member, type Video } from '../content';
+import { cardTexts, club, events, members, videos, type CardColor, type CardLook, type CardWords, type ClubEvent, type Member, type Video } from '../content';
 import { CHANNEL_ID, VIDEO_ID, parseChannelId, parseVideoId, watchLink } from '../content/youtube';
 import { button, check, el, field, select } from './dom';
 import { artName, memberArt, nextStandIn, randomStandIn, takenBy } from '../content/art';
-import { addPhoto, photoSrc } from './photos';
+import { PRIZE_DIR, addBlob, addPhoto, addPrizeSide, isPending, photoSrc, randomId, slug } from './photos';
+import { photoPreviews } from '../ui/edits';
+import { refreshPrizes } from '../sections/events';
 
 const COLORS: Array<{ id: CardColor; label: string; css: string }> = [
   { id: 'chalk', label: 'White', css: 'var(--chalk)' },
@@ -40,6 +42,20 @@ export function validateContent(): string | null {
     if (!e.title.trim() || !e.cardName.trim() || !e.cadence.trim() || !e.cadenceShort.trim() || !e.text.trim() || !e.cardText.trim()) {
       return `The event "${which}" has an empty field. Everything except the date and the owed list needs words.`;
     }
+  }
+  const looks: Array<[string, CardLook]> = [
+    ['club card', cardTexts.club],
+    ['members card', cardTexts.members],
+    ["visitor's card", cardTexts.you],
+    ...club.nights.map((n): [string, CardLook] => [`${n.day} card`, n]),
+    ...events.map((e): [string, CardLook] => [`${e.cardName} card`, e]),
+  ];
+  for (const [which, l] of looks) {
+    if (l.image && !l.imageAlt?.trim()) return `The ${which} has a picture. Say in a few words what it shows (Card editor).`;
+  }
+  for (const e of events) {
+    const problem = prizeProblem(e);
+    if (problem) return problem;
   }
   for (const [name, c] of Object.entries({ club: cardTexts.club, members: cardTexts.members })) {
     if (!c.label.trim() || !c.name.trim() || !c.type.trim() || !c.text.trim()) return `The ${name} card has an empty field.`;
@@ -419,7 +435,228 @@ export function clubPanel(onChange: () => void): HTMLElement {
   return root;
 }
 
-/** Events: the two cards and their entries. Prize photos and colors are still changed in the repository. */
+/** Events: the two cards, their entries and their prize boxes. */
+// ---- The prize box ---------------------------------------------------------
+
+const SIDES: Array<[side: string, label: string, hint?: string]> = [
+  ['front', 'Front'],
+  ['back', 'Back'],
+  ['left', 'Left side'],
+  ['right', 'Right side'],
+  ['top', 'Top', 'The back edge of the box at the top of the picture.'],
+  ['bottom', 'Bottom', 'The front edge of the box at the top of the picture.'],
+];
+
+/** Photo folders started in this page and not saved yet: every side must be picked before saving. */
+const freshFolders = new Set<string>();
+
+const sideKey = (folder: string, side: string): string => `${folder}/${side}.webp`;
+const sideSrc = (folder: string, side: string): string =>
+  photoPreviews.get(sideKey(folder, side)) ?? `${import.meta.env.BASE_URL}prizes/${sideKey(folder, side)}`;
+
+function prizeProblem(e: ClubEvent): string | null {
+  const p = e.prize;
+  if (!p) return null;
+  const which = e.title.trim() || e.id;
+  if (!p.name.trim() || !p.kind.trim()) return `The prize of "${which}" needs a name and a kind (Edit details, Events).`;
+  const [, h, d] = p.size ?? [1, 1.4, 0.44];
+  if (!(h >= 0.1 && h <= 3 && d >= 0.05 && d <= 3)) return `The prize box of "${which}" has a height or depth out of range.`;
+  if (p.photos && freshFolders.has(p.photos)) {
+    const missing = SIDES.filter(([side]) => !isPending(sideKey(p.photos!, side))).map(([, label]) => label.toLowerCase());
+    if (missing.length > 0) return `The prize box of "${which}" still needs photos of its ${missing.join(', ')}.`;
+  }
+  return null;
+}
+
+/** Start a fresh photo folder from the box's current photos, so the saved box is untouched until the commit. */
+async function freshFolderFrom(old: string, except: string, name: string): Promise<string> {
+  const folder = `${slug(name || 'prize')}-${randomId()}`;
+  await Promise.all(
+    SIDES.filter(([side]) => side !== except).map(async ([side]) => {
+      const res = await fetch(sideSrc(old, side));
+      if (!res.ok) throw new Error('The current photos could not be read. Reload the page and try again.');
+      addBlob(sideKey(folder, side), `${PRIZE_DIR}${sideKey(folder, side)}`, await res.blob());
+    }),
+  );
+  freshFolders.add(folder);
+  return folder;
+}
+
+type Prize = NonNullable<ClubEvent['prize']>;
+
+/** The prize's fields in the order events.json keeps them, so switching something off and on again is no change. */
+function ordered(p: Prize): Prize {
+  const out: Prize = { name: p.name, kind: p.kind, colors: p.colors };
+  if (p.photos) out.photos = p.photos;
+  if (p.size) out.size = p.size;
+  return out;
+}
+
+/** Edit an event's prize box: its words, colors, proportions and the six side photos. */
+function prizeControls(e: ClubEvent, onChange: () => void): HTMLElement {
+  const box = el('div', 'adm-prize');
+  const body = el('div', 'adm-prize-body');
+  let kept = e.prize;
+  let keptFolder = e.prize?.photos;
+  let timer = 0;
+  // The box on the page is rebuilt once typing pauses, so it does not flicker with each key.
+  const redraw = (): void => {
+    onChange();
+    window.clearTimeout(timer);
+    timer = window.setTimeout(refreshPrizes, 300);
+  };
+
+  const paint = (): void => {
+    body.replaceChildren();
+    const p = e.prize;
+    if (!p) return;
+    const colors = el('div', 'adm-colors');
+    colors.setAttribute('role', 'group');
+    colors.setAttribute('aria-label', 'Colors of the prize');
+    COLORS.forEach((c) =>
+      colors.append(
+        check(c.label, p.colors.includes(c.id), (on) => {
+          const set = new Set(p.colors);
+          if (on) set.add(c.id);
+          else set.delete(c.id);
+          p.colors = COLORS.map((x) => x.id).filter((id) => set.has(id));
+          redraw();
+        }, c.css),
+      ),
+    );
+    const [, h0, d0] = p.size ?? [1, 1.4, 0.44];
+    const share = (label: string, value: number, hint: string, apply: (n: number) => void): HTMLElement =>
+      field(label, {
+        value: String(value),
+        type: 'number',
+        max: 5,
+        hint,
+        onInput: (v) => {
+          const n = Number(v);
+          if (!Number.isFinite(n)) return;
+          apply(n);
+          redraw();
+        },
+      });
+    body.append(
+      field('Prize name', { value: p.name, max: 40, onInput: (v) => ((p.name = v), redraw()) }),
+      field('What kind of prize', { value: p.kind, max: 40, hint: 'For example "Commander deck".', onInput: (v) => ((p.kind = v), redraw()) }),
+      el('p', 'adm-sub', 'Its colors'),
+      colors,
+      share('Height, as a share of the width', h0, 'The front is 1 wide. A box as tall as it is wide is 1; the Mutant Menace box is 0.78.', (n) => {
+        const [, , d] = p.size ?? [1, 1.4, 0.44];
+        p.size = [1, n, d];
+      }),
+      share('Depth, as a share of the width', d0, 'How thick the box is. The Mutant Menace box is 0.24.', (n) => {
+        const [, hh] = p.size ?? [1, 1.4, 0.44];
+        p.size = [1, hh, n];
+      }),
+      check('Show photos of the real box (otherwise our drawing)', Boolean(p.photos), (on) => {
+        if (on) {
+          if (keptFolder) p.photos = keptFolder;
+          else {
+            const folder = `${slug(p.name || 'prize')}-${randomId()}`;
+            freshFolders.add(folder);
+            p.photos = keptFolder = folder;
+          }
+        } else {
+          keptFolder = p.photos;
+          delete p.photos;
+        }
+        if (e.prize) e.prize = ordered(e.prize);
+        paint();
+        redraw();
+      }),
+    );
+    if (p.photos) body.append(sidesGrid(e, redraw, (folder) => (keptFolder = folder)));
+  };
+
+  box.append(
+    el('p', 'adm-sub', 'Prize box'),
+    check('This event gives away a boxed prize', Boolean(e.prize), (on) => {
+      if (on) e.prize = kept ?? { name: '', kind: '', colors: [] };
+      else {
+        kept = e.prize;
+        delete e.prize;
+      }
+      paint();
+      redraw();
+    }),
+    body,
+  );
+  paint();
+  return box;
+}
+
+/** The six side photos, each with a button to replace it. */
+function sidesGrid(e: ClubEvent, redraw: () => void, setFolder: (folder: string) => void): HTMLElement {
+  const wrap = el('div', 'adm-field');
+  const msg = el('p', 'adm-hint');
+  msg.setAttribute('role', 'status');
+  const grid = el('div', 'adm-sides');
+  const paintGrid = (): void => {
+    const p = e.prize;
+    if (!p?.photos) return;
+    const folder = p.photos;
+    grid.replaceChildren(
+      ...SIDES.map(([side, label, hint]) => {
+        const cell = el('div', 'adm-side');
+        const thumb = el('div', 'adm-thumb');
+        const have = !freshFolders.has(folder) || isPending(sideKey(folder, side));
+        if (have) {
+          const img = el('img');
+          img.src = sideSrc(folder, side);
+          img.alt = `${label} of the box`;
+          thumb.append(img);
+        } else {
+          thumb.append(el('span', '', 'Needed'));
+        }
+        const input = el('input');
+        input.type = 'file';
+        input.accept = 'image/*';
+        input.hidden = true;
+        input.addEventListener('change', () => {
+          const file = input.files?.[0];
+          input.value = '';
+          if (!file || !e.prize?.photos) return;
+          msg.textContent = `Preparing the ${label.toLowerCase()}…`;
+          const prize = e.prize;
+          const start = freshFolders.has(prize.photos!) ? Promise.resolve(prize.photos!) : freshFolderFrom(prize.photos!, side, prize.name);
+          start
+            .then(async (target) => {
+              await addPrizeSide(file, target, side);
+              prize.photos = target;
+              setFolder(target);
+              msg.textContent = 'Photo ready. It is uploaded when you press Save changes.';
+              paintGrid();
+              redraw();
+            })
+            .catch((err: unknown) => {
+              msg.textContent = err instanceof Error ? err.message : 'That picture could not be used.';
+            });
+        });
+        const name = el('p', 'adm-side-name', label);
+        cell.append(thumb, name);
+        if (hint) cell.append(el('p', 'adm-hint', hint));
+        cell.append(button(have ? 'Replace' : 'Add', 'adm-btn adm-small', () => input.click()), input);
+        return cell;
+      }),
+    );
+  };
+  wrap.append(
+    el('p', 'adm-sub', 'The six sides'),
+    el(
+      'p',
+      'adm-hint',
+      'One photo per side, cropped to the edges of the box and squared up, like the ones there now. Use the club’s own photos of the real prize. The box keeps its current photos on the site until you save.',
+    ),
+    grid,
+    msg,
+  );
+  paintGrid();
+  return wrap;
+}
+
 export function eventsPanel(onChange: () => void): HTMLElement {
   const root = el('div', 'adm-body');
   root.append(
@@ -474,6 +711,8 @@ export function eventsPanel(onChange: () => void): HTMLElement {
       field('Card type line, after the dash', { value: e.cadenceShort, max: 24, hint: 'For example Weekly.', onInput: set((v) => (e.cadenceShort = v)) }),
       field('Card text', { value: e.cardText, max: 80, onInput: set((v) => (e.cardText = v)) }),
       field('Card flavor text (optional)', { value: e.flavor ?? '', max: 70, hint: FLAVOR_HINT, onInput: set((v) => (e.flavor = v.trim() === '' ? undefined : v)) }),
+      el('p', 'adm-hint', 'The card’s color, picture and frame are in the Card editor.'),
+      prizeControls(e, onChange),
     );
     root.append(box);
   });
@@ -483,7 +722,7 @@ export function eventsPanel(onChange: () => void): HTMLElement {
 
 const FLAVOR_HINT = 'The italic line under the card text, like flavor text on a real card. It shows on larger cards only. Leave empty for none.';
 
-function wordsFor(legend: string, c: CardWords | { type: string; text: string; flavor?: string }, onChange: () => void): HTMLElement {
+export function wordsFor(legend: string, c: CardWords | { type: string; text: string; flavor?: string }, onChange: () => void): HTMLElement {
   const box = el('fieldset', 'adm-row');
   const set =
     (apply: (v: string) => void) =>
@@ -508,22 +747,6 @@ function wordsFor(legend: string, c: CardWords | { type: string; text: string; f
     );
   }
   return box;
-}
-
-/** The words on the cards that are not a night or an event. */
-export function cardsPanel(onChange: () => void): HTMLElement {
-  const root = el('div', 'adm-body');
-  root.append(
-    el(
-      'p',
-      'adm-note',
-      'The words on three of the table cards. The night cards come from "Club and nights", and the event cards from "Events". The card names appear on the hero and table after you save and the site republishes.',
-    ),
-    wordsFor('The club card', cardTexts.club, onChange),
-    wordsFor('The members card', cardTexts.members, onChange),
-    wordsFor("The visitor's card (100/100)", cardTexts.you, onChange),
-  );
-  return root;
 }
 
 /** What a pasted YouTube link was read as, in words. */

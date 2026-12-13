@@ -353,13 +353,38 @@ Bright and collectible. The card is the interface.
     links" tab because typing in a link would follow it); members with
     photos (members.json, public/members/); club details, the browser tab
     title and search description, and the two nights (club.json); the
-    events' words, date and owed list (events.json); and the words on the
-    club, members and visitor cards (cards.json). The legal notice in the
-    footer is deliberately not editable: the fan content rules require it.
+    events' words, date and owed list (events.json), and each event's prize
+    box (below); and, in the separate "Card editor" (src/admin/cardpanel.ts,
+    its own button in the bar), each of the seven table cards' color,
+    drawing, picture, gold frame and foil, with a small live copy of the
+    card, plus the words on the club, members and visitor cards
+    (cards.json). The legal notice in the footer is deliberately not
+    editable: the fan content rules require it.
+  - Card looks are optional fields: `tone`, `glyph` (club, members and
+    visitor cards in cards.json; nights and events already had them), and on
+    all seven `image` (a file in public/cards/), `imageAlt`, `rare`, `foil`
+    (type CardLook in content/index.ts). A missing field keeps the card's
+    usual look (src/content/cards.ts look()). Night and event cards take
+    only the five colors, because the Nights section and the event entries
+    use the same tone. A picture needs its description before saving.
+  - Prize box editing (Events tab, src/admin/panels.ts prizeControls): an
+    event can get or lose a prize; its name, kind, colors, height and depth
+    (as shares of the width), and photos or our drawing. Replacing any side
+    photo starts a NEW folder public/prizes/<name>-<random>/ and copies the
+    other five sides into it in the browser, so the live box never mixes old
+    and new photos and the old folder stays as it was (an orphan after the
+    save). A new folder must have all six sides before saving. Side photos
+    are WebP only (the box asks for .webp); a browser that cannot write WebP
+    gets a message. The box on the page is rebuilt (refreshPrizes in
+    sections/events.ts) shortly after each change; a replaced box's ticker
+    removes itself when its root leaves the page.
   - A member photo is shrunk in the browser (longest side 720 px, WebP, or
     JPEG where WebP cannot be written), named from the member's name plus
     a random suffix, and committed as a binary blob with the same save, in
-    public/members/. Replaced or removed photos stay in the repository as
+    public/members/. Card pictures (900 px, public/cards/) and prize sides
+    (1000 px, WebP only, public/prizes/<folder>/) go the same way: photos.ts
+    keeps every picked picture with its repository path, and save()
+    uploads the ones the content files still point to (picturesInUse). Replaced or removed photos stay in the repository as
     orphans; they are small. New photo files skip the conflict check.
   - The page title and meta description in index.html are replaced at build
     time from club.json (`pageTitle`, `pageDescription`) by a small plugin
@@ -383,9 +408,9 @@ Bright and collectible. The card is the interface.
     (`data-count`): the count-up animation owns them.
   - The live preview in the panels redraws the members binder (with the
     picked photo), the nights section, the footer, the club blurb, the
-    join recap, the event entries (text only; the prize boxes are left
-    alone) and the tab title. The hero card and table cards update after
-    the site republishes.
+    join recap, the event entries, the prize boxes, the club card and the
+    tab title. The hero card and table cards update after the site
+    republishes; the card editor shows a small copy of each card instead.
   - Each content file is a "doc" in admin.ts: the object is edited in
     place, compared to a snapshot of how it was built, and saved if it
     changed. To make another JSON file editable, add a doc there, a panel
@@ -393,13 +418,17 @@ Bright and collectible. The card is the interface.
   - Anyone with a token that can write to the repository can change the
     site, and also its code. Treat officer tokens like keys. Tokens should
     expire (the sign-in link asks for 90 days).
-  - Not covered: event photos and the prize box, adding or removing nights
-    or events (the table has room for exactly two of each), card colors and
-    pictures, new sections, the Commander facts' numbers, the legal notice.
+  - Not covered: adding or removing nights or events (the table has room
+    for exactly two of each), new sections, the Commander facts' numbers
+    (the count-up owns them), the 3D deck's colors, the set themes' palettes
+    and extras (code, checked for contrast), event photos (the club has none
+    yet), the legal notice (required by the fan content rules).
   - Built and tested against a pretend GitHub (every call mocked); the
     owner's first real save on 2026-11-15 then worked. The photo upload
     (blob, then tree, in the same commit) and the classic-token sign-in
-    have only been tested against the pretend GitHub.
+    have only been tested against the pretend GitHub. So have the card
+    editor and the prize box editor (a save of a card picture plus a
+    replaced box side made one commit with the JSON and seven pictures).
 - src/ui/visitor.ts - the visitor's own name for the 100/100 card. The join
   section has a form that sets it; the hero, table, join and binder cards
   all show it. It is kept in localStorage (`mtguwt:visitor`) in that
@@ -421,7 +450,8 @@ Bright and collectible. The card is the interface.
   an original drawing that says it is a drawing. The photos are fetched
   only when the box nears the screen. A box wider than tall sits under its
   entry's text.
-- Making the side photos: each side was cut out of a phone photo and
+- Making the side photos (officers can now upload them in the Events tab):
+  each side was cut out of a phone photo and
   squared up (a perspective warp from its four corners), which also removes
   the background. Orientation that the box depends on: top.webp has the
   back edge of the box at the top of the picture; bottom.webp has the front
@@ -1140,6 +1170,15 @@ session.
    - Shared by all: Easter eggs every 20 seconds - pushed.
 12. Officer cards wear popular commanders from the picked set, crossover sets
    included (club decision) - approved and pushed.
+14. Final update (asked for after the course wrap-up), one feature at a time, each
+   pushed only on approval:
+   - Card editor and prize box editing in the officer panel - built, waiting for
+     approval.
+   - A favorite commander on the join form - to do.
+   - A shared binder (visitors' names seen in every browser, officers remove
+     cards) - to do, after the club picks how names are stored. It changes the
+     Scope above: today there is no backend.
+   - A joining moment that shows the visitor counted - to do.
 13. Wrap-up for the course - to do:
    - Get the site ready for the final show and tell (Monday, December 7).
    - Fill in the Artifact 5 portfolio card: title, link

@@ -1,6 +1,6 @@
 // The officer panel: sign in with a GitHub token, edit words on the page, edit
-// members (with photos), the club, its nights, events and cards, and save
-// everything as one commit.
+// members (with photos), the club, its nights, events and their prize boxes,
+// the table cards' looks (the card editor), and save everything as one commit.
 //
 // This file is loaded only when someone presses "Officer sign-in" (see
 // main.ts), so visitors never download it. There is no server: GitHub checks
@@ -9,6 +9,7 @@
 import '../styles/admin.css';
 import { cardTexts, club, events, members, videos } from '../content';
 import { rebuildSiteCards } from '../content/cards';
+import { refreshClubCard } from '../sections/club';
 import { refreshEvents } from '../sections/events';
 import { refreshJoinRecap } from '../sections/join';
 import { refreshMembers } from '../sections/members';
@@ -18,8 +19,9 @@ import { applyClubContent } from '../ui/chrome';
 import { cleanHtml, MAX_TEXT, textDefaults, textOverrides } from '../ui/edits';
 import { button, el } from './dom';
 import { ConflictError, GitHubError, commitFiles, verifyToken, type FileChange } from './github';
-import { PHOTO_DIR, markSaved, takePending } from './photos';
-import { cardsPanel, clubPanel, eventsPanel, membersPanel, validateContent, videosPanel } from './panels';
+import { cardEditor } from './cardpanel';
+import { markSaved, takePending } from './photos';
+import { clubPanel, eventsPanel, membersPanel, validateContent, videosPanel } from './panels';
 import { wordsPanel } from './textpanel';
 
 const TOKEN_KEY = 'mtguwt:admin-token';
@@ -195,6 +197,7 @@ function changed(): void {
   refreshTimer = window.setTimeout(() => {
     applyClubContent();
     rebuildSiteCards();
+    refreshClubCard();
     refreshNights();
     refreshJoinRecap();
     refreshBlurb();
@@ -318,7 +321,6 @@ const TABS: Array<{ id: string; label: string; build: (onChange: () => void) => 
   { id: 'members', label: 'Members', build: membersPanel },
   { id: 'club', label: 'Club and nights', build: clubPanel },
   { id: 'events', label: 'Events', build: eventsPanel },
-  { id: 'cards', label: 'Cards', build: cardsPanel },
   { id: 'videos', label: 'Videos', build: videosPanel },
   { id: 'words', label: 'Buttons and links', build: wordsPanel },
 ];
@@ -380,6 +382,18 @@ function openDrawer(title: string, build: (onChange: () => void) => HTMLElement,
 
 // ---- Saving ---------------------------------------------------------------
 
+/** Every picture the content files point to now. Only those that are new get uploaded. */
+function picturesInUse(): Set<string> {
+  const names = new Set<string>();
+  members.forEach((m) => m.photo && names.add(m.photo));
+  [cardTexts.club, cardTexts.members, cardTexts.you, ...club.nights, ...events].forEach((c) => c.image && names.add(c.image));
+  for (const e of events) {
+    const folder = e.prize?.photos;
+    if (folder) ['front', 'back', 'left', 'right', 'top', 'bottom'].forEach((side) => names.add(`${folder}/${side}.webp`));
+  }
+  return names;
+}
+
 async function save(): Promise<void> {
   if (saving || !token) return;
   const d = diff();
@@ -414,17 +428,14 @@ async function save(): Promise<void> {
   update();
   say('Saving to GitHub…');
   try {
-    // Pictures picked for members go up as new files, in the same commit.
-    let photoNames: string[] = [];
-    if (d.docs.includes(membersDoc)) {
-      const photos = await takePending(new Set(members.flatMap((m) => (m.photo ? [m.photo] : []))));
-      photoNames = photos.map((p) => p.name);
-      photos.forEach((p) => files.push({ path: `${PHOTO_DIR}${p.name}`, base64: p.base64 }));
-    }
+    // Pictures picked for members, cards and prize boxes go up as new files, in the same commit.
+    const photos = await takePending(picturesInUse());
+    const photoNames = photos.map((p) => p.name);
+    photos.forEach((p) => files.push({ path: p.path, base64: p.base64 }));
     const parts: string[] = [];
     if (d.words.length > 0) parts.push(`${d.words.length} text edit${d.words.length === 1 ? '' : 's'}`);
     d.docs.forEach((x) => parts.push(x.label));
-    if (photoNames.length > 0) parts.push(`${photoNames.length} photo${photoNames.length === 1 ? '' : 's'}`);
+    if (photoNames.length > 0) parts.push(`${photoNames.length} picture${photoNames.length === 1 ? '' : 's'}`);
     const message = `Edit site content: ${parts.join(', ')}\n\nSaved from the officer panel by ${login}.`;
 
     const commit = await commitFiles(token, files, message);
@@ -489,14 +500,17 @@ function enterEditMode(): void {
   const actions = el('div', 'adm-actions');
   const detailsBtn = button('Edit details', 'adm-btn', () => openDrawer('Edit details', detailsPanel, detailsBtn));
   detailsBtn.setAttribute('aria-expanded', 'false');
-  detailsBtn.title = 'Members and photos, club details, nights, events, cards, buttons and links';
+  detailsBtn.title = 'Members and photos, club details, nights, events and prize boxes, videos, buttons and links';
+  const cardsBtn = button('Card editor', 'adm-btn', () => openDrawer('Card editor', cardEditor, cardsBtn));
+  cardsBtn.setAttribute('aria-expanded', 'false');
+  cardsBtn.title = "The seven table cards: color, picture, frame, foil and the club, members and visitor cards' words";
   const accent = button('Accent color', 'adm-btn', toggleAccent);
   // Pressing it must not take the selection away from the words.
   accent.addEventListener('mousedown', (e) => e.preventDefault());
   accent.title = 'Select words in a heading, then press this to color them (or uncolor them)';
   saveBtn = button('Save changes', 'adm-btn adm-primary', () => void save());
   discardBtn = button('Discard', 'adm-btn', discard);
-  actions.append(detailsBtn, accent, saveBtn, discardBtn, button('Sign out', 'adm-btn', signOut));
+  actions.append(detailsBtn, cardsBtn, accent, saveBtn, discardBtn, button('Sign out', 'adm-btn', signOut));
 
   statusEl = el('p', 'adm-status');
   statusEl.setAttribute('role', 'status');
@@ -638,7 +652,16 @@ function buildSignIn(): HTMLDialogElement {
 }
 
 /** Called by the footer button, and by the page after Discard. */
+/** Set while a saved token is being checked, so a second press does not open a second bar. */
+let opening: Promise<void> | null = null;
+
 export async function openAdmin(): Promise<void> {
+  if (opening) return opening;
+  opening = openOnce().finally(() => (opening = null));
+  return opening;
+}
+
+async function openOnce(): Promise<void> {
   if (active) {
     saveBtn?.focus();
     return;
