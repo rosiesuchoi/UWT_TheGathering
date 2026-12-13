@@ -6,8 +6,8 @@ decided, what is next.
 ## The guest list is set up on Supabase
 
 The owner created the Supabase project ("mtguwtclub") and signed in to it in the
-browser pane; the rest was done there with the owner's go-ahead. Waiting for approval
-to push.
+browser pane; the rest was done there with the owner's go-ahead. Approved and pushed:
+the guest list is on for the live site.
 
 **Done**
 - Ran supabase/guest-list.sql in the project's SQL Editor (typed in, read back and

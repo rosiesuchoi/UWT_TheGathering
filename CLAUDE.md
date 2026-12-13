@@ -1244,7 +1244,7 @@ session.
    - Card editor and prize box editing in the officer panel - pushed.
    - A favorite commander on the join form - pushed.
    - A shared binder (visitors' names seen in every browser, officers remove
-     cards) - pushed; switched on (Supabase set up, not pushed yet). Storage: Supabase (owner's choice,
+     cards) - pushed and switched on (Supabase set up). Storage: Supabase (owner's choice,
      2026-12-13), with officer approval before a name shows. Works once the owner
      sets up the project (supabase/README.md).
    - A joining moment that shows the visitor counted - to do.
