@@ -36,5 +36,9 @@
       "glyph": "d20",
       "flavor": "One more game before the weekend."
     }
-  ]
+  ],
+  "guestList": {
+    "url": "https://stmxmjzungvawprzbzvm.supabase.co",
+    "key": "sb_publishable_55BfE_3fAOKEhP7HlRcmQw_eBkEUySl"
+  }
 }

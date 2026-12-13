@@ -51,10 +51,11 @@ Never invent real-sounding facts about the club. Where content is missing, use
 obvious placeholders and list them under "Content still owed" below.
 
 ## Content still owed
-- The guest list's Supabase project (supabase/README.md): the owner creates it,
-  runs supabase/guest-list.sql, adds the officers, and puts the Project URL and
-  publishable key in club.json as "guestList". Until then visitors' cards stay
-  in their own browsers.
+- Guest list officers: the Supabase project exists (owner's account, project
+  "mtguwtclub", set up 2026-12-13), but no officer accounts yet. The owner adds
+  each officer under Authentication, Users (they type their own password) and
+  then on the officer list (supabase/README.md step 4). Until then nobody can
+  approve a card, so cards wait.
 - The four officers are in members.json (from the club, 2026-11-15). Still
   owed for each: favorite commander, its colors, and a photo. Their cards
   say "to be announced" until then. The rest of the member list is owed too.
@@ -494,8 +495,14 @@ Bright and collectible. The card is the interface.
     service_role or secret key in the site or the repository.
   - Only the project address in club.json (checked: https://*.supabase.co)
     and a well-formed key are ever used; requests omit cookies and referrer.
-  - Tested only against a pretend Supabase in the page that follows the same
-    rules. Not yet run against a real project. Real members are added by an officer in
+  - The real project ("mtguwtclub", the owner's Supabase account) was set up
+    2026-12-13: the SQL ran, public sign-ups are off, and club.json has its
+    address and publishable key. Checked against it with the publishable key:
+    approved cards readable, the private code and the officer list not, a card
+    sent as approved lands as waiting, visitors cannot delete, a wrong code
+    removes nothing, an outside picture address is refused, and the site's
+    add-wait-take-off flow works. Officer approve and remove have only been
+    tested against the pretend Supabase (no officer accounts yet). Real members are added by an officer in
   members.json.
 - src/ui/prizebox.ts + src/styles/prizebox.css - the prize box. An event
   in events.json with a `prize` ({ name, kind, colors }) gets a six-sided
@@ -1237,7 +1244,7 @@ session.
    - Card editor and prize box editing in the officer panel - pushed.
    - A favorite commander on the join form - pushed.
    - A shared binder (visitors' names seen in every browser, officers remove
-     cards) - pushed (off until Supabase is set up). Storage: Supabase (owner's choice,
+     cards) - pushed; switched on (Supabase set up, not pushed yet). Storage: Supabase (owner's choice,
      2026-12-13), with officer approval before a name shows. Works once the owner
      sets up the project (supabase/README.md).
    - A joining moment that shows the visitor counted - to do.

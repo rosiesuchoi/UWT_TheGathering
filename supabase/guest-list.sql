@@ -81,21 +81,21 @@ create policy "officers see themselves" on public.binder_officers
 
 -- A visitor takes their own card off, with the code their browser kept.
 create or replace function public.withdraw_card(card_id uuid, card_secret uuid) returns boolean
-language sql security definer set search_path = public as $
+language sql security definer set search_path = public as $$
   with gone as (
     delete from public.binder_cards where id = card_id and secret = card_secret returning 1
   )
   select exists (select 1 from gone);
-$;
+$$;
 
 -- A visitor asks about their own card: 'waiting', 'approved', or 'gone' (removed).
 create or replace function public.card_status(card_id uuid, card_secret uuid) returns text
-language sql stable security definer set search_path = public as $
+language sql stable security definer set search_path = public as $$
   select coalesce(
     (select case when approved then 'approved' else 'waiting' end
        from public.binder_cards where id = card_id and secret = card_secret),
     'gone');
-$;
+$$;
 
 revoke all on function public.withdraw_card(uuid, uuid) from public;
 revoke all on function public.card_status(uuid, uuid) from public;

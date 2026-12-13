@@ -3,6 +3,31 @@
 Newest entry first. One entry per working session: what was done, what was
 decided, what is next.
 
+## The guest list is set up on Supabase
+
+The owner created the Supabase project ("mtguwtclub") and signed in to it in the
+browser pane; the rest was done there with the owner's go-ahead. Waiting for approval
+to push.
+
+**Done**
+- Ran supabase/guest-list.sql in the project's SQL Editor (typed in, read back and
+  matched against the file before running). Turned off public sign-ups.
+- Put the project's address and publishable key in club.json, which switches the
+  guest list on. The secret key was not touched.
+- Fixed supabase/guest-list.sql: two functions had lost a "$" of their "$$" quotes
+  when the file was edited by script, so they would not have run. Caught by reading
+  the SQL back before running it.
+
+**Checked on the real project**
+- With the publishable key: approved cards are readable; the private codes and the
+  officer list are not; a card sent as already approved lands as waiting (the trigger
+  forces it); visitors cannot delete; a wrong code removes nothing, the right one
+  removes the card; a picture from another site is refused.
+- From the local site: a ticked card arrived as waiting, and "Take my name off"
+  removed it. The guest list is empty again.
+- Not tested: an officer approving or removing on the real project. There are no
+  officer accounts yet; the owner adds them (supabase/README.md step 4).
+
 ## Final update, part 3: a shared binder (Supabase guest list)
 
 Built and tested against a pretend Supabase. Approved and pushed. It stays off until
