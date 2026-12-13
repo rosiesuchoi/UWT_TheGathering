@@ -5,7 +5,7 @@ decided, what is next.
 
 ## Final update, part 2: a favorite commander on the join form
 
-Built and checked, waiting for approval. The owner also picked Supabase for the shared
+Built and checked. Approved and pushed. The owner also picked Supabase for the shared
 binder (part 3), with officers approving names before they show.
 
 **Decided**
