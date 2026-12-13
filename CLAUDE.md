@@ -1259,7 +1259,8 @@ session.
      cards) - pushed and switched on (Supabase set up). Storage: Supabase (owner's choice,
      2026-12-13), with officer approval before a name shows. Works once the owner
      sets up the project (supabase/README.md).
-   - A joining moment that shows the visitor counted - built, waiting for approval.
+   - A joining moment that shows the visitor counted - pushed. With it, the final
+     update is done.
 13. Wrap-up for the course - to do:
    - Get the site ready for the final show and tell (Monday, December 7).
    - Fill in the Artifact 5 portfolio card: title, link

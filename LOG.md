@@ -5,7 +5,8 @@ decided, what is next.
 
 ## Final update, part 4: the joining moment
 
-Joining should feel like it matters. Built, checked, and waiting for approval to push.
+Joining should feel like it matters. Built, checked, approved and pushed. With it,
+all four parts of the final update are live.
 
 **What it does (only while the guest list is on)**
 - The members section now says how many players are at the table: the officers plus
