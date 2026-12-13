@@ -10,6 +10,7 @@
 // are loaded only with that theme, and skipped under reduced motion.
 import themeData from '../content/set-themes.json';
 import { reducedMotion } from '../core/scroll';
+import { getAnimeScene } from './extras/animeScenes';
 import { deriveTokens, type Palette } from './themecolors';
 
 export type Motion = 'drift' | 'shimmer' | 'pulse' | 'rain';
@@ -117,14 +118,32 @@ export async function applyTheme(code: string | null, options: { intro?: boolean
   }
   if (mine !== run) return;
 
-  if (options.intro && theme.intro && !reducedMotion) {
-    const opening = theme.intro(() => {
-      if (mine === run) paint(code);
-    });
-    activeIntro = opening;
-    await opening.done;
-    if (mine !== run) return;
-    activeIntro = null;
+  if (options.intro && !reducedMotion) {
+    const animeScene = code ? getAnimeScene(code) : null;
+    let opening: { done: Promise<void>; skip(): void } | null = null;
+    if (animeScene) {
+      const { playAnimeScene } = await import('./extras/animeStage');
+      if (mine !== run) return;
+      opening = playAnimeScene(
+        animeScene,
+        () => {
+          if (mine === run) paint(code);
+        },
+        theme.intro,
+      );
+    } else if (theme.intro) {
+      opening = theme.intro(() => {
+        if (mine === run) paint(code);
+      });
+    }
+    if (opening) {
+      activeIntro = opening;
+      await opening.done;
+      if (mine !== run) return;
+      activeIntro = null;
+    } else {
+      paint(code);
+    }
   } else {
     paint(code);
   }
