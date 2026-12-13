@@ -3,6 +3,52 @@
 Newest entry first. One entry per working session: what was done, what was
 decided, what is next.
 
+## Aetherdrift: a race-track look, a lights-out opening, racing eggs
+
+The second to last set theme. Tarkir: Dragonstorm was pushed and checked on the
+live site first. Built and checked; waiting for approval before it is pushed.
+
+**Decided**
+- Aetherdrift is a Magic-only set about a race, but nothing from it is used: no set
+  symbol, card art, logo or typeface, and no named racers, teams, places or
+  characters. The racer is our own hover racer with no number, name or logo; the
+  rest is generic racing imagery (kerbs, start lights, a checkered flag).
+
+**Done**
+- The look: every section is a stretch of track, with speed streaks, a kerb along
+  the top and a banked edge that shows the asphalt underneath, leaning the other way
+  on every second section. Checkered strips under headings, race-plate labels,
+  slanted buttons, cards that glow like a thruster.
+- The opening (about 4.2 s): five start lights come on one by one and go out, "GO!",
+  our racer launches down the track as the lines rush past, speed lines burst out, a
+  checkered wipe crosses and a flash hands over to the new page. A press or any key
+  skips it.
+- Eggs every 20 s: a racer zooming across, a waving checkered flag, a start-light
+  countdown, a speed boost on a card, skid marks with dust, joke race plates.
+  Hidden: the Konami code is a photo finish; the club mark three times shows the
+  "starting grid" (the first night, from club.json).
+
+**Fixed while checking**
+- The racer barely moved before the wipe; it now launches fast and shrinks to the
+  horizon.
+- The boost's streaks were pale on pale and fell off screen when the card was at the
+  left edge; they are darker now and trail from the card's middle.
+- The skid marks were too faint; they are darker and tread-patterned.
+
+**Checked** (dev build, browser pane)
+- Type-check and build pass. Frames of the opening (lights, "GO!", the launch, speed
+  lines, the wipe) at desktop and phone width, of the hero, club, nights and members
+  sections, and of every egg.
+- Behavior: a key press switches the theme at once and the cover is gone in about
+  0.7 s, with no class left and no scroll change. Under reduced motion there is no
+  opening and no eggs. Every egg plays, is hidden from screen readers, ignores the
+  pointer and removes itself; no card keeps the boost class. No console errors.
+- Not checked, as before: the opening's natural end in real time and the egg cadence
+  (headless Chrome still will not open its debugging port).
+
+**Next**
+- On approval: push, check the live build. Then Innistrad Remastered, the last one.
+
 ## Tarkir: Dragonstorm: storm-steppe look, a dragon out of the storm, storm eggs
 
 The next set theme in the list. Final Fantasy was pushed and checked on the live

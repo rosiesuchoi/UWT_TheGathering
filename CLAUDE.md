@@ -217,6 +217,11 @@ obvious placeholders and list them under "Content still owed" below.
   our own dragon (a generic horned dragon seen from below). No set symbol, card art,
   logo or typeface, no clan names or clan marks, and no named dragons or characters
   from the set.
+  Aetherdrift is a Magic-only (in-universe) set about a race. Its theme is generic
+  racing imagery and our own drawings: asphalt, kerbs, lane lines, start lights, a
+  checkered flag, skid marks, and our own hover racer (a low wedge with a canopy and
+  two thrusters) with no number, name or logo. No set symbol, card art, logo or
+  typeface, and no named racers, teams, places or characters from the set.
 - Stack: Vite + TypeScript, three.js, GSAP ScrollTrigger, Lenis. No UI framework.
 - Architecture rules learned in discovery: one persistent WebGL canvas behind
   the page; Lenis driven from gsap.ticker so scroll, ScrollTrigger and three.js
@@ -547,11 +552,12 @@ Bright and collectible. The card is the interface.
     picks it, not for a returning visitor's saved pick) and Easter eggs, in
     src/ui/extras/<code>.ts, registered in `extras` in src/ui/themes.ts and
     loaded (with its own CSS) only with that theme. The module's default export
-    is `{ intro?, startEggs? }` (type Extras in themes.ts). Twelve sets have extras
+    is `{ intro?, startEggs? }` (type Extras in themes.ts). Thirteen sets have extras
     so far: Star Trek (src/ui/extras/trk.ts, src/styles/trek.css), Reality Fracture,
     The Hobbit, Marvel Super Heroes, Teenage Mutant Ninja Turtles, Secrets of
     Strixhaven, Lorwyn Eclipsed, Avatar: The Last Airbender, Marvel's
-    Spider-Man, Edge of Eternities, Final Fantasy and Tarkir: Dragonstorm (below).
+    Spider-Man, Edge of Eternities, Final Fantasy, Tarkir: Dragonstorm and
+    Aetherdrift (below).
   - Star Trek opening: a cover with stars; our starship glides in, hangs,
     jumps to warp (stars stretch into streaks); a white-blue flash; the page
     changes colors under the flash; a ring pops out and the cover fades. About
@@ -879,6 +885,34 @@ Bright and collectible. The card is the interface.
     {time}, at {venue}." (as text).
   - Test: `?set=tdm&intro`, `?set=tdm&egg=shadow` (or strike, gust, storm, banners,
     dragon, caption, dragonstorm, gather); in dev, `window.__tdmEgg('strike')`.
+  - Aetherdrift (src/ui/extras/dft.ts, src/styles/dft.css; lazy chunk with the theme,
+    about 6.5 kB script + 11.7 kB CSS, 6 kB gzip). The look, scoped to
+    `html[data-set="dft"]` and to the nav, page, footer and corner chips: every
+    section is a stretch of track with faint speed streaks (`--speed`, light on dark
+    sections), a kerb along its top (`--kerb`, from the theme's gold) and a banked
+    bottom edge that leans the other way on every second section (a clip-path on the
+    ::before only, over dark asphalt with a dashed lane line on <html>); headings get
+    a checkered strip, labels are slanted race plates, buttons are slanted (square
+    again on keyboard focus, so the ring shows), and cards glow like a thruster. The
+    table section's own dark background is given back.
+  - Our racer is two SVG constants in dft.ts: RACER_BACK (the opening, from behind)
+    and RACER_SIDE (the eggs); FLAG is a checkered flag whose cloth waves.
+  - The opening (about 4.2 s, then the fade): a night track with the stands' lights
+    on the horizon; five start lights come on red one by one, then all go out and
+    "GO!" flashes; our racer launches down the track (a tilted CSS plane whose kerbs
+    and lane line start rushing), speed lines burst out, a checkered wipe crosses the
+    screen and a flash hands over to the page. The lights use no fill mode, so each is
+    on only while its own animation runs. Driven by the flash's animationend with an
+    8 s safety skip; a press or any key skips it.
+  - Eggs (every 20 s, see Egg timing): our racer zooms across with a glowing trail; a
+    checkered flag rises in a corner and waves; a small start-light countdown and
+    "GO!"; a card on screen gets a speed boost (it lunges, streaks trail from it; a
+    racer instead if no card shows); skid marks and a puff of dust; a race plate with
+    a Magic joke. Hidden: the Konami code is a photo finish (three racers and a
+    banner); the club mark three times shows "Starting grid: {first night's day}s,
+    {time}, at {venue}." (as text).
+  - Test: `?set=dft&intro`, `?set=dft&egg=racer` (or flag, lights, boost, skid,
+    caption, finish, grid); in dev, `window.__dftEgg('boost')`.
   - Returning visitors with a saved theme see the club colors for a moment
     before the theme loads (it loads after the page).
 - design/ - concept board, approved mockup, logo sources. Reference only.
@@ -996,9 +1030,10 @@ Bright and collectible. The card is the interface.
   for Spider-Man `?set=spm&egg=smash` (or chase, boss, spider, corner, news, camera,
   webs, paper), for Edge of Eternities `?set=eoe&egg=comet` (or probe, planet,
   scan, astro, caption, shower, launch), for Final Fantasy `?set=fin&egg=damage`
-  (or levelup, airship, crystals, chest, caption, victory, save), and for Tarkir:
+  (or levelup, airship, crystals, chest, caption, victory, save), for Tarkir:
   Dragonstorm `?set=tdm&egg=shadow` (or strike, gust, storm, banners, dragon,
-  caption, dragonstorm, gather).
+  caption, dragonstorm, gather), and for Aetherdrift `?set=dft&egg=racer` (or flag,
+  lights, boost, skid, caption, finish, grid).
 - Card links and buttons take their accessible name from their visible
   text. Extra words for screen readers go in the `label` option, which adds
   hidden text; do not use aria-label on cards.
@@ -1067,7 +1102,8 @@ session.
    - Edge of Eternities - pushed.
    - Final Fantasy - pushed.
    - Tarkir: Dragonstorm - pushed.
-   - Still to do, in order: Aetherdrift, Innistrad Remastered.
+   - Aetherdrift - built, waiting for approval.
+   - Still to do: Innistrad Remastered.
    - Shared by all: Easter eggs every 20 seconds - pushed.
 12. Officer cards wear popular commanders from the picked set, crossover sets
    included (club decision) - approved and pushed.
