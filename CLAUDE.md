@@ -1102,7 +1102,7 @@ session.
    - Edge of Eternities - pushed.
    - Final Fantasy - pushed.
    - Tarkir: Dragonstorm - pushed.
-   - Aetherdrift - built, waiting for approval.
+   - Aetherdrift - pushed.
    - Still to do: Innistrad Remastered.
    - Shared by all: Easter eggs every 20 seconds - pushed.
 12. Officer cards wear popular commanders from the picked set, crossover sets

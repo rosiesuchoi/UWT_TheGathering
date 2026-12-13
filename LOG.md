@@ -6,7 +6,7 @@ decided, what is next.
 ## Aetherdrift: a race-track look, a lights-out opening, racing eggs
 
 The second to last set theme. Tarkir: Dragonstorm was pushed and checked on the
-live site first. Built and checked; waiting for approval before it is pushed.
+live site first. Approved and pushed.
 
 **Decided**
 - Aetherdrift is a Magic-only set about a race, but nothing from it is used: no set
@@ -47,7 +47,7 @@ live site first. Built and checked; waiting for approval before it is pushed.
   (headless Chrome still will not open its debugging port).
 
 **Next**
-- On approval: push, check the live build. Then Innistrad Remastered, the last one.
+- Innistrad Remastered, the last one.
 
 ## Tarkir: Dragonstorm: storm-steppe look, a dragon out of the storm, storm eggs
 
