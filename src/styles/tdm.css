@@ -1,0 +1,194 @@
+/* Tarkir: Dragonstorm: a storm-steppe look, a dragonstorm opening, and a few
+   dragon-and-storm eggs. Loaded only together with the theme (see
+   src/ui/extras/tdm.ts).
+
+   Everything here is our own drawing and generic imagery: a steppe, mountain
+   ridges, wind, storm clouds, lightning, plain banners and our own dragon. No set
+   symbol, card art, logo or typeface, no clan names or clan marks, and no named
+   dragons or characters from the set. The drawings' colors are fixed on purpose:
+   they are pictures, not brand colors. The banners use the club's five accent
+   tokens.
+
+   The look is scoped to `html[data-set="tdm"]` and to the nav, the page, the footer
+   and the corner chips, so the Reality Fracture rifts and the officer panel are
+   untouched. Layering rules kept: no transform, opacity, filter, clip-path, mask or
+   z-index on .sec or .hero; only their ::before backgrounds are clipped and painted.
+   Decorative layers are aria-hidden and ignore the pointer. */
+
+/* ---- The storm-steppe look ------------------------------------------------------- */
+/* Behind the ridges is a dark storm sky. */
+html[data-set="tdm"]:root { background: linear-gradient(180deg, #141d31 0%, #0a0f1c 100%) fixed; }
+html[data-set="tdm"] :is(main, .nav, .foot, .phases, .tally) {
+  --wind: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='120'%3E%3Cg stroke='%230f1828' stroke-opacity='.09' stroke-width='1.6' stroke-linecap='round' fill='none'%3E%3Cpath d='M10 20 h64 M120 48 h84 M36 86 h54 M150 106 h44 M90 64 q10 -6 20 0'/%3E%3C/g%3E%3C/svg%3E");
+}
+html[data-set="tdm"] :is(.dark, .violet, .foot, .tablesec) {
+  --wind: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='120'%3E%3Cg stroke='%23ffffff' stroke-opacity='.08' stroke-width='1.6' stroke-linecap='round' fill='none'%3E%3Cpath d='M10 20 h64 M120 48 h84 M36 86 h54 M150 106 h44 M90 64 q10 -6 20 0'/%3E%3C/g%3E%3C/svg%3E");
+}
+
+/* Every section is swept by wind and ends in a mountain ridge; the dark sky shows
+   between the peaks. Two ridges, alternating. */
+html[data-set="tdm"] :is(main > section, .foot)::before {
+  background-image: var(--wind);
+  background-size: 220px 120px;
+  clip-path: polygon(0 0, 100% 0, 100% calc(100% - 20px), 95% calc(100% - 6px), 90% calc(100% - 30px), 84% calc(100% - 12px), 78% calc(100% - 38px), 71% calc(100% - 8px), 64% calc(100% - 26px), 57% calc(100% - 4px), 50% calc(100% - 34px), 43% calc(100% - 10px), 36% calc(100% - 28px), 29% calc(100% - 6px), 22% calc(100% - 36px), 15% calc(100% - 12px), 8% calc(100% - 24px), 0 calc(100% - 8px));
+}
+html[data-set="tdm"] main > section:nth-of-type(even)::before {
+  clip-path: polygon(0 0, 100% 0, 100% calc(100% - 8px), 93% calc(100% - 30px), 86% calc(100% - 6px), 80% calc(100% - 22px), 73% calc(100% - 4px), 66% calc(100% - 36px), 59% calc(100% - 12px), 52% calc(100% - 26px), 45% calc(100% - 4px), 38% calc(100% - 32px), 31% calc(100% - 10px), 24% calc(100% - 24px), 17% calc(100% - 6px), 10% calc(100% - 38px), 4% calc(100% - 14px), 0 calc(100% - 22px));
+}
+html[data-set="tdm"] .tablesec::before { background-color: var(--espresso); }
+
+/* Headings get three claw marks; labels are swallowtail pennants. */
+html[data-set="tdm"] main h2::after { content: ""; display: block; width: 3.4rem; height: 14px; margin-top: 12px;
+  background: repeating-linear-gradient(112deg, var(--gold) 0 4px, transparent 4px 17px); }
+html[data-set="tdm"] main .label { display: inline-block; width: fit-content; align-self: flex-start; padding: 4px 24px 3px 10px; border-left: 3px solid var(--gold);
+  background: color-mix(in srgb, var(--gold) 22%, transparent); clip-path: polygon(0 0, 100% 0, calc(100% - 11px) 50%, 100% 100%, 0 100%); }
+
+/* Buttons, cards, the nav and the corner chips catch the storm's amber light. */
+html[data-set="tdm"] :is(main, .nav, .foot) .btn { border-radius: 3px; box-shadow: 0 0 0 2px var(--gold), 0 4px 0 color-mix(in srgb, var(--gold) 45%, var(--ink)); }
+html[data-set="tdm"] main .face { box-shadow: 0 0 0 .45cqw var(--gold), 0 0 3cqw color-mix(in srgb, var(--lamp) 55%, transparent), 0 5cqw 11cqw rgba(8, 12, 24, .35); }
+html[data-set="tdm"] .nav { border-bottom: 2px solid var(--gold); }
+html[data-set="tdm"] :is(.phases, .tally) { box-shadow: 0 0 0 2px var(--gold), 0 0 12px color-mix(in srgb, var(--lamp) 40%, transparent); }
+
+/* ---- Our dragon -------------------------------------------------------------------- */
+.tdm-intro, .tdm-egg { --dk: #15121d; --rim: #ffb84d; --eye: #ffe27a; }
+.tdm-intro svg, .tdm-egg svg { display: block; overflow: visible; }
+.tdm-intro .wing, .tdm-egg .wing { transform-box: fill-box; animation: tdm-flapL .42s ease-in-out infinite alternate; }
+.tdm-intro .wing.l, .tdm-egg .wing.l { transform-origin: 100% 55%; }
+.tdm-intro .wing.r, .tdm-egg .wing.r { transform-origin: 0% 55%; animation-name: tdm-flapR; }
+@keyframes tdm-flapL { from { transform: rotate(-16deg) scaleY(1.05); } to { transform: rotate(12deg) scaleY(.8); } }
+@keyframes tdm-flapR { from { transform: rotate(16deg) scaleY(1.05); } to { transform: rotate(-12deg) scaleY(.8); } }
+
+/* ---- The opening: the dragonstorm ------------------------------------------------- */
+.tdm-intro { position: fixed; inset: 0; z-index: 120; overflow: hidden; cursor: pointer; background: #0b1120; animation: tdm-in .35s ease-out both; }
+.tdm-intro.is-out { animation: tdm-out .6s ease-in both; pointer-events: none; }
+@keyframes tdm-in { from { opacity: 0; } }
+@keyframes tdm-out { to { opacity: 0; } }
+@keyframes tdm-show { to { opacity: 1; } }
+
+/* A dusk sky over the steppe; the storm darkens it. */
+.tdm-sky { position: absolute; inset: 0; background: linear-gradient(180deg, #2a3e66 0%, #5c6d93 42%, #e6a45c 66%, #f3c27c 74%, #3b3b4a 100%); }
+.tdm-dark { position: absolute; inset: 0; opacity: 0; background: linear-gradient(180deg, #070a14 0%, #121a2e 60%, rgba(30, 30, 46, .6) 100%); animation: tdm-show 1.6s ease-in .4s both; }
+
+/* Storm clouds roll in from both top corners. */
+.tdm-clouds { position: absolute; top: -20vh; width: 90vw; height: 70vh; opacity: 0; filter: blur(14px);
+  background: radial-gradient(40% 45% at 30% 45%, #1d2336 0%, transparent 70%), radial-gradient(38% 40% at 65% 40%, #262d44 0%, transparent 70%), radial-gradient(30% 35% at 48% 70%, #161b2b 0%, transparent 70%); }
+.tdm-clouds.a { left: -30vw; animation: tdm-rollA 1.8s ease-out .2s both; }
+.tdm-clouds.b { right: -30vw; animation: tdm-rollB 1.8s ease-out .35s both; }
+@keyframes tdm-rollA { from { opacity: 0; transform: translateX(-30vw); } to { opacity: 1; transform: translateX(18vw); } }
+@keyframes tdm-rollB { from { opacity: 0; transform: translateX(30vw); } to { opacity: 1; transform: translateX(-18vw); } }
+
+/* The clouds twist into a vortex. */
+.tdm-vortex { position: absolute; left: 56%; top: 30%; width: min(70vmin, 620px); aspect-ratio: 1; translate: -50% -50%; opacity: 0;
+  animation: tdm-grow 1.2s cubic-bezier(.2, .8, .3, 1) .8s both; }
+.tdm-vortex svg, .tdm-swirl svg { position: absolute; inset: 0; width: 100%; height: 100%; filter: blur(3px); animation: tdm-spin 2.2s linear infinite; }
+/* The bright eye of the storm. */
+.tdm-vortex i, .tdm-swirl i { position: absolute; inset: 34%; border-radius: 50%; background: radial-gradient(circle, rgba(255, 220, 150, .6), rgba(255, 184, 77, .18) 50%, transparent 70%); }
+@keyframes tdm-spin { to { transform: rotate(-360deg); } }
+@keyframes tdm-grow { from { opacity: 0; transform: scale(.3) rotate(60deg); } to { opacity: 1; transform: none; } }
+
+/* Lightning in the vortex: two bolts, well under three flashes a second. */
+.tdm-bolt { position: absolute; top: 4%; width: min(5vmin, 44px); height: 34vh; opacity: 0; filter: drop-shadow(0 0 10px #cfe8ff); }
+.tdm-bolt svg { width: 100%; height: 100%; }
+.tdm-bolt.b1 { left: 52%; rotate: 12deg; animation: tdm-zap .3s steps(2) 1.7s forwards; }
+.tdm-bolt.b2 { left: 61%; rotate: -14deg; animation: tdm-zap .3s steps(2) 2.15s forwards; }
+@keyframes tdm-zap { 0% { opacity: 1; } 100% { opacity: 0; } }
+.tdm-glare { position: absolute; inset: 0; opacity: 0; background: radial-gradient(70% 60% at 56% 25%, rgba(220, 236, 255, .5), transparent 70%); animation: tdm-zap .3s steps(2) 1.7s forwards, tdm-zap .3s steps(2) 2.15s forwards; }
+
+/* The steppe: two mountain ranges and grass. */
+.tdm-hills { position: absolute; left: 0; right: 0; bottom: 8vh; height: 34vh; }
+.tdm-hills svg { width: 100%; height: 100%; }
+.tdm-hills .far { fill: #2b3550; }
+.tdm-hills .near { fill: #1b2234; }
+.tdm-grass { position: absolute; left: 0; right: 0; bottom: 0; height: 10vh; background: linear-gradient(180deg, #1b2234, #10141f); }
+.tdm-grass::before { content: ""; position: absolute; left: 0; right: 0; top: -10px; height: 14px;
+  background: repeating-linear-gradient(100deg, #1b2234 0 3px, transparent 3px 9px); animation: tdm-sway 1.2s ease-in-out infinite alternate; }
+@keyframes tdm-sway { to { transform: skewX(-14deg); } }
+
+/* A dragon bursts out of the vortex and flies straight at us; its shadow fills the screen. */
+.tdm-rider { position: absolute; left: 56%; top: 30%; width: min(44vmin, 380px); translate: -50% -50%; opacity: 0;
+  animation: tdm-ride 1.45s cubic-bezier(.55, 0, .85, .4) 2.25s both; }
+@keyframes tdm-ride { 0% { opacity: 0; transform: translate(0, 0) scale(.04) rotate(8deg); } 12% { opacity: 1; } 55% { transform: translate(-6vw, 10vh) scale(1) rotate(-4deg); } 100% { opacity: 1; transform: translate(-6vw, 30vh) scale(16) rotate(-8deg); } }
+
+/* A flash of lightning, and the page changes under it. */
+.tdm-flash { position: absolute; inset: 0; z-index: 4; opacity: 0; pointer-events: none; background: radial-gradient(circle at 50% 40%, #fff 0%, #f4f8ff 45%, #cfe2ff 80%, #6a7ea6 100%); animation: tdm-flash .45s ease-in 3.6s both; }
+@keyframes tdm-flash { to { opacity: 1; } }
+
+/* ---- Eggs ---------------------------------------------------------------------- */
+/* A dragon's shadow sweeps across the whole screen. */
+.tdm-shadow { position: fixed; inset: 0; z-index: 108; overflow: hidden; pointer-events: none; --dk: rgba(4, 6, 14, .5); --rim: transparent; --eye: transparent; }
+.tdm-shadow svg { position: absolute; left: 0; top: 0; width: 95vmax; filter: blur(7px); animation: tdm-sweep 2.5s cubic-bezier(.4, 0, .6, 1) both; }
+.tdm-shadow.r svg { animation-name: tdm-sweepback; }
+@keyframes tdm-sweep { from { transform: translate(-90vmax, 70vh) rotate(55deg); } to { transform: translate(105vw, -90vh) rotate(55deg); } }
+@keyframes tdm-sweepback { from { transform: translate(105vw, 70vh) rotate(-55deg); } to { transform: translate(-90vmax, -90vh) rotate(-55deg); } }
+
+/* Lightning strikes a card, which glows. */
+.tdm-strike { position: fixed; left: var(--x); top: 0; z-index: 110; width: 46px; height: var(--h); translate: -50% 0; pointer-events: none; filter: drop-shadow(0 0 12px #d6ecff);
+  animation: tdm-strike 1.2s linear both; }
+.tdm-strike svg { width: 100%; height: 100%; }
+.tdm-strike::after { content: ""; position: absolute; left: 50%; bottom: -30px; width: 120px; height: 60px; margin-left: -60px; border-radius: 50%; background: radial-gradient(closest-side, rgba(240, 248, 255, .9), transparent); }
+@keyframes tdm-strike { 0% { opacity: 1; } 10% { opacity: 0; } 22% { opacity: 1; } 60% { opacity: 1; } 100% { opacity: 0; } }
+.card.tdm-struck .face { animation: tdm-struck 1.6s ease-out both; }
+@keyframes tdm-struck { 0%, 30% { filter: brightness(1.7); box-shadow: 0 0 0 .6cqw #fff, 0 0 8cqw rgba(214, 236, 255, .9); } 100% { filter: none; } }
+
+/* A gust of wind carries streaks and leaves across. */
+.tdm-gust { position: fixed; inset: 0; z-index: 108; overflow: hidden; pointer-events: none; }
+.tdm-gust i { position: absolute; left: 0; top: var(--y); width: var(--l); height: 2px; border-radius: 2px; opacity: 0;
+  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, .75)); animation: tdm-blow var(--t) cubic-bezier(.3, 0, .6, 1) var(--d) both; }
+.tdm-gust i.leaf { width: 14px; height: 8px; border-radius: 0 100% 0 100%; background: #c98a3c; }
+.tdm-gust i.leaf { animation-name: tdm-leaf; }
+.tdm-gust.r { scale: -1 1; }
+@keyframes tdm-blow { 0% { opacity: 0; transform: translateX(-30vw); } 15%, 85% { opacity: 1; } 100% { opacity: 0; transform: translate(110vw, -6vh); } }
+@keyframes tdm-leaf { 0% { opacity: 0; transform: translateX(-30vw) rotate(0deg); } 15%, 85% { opacity: 1; } 100% { opacity: 0; transform: translate(110vw, -6vh) rotate(540deg); } }
+
+/* Storm clouds roll in from the top, rain, one flash, and they roll back. */
+.tdm-storm { position: fixed; inset: 0; z-index: 108; overflow: hidden; pointer-events: none; }
+.tdm-storm::before { content: ""; position: absolute; inset: 0; background: rgba(10, 14, 26, .3); animation: tdm-dim 5.2s ease-in-out both; }
+@keyframes tdm-dim { 0%, 100% { opacity: 0; } 22%, 78% { opacity: 1; } }
+.tdm-storm .cloud { position: absolute; left: -10%; right: -10%; top: 0; height: 62vh; filter: blur(10px);
+  background: linear-gradient(180deg, rgba(14, 18, 30, .92) 0%, rgba(20, 26, 42, .7) 45%, transparent 100%), radial-gradient(30% 60% at 20% 70%, rgba(22, 27, 44, .9), transparent 70%), radial-gradient(34% 60% at 60% 75%, rgba(28, 34, 54, .9), transparent 70%), radial-gradient(30% 55% at 88% 68%, rgba(18, 22, 36, .9), transparent 70%);
+  animation: tdm-cloud 5.2s ease-in-out both; }
+@keyframes tdm-cloud { 0% { transform: translateY(-100%); } 22%, 78% { transform: translateY(-12%); } 100% { transform: translateY(-100%); } }
+.tdm-storm .rain i { position: absolute; left: var(--x); top: -12vh; width: 2px; height: 12vh; opacity: 0; background: linear-gradient(transparent, rgba(120, 150, 210, .8)); rotate: 12deg;
+  animation: tdm-rain .7s linear calc(1.2s + var(--d)) 4 both; }
+@keyframes tdm-rain { 0% { opacity: 1; transform: translateY(0); } 100% { opacity: 1; transform: translateY(70vh); } }
+.tdm-storm .glare { position: absolute; inset: 0; opacity: 0; background: radial-gradient(80% 50% at 50% 0%, rgba(220, 236, 255, .45), transparent 70%); animation: tdm-zap .3s steps(2) 2.2s forwards; }
+
+/* Five plain banners in the club's five colors rise along the bottom and flutter. */
+.tdm-banners { position: fixed; left: 0; right: 0; bottom: 0; height: 30vh; z-index: 108; pointer-events: none; }
+.tdm-banners i { position: absolute; bottom: 0; left: calc(8% + var(--i) * 19%); width: 3px; height: 100%; background: #3a2c20;
+  animation: tdm-raise 5.2s cubic-bezier(.3, .9, .4, 1) calc(var(--i) * .12s) both; }
+.tdm-banners b { position: absolute; left: 3px; top: 4%; width: min(12vw, 90px); height: 42%; background: var(--c); border: 2px solid #1a1430;
+  clip-path: polygon(0 0, 100% 0, 82% 50%, 100% 100%, 0 100%); transform-origin: 0 50%; animation: tdm-flutter .6s ease-in-out infinite alternate; }
+@keyframes tdm-raise { 0% { transform: translateY(100%); } 18%, 82% { transform: translateY(8%); } 100% { transform: translateY(100%); } }
+@keyframes tdm-flutter { from { transform: skewY(-5deg) scaleX(1); } to { transform: skewY(5deg) scaleX(.9); } }
+
+/* A dragon flies across the sky, head first. */
+.tdm-fly { position: fixed; left: 0; top: var(--y); z-index: 108; width: min(26vw, 240px); pointer-events: none; animation: tdm-cross 6s linear both; }
+.tdm-fly svg { rotate: 90deg; animation: tdm-bob 1.4s ease-in-out infinite alternate; }
+.tdm-fly.r { animation-name: tdm-crossback; }
+.tdm-fly.r svg { rotate: -90deg; }
+@keyframes tdm-cross { from { transform: translateX(-35vw); } to { transform: translateX(110vw); } }
+@keyframes tdm-crossback { from { transform: translateX(110vw); } to { transform: translateX(-35vw); } }
+@keyframes tdm-bob { to { translate: 0 -3vh; } }
+
+/* A banner with a Magic joke. */
+.tdm-cap { position: fixed; z-index: 110; left: 50%; top: 16vh; translate: -50% 0; max-width: min(560px, 90vw); padding: 12px 40px 12px 20px; pointer-events: none;
+  background: #e6a63f; color: #0f1828; border-left: 5px solid #8a5a1c; clip-path: polygon(0 0, 100% 0, calc(100% - 18px) 50%, 100% 100%, 0 100%);
+  box-shadow: 0 10px 30px rgba(0, 0, 0, .35); font: 600 18px / 1.35 var(--f-t); animation: tdm-cap 4.2s ease-out both; }
+@keyframes tdm-cap { 0% { opacity: 0; transform: translateY(-16px); } 10%, 88% { opacity: 1; transform: none; } 100% { opacity: 0; } }
+
+/* The dragonstorm: a vortex in the middle, and three dragons burst out of it. */
+.tdm-swirl { position: fixed; left: 50%; top: 45%; z-index: 108; width: min(80vmin, 640px); aspect-ratio: 1; translate: -50% -50%; pointer-events: none; animation: tdm-swirlin 6s ease-in-out both; }
+/* A dark storm disc behind the arms, so the vortex shows on light sections too. */
+.tdm-swirl::before { content: ""; position: absolute; inset: -12%; border-radius: 50%; background: radial-gradient(closest-side, rgba(10, 14, 26, .62) 0%, rgba(14, 20, 36, .4) 55%, transparent 100%); }
+@keyframes tdm-swirlin { 0% { opacity: 0; transform: scale(.2) rotate(90deg); } 15%, 80% { opacity: 1; transform: none; } 100% { opacity: 0; transform: scale(.4) rotate(-90deg); } }
+.tdm-burst { position: fixed; left: 50%; top: 45%; z-index: 109; width: min(30vmin, 260px); translate: -50% -50%; pointer-events: none; animation: tdm-burstA 3.4s cubic-bezier(.4, 0, .7, .6) both; }
+.tdm-burst.b { animation-name: tdm-burstB; }
+.tdm-burst.c { animation-name: tdm-burstC; }
+@keyframes tdm-burstA { 0% { opacity: 0; transform: scale(.05) rotate(-40deg); } 15% { opacity: 1; } 100% { opacity: 1; transform: translate(-70vw, -50vh) scale(2.2) rotate(-40deg); } }
+@keyframes tdm-burstB { 0% { opacity: 0; transform: scale(.05) rotate(45deg); } 15% { opacity: 1; } 100% { opacity: 1; transform: translate(70vw, -45vh) scale(2.2) rotate(45deg); } }
+@keyframes tdm-burstC { 0% { opacity: 0; transform: scale(.05) rotate(180deg); } 15% { opacity: 1; } 100% { opacity: 1; transform: translate(10vw, 70vh) scale(2.6) rotate(180deg); } }
+
+@media (prefers-reduced-motion: reduce) {
+  .tdm-intro, .tdm-egg { display: none; }
+}

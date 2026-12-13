@@ -211,6 +211,12 @@ obvious placeholders and list them under "Content still owed" below.
   our own words and Magic jokes; "Level up!", "Victory!" and "has joined your party"
   are ordinary genre phrases. A line that echoed another game's catchphrase ("A wild
   ... appears!") was dropped.
+  Tarkir: Dragonstorm is a Magic-only (in-universe) set. Its theme is a storm over a
+  steppe, all our own drawings and generic imagery: mountain ridges, wind, storm
+  clouds, a vortex, lightning, plain banners in the club's five accent colors, and
+  our own dragon (a generic horned dragon seen from below). No set symbol, card art,
+  logo or typeface, no clan names or clan marks, and no named dragons or characters
+  from the set.
 - Stack: Vite + TypeScript, three.js, GSAP ScrollTrigger, Lenis. No UI framework.
 - Architecture rules learned in discovery: one persistent WebGL canvas behind
   the page; Lenis driven from gsap.ticker so scroll, ScrollTrigger and three.js
@@ -541,11 +547,11 @@ Bright and collectible. The card is the interface.
     picks it, not for a returning visitor's saved pick) and Easter eggs, in
     src/ui/extras/<code>.ts, registered in `extras` in src/ui/themes.ts and
     loaded (with its own CSS) only with that theme. The module's default export
-    is `{ intro?, startEggs? }` (type Extras in themes.ts). Eleven sets have extras
+    is `{ intro?, startEggs? }` (type Extras in themes.ts). Twelve sets have extras
     so far: Star Trek (src/ui/extras/trk.ts, src/styles/trek.css), Reality Fracture,
     The Hobbit, Marvel Super Heroes, Teenage Mutant Ninja Turtles, Secrets of
     Strixhaven, Lorwyn Eclipsed, Avatar: The Last Airbender, Marvel's
-    Spider-Man, Edge of Eternities and Final Fantasy (below).
+    Spider-Man, Edge of Eternities, Final Fantasy and Tarkir: Dragonstorm (below).
   - Star Trek opening: a cover with stars; our starship glides in, hangs,
     jumps to warp (stars stretch into streaks); a white-blue flash; the page
     changes colors under the flash; a ring pops out and the cover fades. About
@@ -845,6 +851,34 @@ Bright and collectible. The card is the interface.
     are typed in with a clip-path reveal and wrap when they are long.
   - Test: `?set=fin&intro`, `?set=fin&egg=damage` (or levelup, airship, crystals,
     chest, caption, victory, save); in dev, `window.__finEgg('chest')`.
+  - Tarkir: Dragonstorm (src/ui/extras/tdm.ts, src/styles/tdm.css; lazy chunk with
+    the theme, about 8.5 kB script + 13 kB CSS, 7 kB gzip). The look, scoped to
+    `html[data-set="tdm"]` and to the nav, page, footer and corner chips: every
+    section carries faint wind streaks (`--wind`, light on dark sections) and ends
+    in a jagged mountain ridge (a clip-path on the ::before only, two ridges
+    alternating, over a dark storm sky on <html>); headings get three claw marks,
+    labels are swallowtail pennants, and buttons, cards, the nav and the corner chips
+    catch an amber light. The table section's own dark background is given back.
+  - Our dragon is one SVG constant, DRAGON in tdm.ts, seen from below; its wings are
+    groups that beat (tdm-flapL / tdm-flapR) and its colors come from --dk, --rim and
+    --eye, so the shadow egg reuses it as a dark blur. VORTEX is five curved cloud arms.
+  - The opening (about 4.1 s, then the fade): a steppe at dusk with two mountain
+    ranges; storm clouds roll in from both top corners and the sky darkens; the clouds
+    twist into a vortex; two bolts of lightning, half a second apart; our dragon
+    bursts out of the vortex and flies straight at us until it fills the screen; a
+    flash of lightning, and the theme changes under it. Lightning fills forwards
+    only, never backwards, so it flashes only at its moment. Driven by the flash's
+    animationend with an 8 s safety skip; a press or any key skips it.
+  - Eggs (every 20 s, see Egg timing): a dragon's shadow sweeps across the screen;
+    lightning strikes a card on screen, which flares (or a random spot if none
+    shows); a gust of wind with leaves; a storm rolls in from the top, dims the page,
+    rains and flashes once; five plain banners in the club's five colors rise and
+    flutter; a dragon flies across the sky; a pennant with a Magic joke. Hidden: the
+    Konami code is a dragonstorm (a vortex on a dark disc, three dragons bursting
+    out); the club mark three times shows "The storm gathers: {first night's day}s,
+    {time}, at {venue}." (as text).
+  - Test: `?set=tdm&intro`, `?set=tdm&egg=shadow` (or strike, gust, storm, banners,
+    dragon, caption, dragonstorm, gather); in dev, `window.__tdmEgg('strike')`.
   - Returning visitors with a saved theme see the club colors for a moment
     before the theme loads (it loads after the page).
 - design/ - concept board, approved mockup, logo sources. Reference only.
@@ -961,8 +995,10 @@ Bright and collectible. The card is the interface.
   `?set=tla&egg=embers` (or pebbles, ripple, gust, orbs, caption, burst, table), and
   for Spider-Man `?set=spm&egg=smash` (or chase, boss, spider, corner, news, camera,
   webs, paper), for Edge of Eternities `?set=eoe&egg=comet` (or probe, planet,
-  scan, astro, caption, shower, launch), and for Final Fantasy `?set=fin&egg=damage`
-  (or levelup, airship, crystals, chest, caption, victory, save).
+  scan, astro, caption, shower, launch), for Final Fantasy `?set=fin&egg=damage`
+  (or levelup, airship, crystals, chest, caption, victory, save), and for Tarkir:
+  Dragonstorm `?set=tdm&egg=shadow` (or strike, gust, storm, banners, dragon,
+  caption, dragonstorm, gather).
 - Card links and buttons take their accessible name from their visible
   text. Extra words for screen readers go in the `label` option, which adds
   hidden text; do not use aria-label on cards.
@@ -1030,7 +1066,8 @@ session.
    - Marvel's Spider-Man - pushed.
    - Edge of Eternities - pushed.
    - Final Fantasy - pushed.
-   - Still to do, in order: Tarkir: Dragonstorm, Aetherdrift, Innistrad Remastered.
+   - Tarkir: Dragonstorm - built, waiting for approval.
+   - Still to do, in order: Aetherdrift, Innistrad Remastered.
    - Shared by all: Easter eggs every 20 seconds - pushed.
 12. Officer cards wear popular commanders from the picked set, crossover sets
    included (club decision) - approved and pushed.

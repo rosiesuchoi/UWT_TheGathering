@@ -3,6 +3,54 @@
 Newest entry first. One entry per working session: what was done, what was
 decided, what is next.
 
+## Tarkir: Dragonstorm: storm-steppe look, a dragon out of the storm, storm eggs
+
+The next set theme in the list. Final Fantasy was pushed and checked on the live
+site first. Built and checked; waiting for approval before it is pushed.
+
+**Decided**
+- Tarkir: Dragonstorm is a Magic-only set, but nothing from it is used: no set
+  symbol, card art, logo or typeface, no clan names or clan marks, and no named
+  dragons or characters. The dragon is our own generic horned dragon, seen from
+  below; the banners are plain cloth in the club's five accent colors.
+
+**Done**
+- The look: wind streaks over every section, a jagged mountain ridge closing each
+  one over a dark storm sky, claw marks under headings, pennant labels, amber light
+  on buttons and cards.
+- The opening (about 4.1 s): storm clouds gather over a dusk steppe and twist into
+  a vortex, lightning flashes in it, our dragon bursts out and flies straight at us,
+  and a flash of lightning hands over to the new page. A press or any key skips it.
+- Eggs every 20 s: a dragon's shadow, lightning striking a card, a gust of wind, a
+  passing storm with rain, five banners, a dragon crossing the sky, joke pennants.
+  Hidden: the Konami code is a dragonstorm; the club mark three times says when "the
+  storm gathers" (from club.json).
+
+**Fixed while checking**
+- The lightning showed from the very start of the opening (its animation filled
+  backwards with the "on" frame); it now flashes only at its moment.
+- The vortex looked like a sunburst; it is now curved cloud arms.
+- The first dragon read as a bat; it now has a horned head, a neck, a scaled belly,
+  clawed legs and a spade tail.
+- The storm egg was too faint on light sections; the clouds are heavier, the page
+  dims and the rain shows. The dragonstorm's vortex got a dark disc for the same
+  reason. The gust no longer spins its wind streaks, only its leaves.
+
+**Checked** (dev build, browser pane)
+- Type-check and build pass. Frames of the opening (vortex, lightning, the dragon,
+  its shadow filling the screen) at desktop and phone width, of the hero, club,
+  nights and members sections, and of every egg.
+- Behavior: a press switches the theme at once and the cover is gone in about 0.7
+  s, with no class left and no scroll change. Under reduced motion there is no
+  opening and no eggs. Every egg plays, is hidden from screen readers, ignores the
+  pointer and removes itself; no card keeps the strike class. No console errors.
+- Not checked, as with Final Fantasy: the opening's natural end in real time and the
+  egg cadence (headless Chrome still will not open its debugging port, and the pane
+  was hidden). The opening ends on the same flash-driven code as the others.
+
+**Next**
+- On approval: push, check the live build. Then Aetherdrift, the second to last.
+
 ## Final Fantasy: menu windows, a crystal opening and RPG eggs; the portfolio card draft
 
 The next set theme in the list, and the start of the course wrap-up. Approved and
