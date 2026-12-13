@@ -70,5 +70,24 @@
       "art": "https://cards.scryfall.io/art_crop/front/3/f/3f7f2417-12de-4e57-9714-d878880a1208.jpg?1783939648",
       "page": "https://scryfall.com/card/c13/201/nekusar-the-mindrazer?utm_source=api"
     }
+  },
+  {
+    "name": "Willam Dinh",
+    "role": "Marketer",
+    "commander": null,
+    "colors": [
+      "ember",
+      "grove"
+    ],
+    "photo": null,
+    "art": {
+      "id": "73cf8c6b-1322-4bc5-a604-6e372607fae4",
+      "name": "Jhoira, Weatherlight Captain",
+      "artist": "Brad Rigney",
+      "set": "dom",
+      "setName": "Dominaria",
+      "art": "https://cards.scryfall.io/art_crop/front/7/3/73cf8c6b-1322-4bc5-a604-6e372607fae4.jpg?1783934967",
+      "page": "https://scryfall.com/card/dom/197/jhoira-weatherlight-captain?utm_source=api"
+    }
   }
 ]
