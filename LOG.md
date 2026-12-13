@@ -3,6 +3,39 @@
 Newest entry first. One entry per working session: what was done, what was
 decided, what is next.
 
+## Final update, part 2: a favorite commander on the join form
+
+Built and checked, waiting for approval. The owner also picked Supabase for the shared
+binder (part 3), with officers approving names before they show.
+
+**Decided**
+- The commander list is a snapshot in the site, not a live Scryfall lookup, to keep
+  the rule that the site never calls Scryfall. Names load only when the box is used
+  (44 kB gzip); art loads for one first letter, only for the name picked.
+- Crossover (Universes Beyond) commanders can be named but show our drawing, not their
+  art: the club's crossover-art exception covers the stand-in pictures only.
+- A name that is not a commander is refused, so the binder never shows a typo or a
+  made-up card.
+
+**Done**
+- An optional "Your favorite commander" box with suggestions under the name box.
+- The visitor's binder card shows the commander's art, colors (split pip for several),
+  "Favorite commander: ..." and an "Illus." credit, whatever set theme is picked; the
+  footer's art credits list it.
+- scripts/fetch-commanders.mjs (`npm run commanders`): 3,762 commanders, 545 of them
+  crossover cards by name only.
+- Fixed while testing: saving the commander redrew the form and wiped the typed name.
+
+**Checked**
+- A wrong name is refused with a message and nothing saved; "atraxa, praetors' voice"
+  in lower case is found; the card keeps Atraxa while Tarkir: Dragonstorm is picked
+  (the officers' stand-ins change); Frodo Baggins shows no art and no credit.
+- Phone width (no sideways scroll), type-check, no console errors.
+- Not tested: a screen reader on the suggestions list.
+
+**Next**
+- Part 3, the shared binder on Supabase. The owner creates the project (supabase/README.md).
+
 ## Final update, part 1: a card editor and prize box editing
 
 The first of four features asked for after the set themes: officers can now change

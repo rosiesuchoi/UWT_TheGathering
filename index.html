@@ -190,6 +190,10 @@
               <input id="signName" name="name" type="text" maxlength="24" autocomplete="nickname" placeholder="Your name">
               <button class="btn btn-gold" id="signBtn" type="submit">Sign my card</button>
             </div>
+            <label for="signCommander" data-edit="join-cmdlabel" data-edit-in="panel">Your favorite commander (optional)</label>
+            <input id="signCommander" name="commander" type="text" maxlength="80" autocomplete="off" list="commanderList" placeholder="Start typing a name" aria-describedby="signCmdNote">
+            <datalist id="commanderList"></datalist>
+            <p class="signup-hint" id="signCmdNote" data-edit="join-cmdnote">Its art goes on your card in the binder, whatever set the site is showing.</p>
             <p class="signup-note" id="signNote" aria-live="polite">Your name is saved in this browser only. To be added to the binder for everyone, say hello on Discord.</p>
             <button class="linkbtn" id="signClear" type="button" hidden>Take my name off</button>
           </form>

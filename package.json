@@ -11,7 +11,8 @@
     "art": "node scripts/fetch-commander-art.mjs",
     "set-art": "node scripts/fetch-set-art.mjs",
     "sets": "node scripts/fetch-sets.mjs",
-    "contrast": "node scripts/check-contrast.mjs"
+    "contrast": "node scripts/check-contrast.mjs",
+    "commanders": "node scripts/fetch-commanders.mjs"
   },
   "devDependencies": {
     "@types/three": "^0.187.0",

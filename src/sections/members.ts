@@ -15,7 +15,10 @@ import { gsap, reducedMotion } from '../core/scroll';
 import { createCard, type CardData, type CardTone } from '../ui/card';
 import { photoPreviews } from '../ui/edits';
 import { attachTilt } from '../ui/tilt';
-import { onVisitorName, visitorName } from '../ui/visitor';
+import { onVisitorName, visitorCommander, visitorName } from '../ui/visitor';
+import { addCreditSource } from '../ui/credits';
+import { applyArtCredits } from '../ui/chrome';
+import type { Commander } from '../content/commanders';
 
 const ROWS = 3;
 const PLACEHOLDER_COUNT = 8;
@@ -118,21 +121,40 @@ function pocket(data: CardData, colors: CardColor[] = []): HTMLElement {
   return wrap;
 }
 
+/** A card for someone at the table who is not in members.json: their name and favorite commander. */
+export function guestCard(name: string, c: Commander | null, number: string, type: string, flavor?: string): { data: CardData; colors: CardColor[] } {
+  return {
+    data: {
+      name,
+      type,
+      text: c ? `Favorite commander: ${c.name}` : 'New at the table.',
+      flavor,
+      number,
+      // Their commander's first color, so the card is theirs whatever set the site is showing.
+      tone: c?.colors[0] ?? 'foil',
+      glyph: 'person',
+      image: c?.art,
+      imageAlt: c?.art ? `Art of ${c.name} by ${c.artist}` : undefined,
+      illus: c?.art ? c.artist : undefined,
+      foil: true,
+    },
+    colors: c?.colors ?? [],
+  };
+}
+
 /** The visitor's own card, once they have signed it in the join section. */
 function visitorPocket(name: string): HTMLElement {
-  const wrap = pocket({
-    name,
-    type: cardTexts.you.type,
-    text: 'New at the table.',
-    flavor: cardTexts.you.flavor,
-    number: '100/100',
-    tone: 'foil',
-    glyph: 'person',
-    foil: true,
-  });
+  const { data, colors } = guestCard(name, visitorCommander(), '100/100', cardTexts.you.type, cardTexts.you.flavor);
+  const wrap = pocket(data, colors);
   wrap.classList.add('mine');
   return wrap;
 }
+
+// The visitor's commander art is credited in the footer like the stand-ins.
+addCreditSource(() => {
+  const c = visitorName() ? visitorCommander() : null;
+  return c?.art ? [{ name: c.name, artist: c.artist ?? '' }] : [];
+});
 
 /** Until then, the pocket after the last member is left open for them. */
 function openPocket(): HTMLElement {
@@ -530,6 +552,7 @@ export function initMembers(): void {
 
   // When the visitor signs their card, it drops into the open pocket.
   onVisitorName((name) => {
+    applyArtCredits();
     binder?.classList.add('settled');
     current = 0;
     render();

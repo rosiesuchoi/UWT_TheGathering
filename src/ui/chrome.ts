@@ -1,5 +1,6 @@
 // Nav, footer and the small content hooks shared by every section.
 import { club, members } from '../content';
+import { extraCredits } from './credits';
 import { artName, shownArt } from '../content/art';
 
 /** Fill in every element that shows the club name or links to Discord. */
@@ -51,6 +52,15 @@ export function applyArtCredits(): void {
       li.append(artName(art));
     }
     li.append(`, art by ${art.artist} (${art.setName})`);
+    items.push(li);
+  }
+  // Favorite commanders on visitors' cards.
+  for (const c of extraCredits()) {
+    const key = `${c.name}|${c.artist}`;
+    if (seen.has(key)) continue;
+    seen.add(key);
+    const li = document.createElement('li');
+    li.textContent = `${c.name}, art by ${c.artist || 'unknown'}`;
     items.push(li);
   }
   list.replaceChildren(...items);

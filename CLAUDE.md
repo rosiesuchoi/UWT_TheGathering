@@ -100,6 +100,13 @@ obvious placeholders and list them under "Content still owed" below.
   them; it shows only while a Universes Beyond set is picked. To take it back out:
   delete src/content/set-art.ts's use in art.ts (shownArt) or the
   universes-beyond files in src/content/set-art/.
+- Favorite commanders (asked for 2026-12-13): a visitor may name their own
+  favorite commander on the join form, and their own binder card shows its
+  Scryfall art crop whatever set is picked, because it is their answer, not a
+  stand-in. Crossover (Universes Beyond) commanders can be named but get NO art
+  (our drawing instead): the art exceptions above cover the stand-ins only. The
+  list marks a card as crossover by Scryfall's triangle security stamp. If the
+  club wants crossover art here too, that is its decision, like the stand-ins.
 - Favorite-set themes (2026-11-22): original palettes and abstract motion
   only. No official set symbols (Scryfall's icons are Wizards marks and its docs
   say not to hotlink them), no card art as backgrounds, and no logos,
@@ -429,6 +436,20 @@ Bright and collectible. The card is the interface.
     have only been tested against the pretend GitHub. So have the card
     editor and the prize box editor (a save of a card picture plus a
     replaced box side made one commit with the JSON and seven pictures).
+- Favorite commander (join form, src/sections/join.ts): an optional box with
+  suggestions (a native <datalist>) under the name. src/content/commanders.ts
+  loads src/content/commanders/names.json (every card that can be a commander,
+  3,762, with WUBRG letters; 44 kB gzip) only when the box is first used, and
+  on submit checks the name (case and accents ignored) and loads that first
+  letter's art file (art-<letter>.json). A name that is not a commander is
+  refused with a message and nothing is saved. Made by
+  scripts/fetch-commanders.mjs (`npm run commanders`, 22 requests, same
+  Scryfall rules as the other scripts). The pick is kept with the name in
+  localStorage (`mtguwt:visitor-commander`); the visitor's binder card takes
+  its first color, its colors as the pip, its art and an "Illus." credit, and
+  the footer credits list it (src/ui/credits.ts feeds extra lines to
+  applyArtCredits). Art addresses are only ever shown if they match the
+  Scryfall art-crop pattern (ART_CROP).
 - src/ui/visitor.ts - the visitor's own name for the 100/100 card. The join
   section has a form that sets it; the hero, table, join and binder cards
   all show it. It is kept in localStorage (`mtguwt:visitor`) in that
@@ -1173,10 +1194,11 @@ session.
 14. Final update (asked for after the course wrap-up), one feature at a time, each
    pushed only on approval:
    - Card editor and prize box editing in the officer panel - pushed.
-   - A favorite commander on the join form - to do.
+   - A favorite commander on the join form - built, waiting for approval.
    - A shared binder (visitors' names seen in every browser, officers remove
-     cards) - to do, after the club picks how names are stored. It changes the
-     Scope above: today there is no backend.
+     cards) - to do. Storage: Supabase (owner's choice, 2026-12-13), with officer
+     approval before a name shows. It changes the Scope above: today there is no
+     backend.
    - A joining moment that shows the visitor counted - to do.
 13. Wrap-up for the course - to do:
    - Get the site ready for the final show and tell (Monday, December 7).

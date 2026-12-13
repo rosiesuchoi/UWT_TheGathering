@@ -1,10 +1,12 @@
-// The visitor's own name, for the 100/100 card.
+// The visitor's own name, for the 100/100 card, and their favorite commander.
 //
-// The site has no server, so the name is kept in this browser only
-// (localStorage). Nobody else sees it. An officer adds a real member for
-// everyone by editing src/content/members.json.
+// Both are kept in this browser (localStorage). Nobody else sees them unless
+// the visitor also adds their card to the guest list (src/content/guestlist.ts).
+// An officer adds a real member for everyone by editing members.json.
+import { cleanCommander, type Commander } from '../content/commanders';
 
 const KEY = 'mtguwt:visitor';
+const COMMANDER_KEY = 'mtguwt:visitor-commander';
 const MAX_LENGTH = 24;
 
 /** What the visitor's card says until they sign it. */
@@ -28,6 +30,33 @@ function read(): string | null {
 }
 
 let current: string | null = read();
+
+function readCommander(): Commander | null {
+  try {
+    return cleanCommander(JSON.parse(localStorage.getItem(COMMANDER_KEY) ?? 'null'));
+  } catch {
+    return null;
+  }
+}
+
+let commander: Commander | null = readCommander();
+
+/** The visitor's favorite commander, or null. */
+export function visitorCommander(): Commander | null {
+  return commander;
+}
+
+/** Save the favorite commander (or null to clear it). Listeners hear about it like a name change. */
+export function setVisitorCommander(c: Commander | null): void {
+  commander = c;
+  try {
+    if (c) localStorage.setItem(COMMANDER_KEY, JSON.stringify(c));
+    else localStorage.removeItem(COMMANDER_KEY);
+  } catch {
+    // Not saved; it still shows until the page is closed.
+  }
+  listeners.forEach((fn) => fn(current));
+}
 
 export function visitorName(): string | null {
   return current;
@@ -63,7 +92,8 @@ export function bindVisitorCard(card: HTMLElement): void {
 }
 
 window.addEventListener('storage', (e) => {
-  if (e.key !== KEY) return;
+  if (e.key !== KEY && e.key !== COMMANDER_KEY) return;
   current = read();
+  commander = readCommander();
   listeners.forEach((fn) => fn(current));
 });
