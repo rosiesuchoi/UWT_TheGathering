@@ -1172,8 +1172,7 @@ session.
    included (club decision) - approved and pushed.
 14. Final update (asked for after the course wrap-up), one feature at a time, each
    pushed only on approval:
-   - Card editor and prize box editing in the officer panel - built, waiting for
-     approval.
+   - Card editor and prize box editing in the officer panel - pushed.
    - A favorite commander on the join form - to do.
    - A shared binder (visitors' names seen in every browser, officers remove
      cards) - to do, after the club picks how names are stored. It changes the

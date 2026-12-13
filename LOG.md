@@ -7,7 +7,7 @@ decided, what is next.
 
 The first of four features asked for after the set themes: officers can now change
 the parts of the site that were still fixed. Built and checked against a pretend
-GitHub, waiting for approval.
+GitHub. Approved and pushed.
 
 **Decided**
 - The cards get their own "Card editor" button in the officer bar, separate from
