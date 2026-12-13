@@ -71,6 +71,11 @@ export interface Club {
   blurb: string | null;
   stream: Stream;
   nights: Night[];
+  /**
+   * The binder's guest list in Supabase (supabase/README.md): the project's
+   * address and its publishable key, both public. Missing means the feature is off.
+   */
+  guestList?: { url: string; key: string };
 }
 
 /** A replay or an intro, played from YouTube when a visitor presses play. See src/sections/video.ts. */

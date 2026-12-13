@@ -23,6 +23,10 @@ This is Artifact 5 for TCSS 490 (Autumn 2026).
   accounts of its own. The one exception, added at the club's request on
   2026-11-15: an officer panel that signs in with a GitHub token (GitHub does
   the checking) and saves edits as a commit. It is still no server.
+  Second exception, the owner's choice on 2026-12-13: the binder's guest list
+  lives in a Supabase database (hosted, free plan; supabase/README.md), so a
+  visitor's card can be seen in every browser. Cards wait for an officer's
+  approval. The site still has no server of its own and no visitor accounts.
 - Content lives in local data files (members.json, events.json, club.json) so
   officers can update it without touching components.
 
@@ -47,6 +51,10 @@ Never invent real-sounding facts about the club. Where content is missing, use
 obvious placeholders and list them under "Content still owed" below.
 
 ## Content still owed
+- The guest list's Supabase project (supabase/README.md): the owner creates it,
+  runs supabase/guest-list.sql, adds the officers, and puts the Project URL and
+  publishable key in club.json as "guestList". Until then visitors' cards stay
+  in their own browsers.
 - The four officers are in members.json (from the club, 2026-11-15). Still
   owed for each: favorite commander, its colors, and a photo. Their cards
   say "to be announced" until then. The rest of the member list is owed too.
@@ -453,8 +461,41 @@ Bright and collectible. The card is the interface.
 - src/ui/visitor.ts - the visitor's own name for the 100/100 card. The join
   section has a form that sets it; the hero, table, join and binder cards
   all show it. It is kept in localStorage (`mtguwt:visitor`) in that
-  visitor's browser only. There is no server, so nobody else sees it, and
-  the page must keep saying so. Real members are added by an officer in
+  visitor's browser. Nobody else sees it unless the visitor ticks "Also put
+  my card in the binder for everyone" (the guest list, below), and the page
+  must keep saying which of the two it is.
+- The guest list (src/content/guestlist.ts, src/admin/guestpanel.ts,
+  supabase/). Off until club.json has `guestList: { url, key }`; the tick
+  box is hidden and nothing is sent anywhere. When on:
+  - The join form shows a tick box with a plain notice that the card becomes
+    public once approved. Ticked, signing sends the name, the commander's
+    name, colors, art address and artist to the `binder_cards` table with a
+    random id and a private code (both made in the browser, kept in
+    localStorage `mtguwt:guest`). Changing the name or commander replaces the
+    card (it waits again). "Take my name off" deletes it with the code.
+    The note under the form says whether the card is in this browser only,
+    waiting, in the binder for everyone, or was removed by an officer.
+  - Every binder loads the approved cards when it comes within 900px of the
+    screen, not at page load, and shows them after the members as "Legendary
+    Creature — Player" cards; the visitor's own card stays their 100/100
+    pocket. Their commanders' art is credited in the footer.
+  - Every row is re-checked before it is shown (rowToGuest): names are cut to
+    24 characters and always set as text; art is dropped unless it matches
+    the Scryfall art-crop pattern; unknown colors are dropped.
+  - Officers: Edit details, "Guest list" tab. They sign in with the Supabase
+    account the owner made (email and password, separate from the GitHub
+    token; the session stays in that page's memory), then approve or remove.
+    These act at once, not with "Save changes".
+  - The rules live in the database (supabase/guest-list.sql, row level
+    security): anyone reads approved cards and adds unapproved ones; only
+    accounts in `binder_officers` approve, remove or see waiting cards; the
+    private code is never readable; 30 new cards an hour and 200 waiting at
+    most. The page holds only the publishable key. Never put the
+    service_role or secret key in the site or the repository.
+  - Only the project address in club.json (checked: https://*.supabase.co)
+    and a well-formed key are ever used; requests omit cookies and referrer.
+  - Tested only against a pretend Supabase in the page that follows the same
+    rules. Not yet run against a real project. Real members are added by an officer in
   members.json.
 - src/ui/prizebox.ts + src/styles/prizebox.css - the prize box. An event
   in events.json with a `prize` ({ name, kind, colors }) gets a six-sided
@@ -1196,9 +1237,9 @@ session.
    - Card editor and prize box editing in the officer panel - pushed.
    - A favorite commander on the join form - pushed.
    - A shared binder (visitors' names seen in every browser, officers remove
-     cards) - to do. Storage: Supabase (owner's choice, 2026-12-13), with officer
-     approval before a name shows. It changes the Scope above: today there is no
-     backend.
+     cards) - built, waiting for approval. Storage: Supabase (owner's choice,
+     2026-12-13), with officer approval before a name shows. Works once the owner
+     sets up the project (supabase/README.md).
    - A joining moment that shows the visitor counted - to do.
 13. Wrap-up for the course - to do:
    - Get the site ready for the final show and tell (Monday, December 7).

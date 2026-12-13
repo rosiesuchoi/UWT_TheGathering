@@ -19,6 +19,7 @@ const LABELS: Record<string, [group: string, what: string]> = {
   'table-seatbtn': ['The table', 'Button at the open seat'],
   'join-signlabel': ['Last section', 'Words above the name box'],
   'join-cmdlabel': ['Last section', 'Words above the favorite commander box'],
+  'join-sharelabel': ['Last section', 'Words beside the "binder for everyone" tick box'],
   'join-setlabel': ['Top of the page', 'Words above the favorite-set picker'],
   'join-cta': ['Last section', 'Discord button'],
   'foot-discord': ['Footer', 'Discord link'],

@@ -3,6 +3,45 @@
 Newest entry first. One entry per working session: what was done, what was
 decided, what is next.
 
+## Final update, part 3: a shared binder (Supabase guest list)
+
+Built and tested against a pretend Supabase, waiting for approval. It stays off until
+the owner creates the Supabase project and puts its address and publishable key in
+club.json.
+
+**Decided**
+- Supabase (owner's choice), with every card waiting for an officer's approval before
+  anyone else sees it: a public student-club page should not show a rude name until
+  someone notices.
+- The database does the enforcing (row level security in supabase/guest-list.sql), so
+  the publishable key in the page can only read approved cards and add unapproved ones.
+- Each card gets a private code made in the visitor's browser, so the visitor can take
+  their own card off and see whether it was approved, without an account.
+- The binder asks for the list only when it nears the screen, not with the page.
+- Officers sign in to the guest list with a separate Supabase account (email and
+  password) because the database cannot check a GitHub token.
+
+**Done**
+- Join form: "Also put my card in the binder for everyone" with a notice that it
+  becomes public; the note says where the card is (this browser, waiting, in the binder
+  for everyone, or removed).
+- Binder: approved cards after the members, with their commander's art; footer credits.
+- Officer panel: a "Guest list" tab to sign in, see who is waiting, approve or remove.
+- supabase/README.md (the owner's setup steps) and supabase/guest-list.sql.
+
+**Checked (pretend Supabase in the page)**
+- A ticked card arrives unapproved with its private code; a wrong officer password is
+  refused; approve and remove work and the visitor's note changes to "in the binder for
+  everyone"; a second browser sees the approved card; a hostile row (markup as a name,
+  a picture from another site, a made-up color) shows as plain text without the picture;
+  "Take my name off" deletes the card; with no setting in club.json the box is hidden
+  and nothing is sent.
+- Not tested: a real Supabase project (the rules in the SQL have not been run yet), and
+  the 30-an-hour limit.
+
+**Next**
+- The owner sets up Supabase. Then part 4, the joining moment.
+
 ## Final update, part 2: a favorite commander on the join form
 
 Built and checked. Approved and pushed. The owner also picked Supabase for the shared

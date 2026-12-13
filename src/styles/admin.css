@@ -76,6 +76,12 @@ textarea.adm-input { resize: vertical; }
 .adm-thumb img { width: 100%; height: 100%; object-fit: cover; display: block; }
 .adm-photo-side { display: grid; gap: 6px; min-width: 0; }
 
+/* The guest list: visitors' cards waiting for approval or in the binder. */
+.adm-guest-list { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px; }
+.adm-guest { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 8px 12px; padding: 10px 12px; border: 1.5px solid #d5cbe9; border-radius: 10px; }
+.adm-guest-who { display: grid; gap: 2px; min-width: 0; overflow-wrap: anywhere; }
+.adm-guests { display: grid; gap: 10px; }
+
 /* The card editor: a small copy of each card beside its controls. */
 .adm-card-top { display: grid; grid-template-columns: 132px minmax(0, 1fr); gap: 14px; align-items: start; }
 .adm-card-prev { width: 132px; pointer-events: none; }

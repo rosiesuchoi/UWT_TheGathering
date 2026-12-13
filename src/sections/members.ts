@@ -19,6 +19,7 @@ import { onVisitorName, visitorCommander, visitorName } from '../ui/visitor';
 import { addCreditSource } from '../ui/credits';
 import { applyArtCredits } from '../ui/chrome';
 import type { Commander } from '../content/commanders';
+import { approvedGuests, guestListOn, loadGuests, myEntry, onGuests } from '../content/guestlist';
 
 const ROWS = 3;
 const PLACEHOLDER_COUNT = 8;
@@ -150,10 +151,12 @@ function visitorPocket(name: string): HTMLElement {
   return wrap;
 }
 
-// The visitor's commander art is credited in the footer like the stand-ins.
+// Visitors' commander art is credited in the footer like the stand-ins.
 addCreditSource(() => {
   const c = visitorName() ? visitorCommander() : null;
-  return c?.art ? [{ name: c.name, artist: c.artist ?? '' }] : [];
+  const own = c?.art ? [{ name: c.name, artist: c.artist ?? '' }] : [];
+  const guests = approvedGuests().flatMap((g) => (g.commander?.art ? [{ name: g.commander.name, artist: g.commander.artist ?? '' }] : []));
+  return [...own, ...guests];
 });
 
 /** Until then, the pocket after the last member is left open for them. */
@@ -187,6 +190,18 @@ function filledPockets(): HTMLElement[] {
     members.length > 0
       ? members.map((m, i) => pocket(memberCard(m, i), m.colors))
       : Array.from({ length: PLACEHOLDER_COUNT }, (_, i) => pocket(placeholderCard(i)));
+  // Visitors whose cards an officer approved, after the members, oldest first.
+  // This browser's own card is left out here: it is the visitor's pocket below.
+  const mine = myEntry()?.id;
+  const offset = members.length > 0 ? members.length : PLACEHOLDER_COUNT;
+  approvedGuests()
+    .filter((g) => g.id !== mine)
+    .forEach((g, i) => {
+      const { data, colors } = guestCard(g.name, g.commander, number(offset + i), 'Legendary Creature — Player');
+      const wrap = pocket(data, colors);
+      wrap.classList.add('guest');
+      list.push(wrap);
+    });
   const me = visitorName();
   list.push(me ? visitorPocket(me) : openPocket());
   return list;
@@ -549,6 +564,24 @@ export function initMembers(): void {
   cols = narrow.matches ? 2 : 3;
   render();
   narrow.addEventListener('change', matchLayout);
+
+  // The guest list loads when the binder comes near the screen, not with the page,
+  // so a visitor who never scrolls this far makes no request to it.
+  if (guestListOn() && stage) {
+    onGuests(() => {
+      applyArtCredits();
+      render();
+    });
+    const near = new IntersectionObserver(
+      (entries) => {
+        if (!entries.some((e) => e.isIntersecting)) return;
+        near.disconnect();
+        void loadGuests();
+      },
+      { rootMargin: '900px 0px' },
+    );
+    near.observe(stage);
+  }
 
   // When the visitor signs their card, it drops into the open pocket.
   onVisitorName((name) => {

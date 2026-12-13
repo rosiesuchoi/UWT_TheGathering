@@ -194,6 +194,11 @@
             <input id="signCommander" name="commander" type="text" maxlength="80" autocomplete="off" list="commanderList" placeholder="Start typing a name" aria-describedby="signCmdNote">
             <datalist id="commanderList"></datalist>
             <p class="signup-hint" id="signCmdNote" data-edit="join-cmdnote">Its art goes on your card in the binder, whatever set the site is showing.</p>
+            <!-- Shown only when the guest list is set up (src/content/guestlist.ts). -->
+            <div class="signup-share" id="signShareBox" hidden>
+              <label class="signup-check"><input type="checkbox" id="signShare" aria-describedby="signShareNote"> <span data-edit="join-sharelabel" data-edit-in="panel">Also put my card in the binder for everyone</span></label>
+              <p class="signup-hint" id="signShareNote" data-edit="join-sharenote">This makes it public: once an officer approves it, your name and favorite commander show on this site for anyone who visits. Nothing else is collected, and you can take your card off here at any time.</p>
+            </div>
             <p class="signup-note" id="signNote" aria-live="polite">Your name is saved in this browser only. To be added to the binder for everyone, say hello on Discord.</p>
             <button class="linkbtn" id="signClear" type="button" hidden>Take my name off</button>
           </form>

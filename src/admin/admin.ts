@@ -20,6 +20,7 @@ import { cleanHtml, MAX_TEXT, textDefaults, textOverrides } from '../ui/edits';
 import { button, el } from './dom';
 import { ConflictError, GitHubError, commitFiles, verifyToken, type FileChange } from './github';
 import { cardEditor } from './cardpanel';
+import { guestPanel } from './guestpanel';
 import { markSaved, takePending } from './photos';
 import { clubPanel, eventsPanel, membersPanel, validateContent, videosPanel } from './panels';
 import { wordsPanel } from './textpanel';
@@ -319,6 +320,7 @@ function toggleAccent(): void {
 
 const TABS: Array<{ id: string; label: string; build: (onChange: () => void) => HTMLElement }> = [
   { id: 'members', label: 'Members', build: membersPanel },
+  { id: 'guests', label: 'Guest list', build: guestPanel },
   { id: 'club', label: 'Club and nights', build: clubPanel },
   { id: 'events', label: 'Events', build: eventsPanel },
   { id: 'videos', label: 'Videos', build: videosPanel },
