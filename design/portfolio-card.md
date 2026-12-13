@@ -18,7 +18,7 @@ deploy. The goal was a page that makes you want to come to the club within ten
 seconds: a foil card you click, a deck that shuffles and deals onto a lit 3D
 table, and every section drawn as a playing card. What started as seven sections
 grew, at the club's request, into an officer panel that saves edits as a GitHub
-commit, stand-in card art for members, and fourteen favorite-set themes, ten of
+commit, stand-in card art for members, and fourteen favorite-set themes, eleven of
 them with their own opening and Easter eggs.
 
 The biggest lesson was that the plan and the log mattered as much as the code.

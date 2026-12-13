@@ -5,8 +5,8 @@ decided, what is next.
 
 ## Final Fantasy: menu windows, a crystal opening and RPG eggs; the portfolio card draft
 
-The next set theme in the list, and the start of the course wrap-up. Built and
-checked; waiting for approval before it is pushed.
+The next set theme in the list, and the start of the course wrap-up. Approved and
+pushed.
 
 **Decided**
 - Final Fantasy is Square Enix's property and the Fan Content Policy does not cover
@@ -48,8 +48,7 @@ checked; waiting for approval before it is pushed.
   measured, and the eggs use the shared 20 s timer.
 
 **Next**
-- On approval: push, check the live build. Then Tarkir: Dragonstorm, or stop adding
-  themes for the course.
+- Tarkir: Dragonstorm, or stop adding themes for the course.
 - The course: edit the portfolio card into your own words, post it, and submit the
   portfolio link on Canvas by Sunday, December 13, 11:59 PM.
 

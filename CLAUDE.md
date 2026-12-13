@@ -1029,7 +1029,7 @@ session.
    - Avatar: The Last Airbender - pushed.
    - Marvel's Spider-Man - pushed.
    - Edge of Eternities - pushed.
-   - Final Fantasy - built, waiting for approval.
+   - Final Fantasy - pushed.
    - Still to do, in order: Tarkir: Dragonstorm, Aetherdrift, Innistrad Remastered.
    - Shared by all: Easter eggs every 20 seconds - pushed.
 12. Officer cards wear popular commanders from the picked set, crossover sets
