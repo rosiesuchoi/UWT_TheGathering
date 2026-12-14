@@ -10,6 +10,9 @@ MTG @ UWT: a showcase site for a new Commander club
 **Link**
 https://rosiesuchoi.github.io/UWT_TheGathering/
 
+**Demo video** (1 min 47 s, captioned; made by demo/record.mjs)
+https://github.com/rosiesuchoi/UWT_TheGathering/blob/main/demo/mtguwt-demo.mp4
+
 **Reflection** (about 190 words)
 
 I built the website for a brand new Magic: The Gathering club at UW Tacoma,

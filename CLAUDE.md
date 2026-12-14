@@ -320,6 +320,9 @@ Bright and collectible. The card is the interface.
 - `npm run dev` - dev server at http://localhost:5173
 - `npm run build` - type-check, then production build into dist/
 - `npm run typecheck` - type-check only
+- `npm run demo` - records the demo video (demo/record.mjs) from the live site into
+  demo/mtguwt-demo.mp4 and checks with ffprobe that it runs 60-120 s.
+  `DEMO_URL=http://localhost:4174/` records a local preview instead.
 - Mockups: `python -m http.server 4173 --directory design`, then
   http://localhost:4173/mockup.html
 
@@ -1119,6 +1122,17 @@ Bright and collectible. The card is the interface.
   - Returning visitors with a saved theme see the club colors for a moment
     before the theme loads (it loads after the page).
 - design/ - concept board, approved mockup, logo sources. Reference only.
+- demo/ - the Artifact 5 demo video and the script that makes it (record.mjs).
+  Playwright (playwright-core) drives the installed Google Chrome through a scripted,
+  read-only walkthrough of the live site (it never ticks the guest-list box or signs
+  in); Chrome's screencast hands over each frame with its time; captions and the title
+  and end cards are drawn on the page, so they are burned in; ffmpeg-static builds an
+  H.264 mp4 at 1280 x 720, 30 fps; ffprobe-static checks the length (60-120 s, or the
+  run fails). Scratch frames go to demo/.frames/ (ignored). The walkthrough drives the
+  page by ids and button words (#heroFan, #setPick, #signName, #signCommander,
+  #binder, .pz-box, "Next page", "Turn the box", "Officer sign-in"): if those change,
+  update record.mjs. Scrolling waits for Lenis to settle between wheel turns, or it
+  overshoots.
 - .github/workflows/deploy.yml - builds the site and publishes it to GitHub
   Pages on every push to main. Every push to main goes live, so only push
   work that has been approved.
@@ -1327,6 +1341,10 @@ session.
      (https://rosiesuchoi.github.io/UWT_TheGathering/), a short reflection. A draft
      is in design/portfolio-card.md, to be edited into the owner's own words.
    - Submit the portfolio link on Canvas by Sunday, December 13, 11:59 PM.
+   - Demo video (its own Canvas assignment, due Wednesday, December 16, 11:59 PM):
+     60-120 s, captioned, made by a script in demo/, committed as an mp4 and linked
+     from the Artifact 5 card. Made: demo/mtguwt-demo.mp4 (about 107 s), linked from
+     design/portfolio-card.md.
 
 Verify by running the site and looking at it. If something is not working or
 was skipped, say so plainly.

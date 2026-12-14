@@ -3,6 +3,36 @@
 Newest entry first. One entry per working session: what was done, what was
 decided, what is next.
 
+## Demo video for Artifact 5
+
+The course asked for a 60-120 second captioned demo, made by a script in the
+repository's demo/ folder, committed as an mp4 and linked from the Artifact 5 card
+(its own Canvas assignment, due Wednesday, December 16).
+
+- demo/record.mjs (`npm run demo`) drives the installed Google Chrome with
+  playwright-core through a scripted walkthrough of the live site: title card, the hero,
+  the shuffle cutscene, the table, club and nights, signing a card with a favorite
+  commander, the binder showing that card with its art and turning a page, the prize box,
+  three set openings (Marvel Super Heroes, Secrets of Strixhaven, Teenage Mutant Ninja
+  Turtles), the sewer look and the Konami pizza party, the officer sign-in box, and an
+  end card. It is read-only: it never ticks the guest-list box and never signs in.
+- Captions are drawn on the page, so they are burned into the video. Chrome's screencast
+  gives every frame with its time; ffmpeg-static makes an H.264 mp4 (1280 x 720, 30 fps);
+  ffprobe-static checks the length and fails the run outside 60-120 s.
+- New dev tools: playwright-core, ffmpeg-static, ffprobe-static (no browser download;
+  it uses the Chrome already on the machine).
+- Fixed while checking the stills: button presses scrolled the page to the button (now
+  pressed through the page), the smooth scroll overshot (now each wheel turn waits for it
+  to settle), captions trailed the motion (now set before each move), the officer dialog
+  covered its caption (the caption now comes first), and the join card shows no art, so
+  the binder step now shows the visitor's card with the commander's art.
+- Result: demo/mtguwt-demo.mp4, 106.9 s, 11.4 MB, linked from design/portfolio-card.md.
+  Checked with ffprobe and by looking at stills every few seconds. Not checked: playing
+  it in a real video player with sound (it has none; captions only).
+
+Built and checked; not pushed. Still to do by the owner: link it from the real portfolio
+card and submit on Canvas.
+
 ## Teenage Mutant Ninja Turtles opening, re-cut (take-2 style)
 
 The club's own concept is kept as it was asked for (a low camera up a brick wall; ooze
