@@ -760,12 +760,19 @@ Bright and collectible. The card is the interface.
     grain over the whole page (on #themeFx), a wavy accent underline under h2s,
     "\2726" before labels, pill buttons, a rounder binder, dotted owed boxes, and
     cards in a gold-and-brown wooden frame.
-  - The opening: a round green door in a hillside (CSS shapes and a little SVG)
-    swings open on warm light, the whole scene zooms through the doorway, the
-    light floods the screen, the theme changes under it, and the light fades on
-    the new page (about 3 s). Nothing spins or transforms the real page, so it is
-    light enough for phones too. Driven by the animations' own events with a 6.5 s
-    safety skip; a press or any key skips it.
+  - The opening (anime pass; shot list in design/hob-opening-shot-list.md, about
+    3.6 s then a 0.6 s fade): letterbox bars; a held shot of dusk over three hills,
+    stars, fireflies and tall grass near the lens; a push in while the grass slides
+    out of frame and blurs (rack focus); a glint on the knob; the round green door
+    swings open on warm light, with rays turning out of the doorway and glowing
+    dust; one inverted impact frame (cream, the hills, the door's ring and a burst
+    of lines in brown ink) with a small bump; a rush through the doorway with warm
+    streaks; a warm whiteout, under which the theme changes. It plays on its own
+    cover; nothing transforms the real page. The door drawing (DOOR) is shared with
+    the hidden door egg. Stars, grass, fireflies, dust, rays and streaks come from
+    fixed seeds (src/ui/extras/seeded.ts). Ended by the whiteout's animationend, 7 s
+    safety skip; a press or any key skips it. Tall screens bring the line layers
+    in. Dev only: `__hobIntroAt(ms)`, `__hobIntroEnd()`.
   - Eggs (same rules as the others): fireflies drift up, a dragon's glow (a
     red-gold light and ripple from an edge, no dragon), a card catches the light,
     and a moonlit map whose marks nobody can read. Hidden: the Konami code

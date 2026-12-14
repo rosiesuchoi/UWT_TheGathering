@@ -43,11 +43,6 @@ html[data-set="hob"] main .face { box-shadow: 0 0 0 3px color-mix(in srgb, var(-
 @keyframes hob-in { from { opacity: 0; } }
 @keyframes hob-out { to { opacity: 0; } }
 
-/* Everything but the light is one scene, so walking through the door is one zoom. */
-.hob-scene { position: absolute; inset: 0; transform-origin: 50% 60%; animation: hob-walk .9s cubic-bezier(.6, 0, .9, .4) 1.45s both; }
-@keyframes hob-walk { from { transform: scale(1); } to { transform: scale(10); } }
-.hob-sky { position: absolute; inset: 0; background: linear-gradient(180deg, #223a52 0%, #6a8fa8 42%, #f1c981 76%); }
-.hob-hill { position: absolute; inset: 0; width: 100%; height: 100%; }
 
 .hob-frame { --d: min(34vmin, 300px); position: absolute; left: 50%; top: 60%; width: var(--d); aspect-ratio: 1; translate: -50% -50%; border-radius: 50%; perspective: 900px;
   background: radial-gradient(circle, #fff0bd 0%, #ffbd62 55%, #c96f1c 100%);
@@ -59,10 +54,78 @@ html[data-set="hob"] main .face { box-shadow: 0 0 0 3px color-mix(in srgb, var(-
 .hob-knob { position: absolute; left: 50%; top: 50%; width: 14%; aspect-ratio: 1; translate: -50% -50%; border-radius: 50%; background: radial-gradient(circle at 35% 30%, #fff1b0, #d9b64a 55%, #7a5a14); box-shadow: 0 2px 6px rgba(0, 0, 0, .5); }
 @keyframes hob-open { from { transform: rotateY(0); } to { transform: rotateY(-105deg); } }
 
-/* The light floods the whole screen as we step through. The page changes under it. */
-.hob-light { position: absolute; inset: 0; opacity: 0; background: radial-gradient(circle at 50% 60%, #fff6d8 0%, #ffd98a 42%, rgba(255, 184, 77, 0) 88%); animation: hob-flood .55s ease-in 1.95s both; }
-@keyframes hob-flood { to { opacity: 1; } }
-@media (max-width: 700px) { .hob-frame { --d: 56vmin; } }
+
+/* The opening (anime pass; design/hob-opening-shot-list.md). Times are absolute
+   delays from the pick. The push uses the scale property, the rush through the
+   door the transform, and the bump the translate property, so they never fight. */
+.hob-intro svg { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
+.hob-i-stage, .hob-i-ink { position: absolute; inset: 0; }
+.hob-i-stage { transform-origin: 50% 60%;
+  animation: hob-i-push 1.25s cubic-bezier(.3, 0, .2, 1) .2s both, hob-i-bump .26s steps(1, end) 2.2s both, hob-i-walk .77s cubic-bezier(.6, 0, .9, .4) 2.33s forwards; }
+@keyframes hob-i-push { from { scale: 1; } to { scale: 1.32; } }
+@keyframes hob-i-bump { 0% { translate: 0 0; } 25% { translate: -7px 5px; } 50% { translate: 6px -4px; } 75% { translate: -3px 2px; } 100% { translate: 0 0; } }
+@keyframes hob-i-walk { from { transform: scale(1); } to { transform: scale(11); } }
+
+/* Establishing shot: dusk, the first stars, the hill. */
+.hob-i-sky { position: absolute; inset: 0; background: linear-gradient(180deg, #1a2c48 0%, #4d6f93 40%, #e7b36d 74%, #f6d08e 84%); }
+.hob-i-stars { animation: hob-i-twinkle 1.6s ease-in-out infinite alternate; }
+@keyframes hob-i-twinkle { from { opacity: .55; } to { opacity: 1; } }
+
+/* The round door opens later here than in the small door egg. */
+.hob-intro .hob-door { animation-delay: 1.45s; animation-duration: .75s; }
+
+/* A four-pointed glint on the knob. */
+.hob-i-glint { position: absolute; left: 50%; top: 60%; width: 11vmin; aspect-ratio: 1; translate: -50% -50%; opacity: 0; animation: hob-i-glint .32s ease-out 1.13s both; }
+.hob-i-glint::before, .hob-i-glint::after { content: ""; position: absolute; left: 50%; top: 50%; translate: -50% -50%; border-radius: 50%; background: radial-gradient(closest-side, #fff, rgba(255, 240, 190, .85) 35%, transparent); }
+.hob-i-glint::before { width: 100%; height: 9%; }
+.hob-i-glint::after { width: 9%; height: 100%; }
+@keyframes hob-i-glint { 0% { opacity: 0; scale: .2; rotate: 0deg; } 40% { opacity: 1; scale: 1.1; } 100% { opacity: 0; scale: .6; rotate: 45deg; } }
+
+/* Rays turn slowly out of the open doorway (the svg's middle sits on the door). */
+.hob-i-rays { top: 10%; opacity: 0; mix-blend-mode: screen; transform-origin: 50% 50%;
+  -webkit-mask-image: radial-gradient(circle at 50% 50%, #000 12%, transparent 62%); mask-image: radial-gradient(circle at 50% 50%, #000 12%, transparent 62%);
+  animation: hob-i-on .5s ease-out 1.55s forwards, hob-i-turn 6s linear 1.55s infinite; }
+.hob-i-rays line { stroke: #ffd98a; stroke-linecap: round; opacity: .4; }
+@keyframes hob-i-on { to { opacity: 1; } }
+@keyframes hob-i-turn { to { rotate: 25deg; } }
+
+/* Dust glowing in the light, and fireflies over the hill. */
+.hob-i-motes i, .hob-i-flies i { position: absolute; width: var(--s); aspect-ratio: 1; border-radius: 50%; translate: -50% -50%; opacity: 0; }
+.hob-i-motes i { background: radial-gradient(circle, #fff8dc, rgba(255, 217, 138, .6) 50%, transparent 72%); animation: hob-i-mote 1.6s ease-out calc(1600ms + var(--t)) both; }
+@keyframes hob-i-mote { 0% { opacity: 0; transform: none; } 30% { opacity: .95; } 100% { opacity: 0; transform: translate(var(--dx), var(--dy)); } }
+.hob-i-flies { position: absolute; inset: 0; animation: hob-i-gone .3s ease-in 2.2s forwards; }
+.hob-i-flies i { background: radial-gradient(circle, #fffbd0 0 18%, rgba(236, 240, 120, .75) 34%, transparent 70%); animation: hob-i-fly 2.2s ease-in-out var(--t) infinite alternate; }
+@keyframes hob-i-fly { 0% { opacity: .35; transform: none; } 50% { opacity: 1; } 100% { opacity: .45; transform: translate(var(--dx), var(--dy)); } }
+@keyframes hob-i-gone { to { opacity: 0; } }
+
+/* Tall grass near the lens: it sways, then slides out of frame and blurs as the focus racks onto the door. */
+.hob-i-grass { transform-origin: 50% 100%; animation: hob-i-sway 1.8s ease-in-out infinite alternate, hob-i-pass 1.25s cubic-bezier(.4, 0, .2, 1) .2s both; }
+@keyframes hob-i-sway { from { transform: skewX(-2deg); } to { transform: skewX(2.5deg); } }
+@keyframes hob-i-pass { 0% { translate: 0 0; scale: 1; filter: none; } 55% { filter: blur(2px); } 100% { translate: 0 42%; scale: 1.5; filter: blur(7px); } }
+
+/* Warm streaks race out past us as we go through the door. */
+.hob-i-streaks { top: 10%; opacity: 0; animation: hob-i-on .01s linear 2.33s forwards; }
+.hob-i-streaks line { stroke: #fff1c9; stroke-linecap: round; stroke-dasharray: .22 1; stroke-dashoffset: .22; animation: hob-i-streak .5s cubic-bezier(.5, 0, 1, .5) calc(2330ms + var(--t)) infinite; }
+@keyframes hob-i-streak { to { stroke-dashoffset: -1; } }
+
+/* The impact frame: one held, inverted frame in dark brown ink on cream, matched to the pushed-in camera. */
+.hob-i-ink { opacity: 0; background: #fff1cf; scale: 1.32; transform-origin: 50% 60%; animation: hob-i-impact .13s linear 2.2s forwards; }
+.hob-i-rays.ink { opacity: 1; mix-blend-mode: normal; animation: none; -webkit-mask-image: none; mask-image: none; }
+.hob-i-rays.ink line { stroke: #2a170a; opacity: 1; }
+.hob-i-ring { position: absolute; left: 50%; top: 60%; width: min(34vmin, 300px); aspect-ratio: 1; translate: -50% -50%; border-radius: 50%; background: #fff8e2;
+  box-shadow: 0 0 0 clamp(10px, 2vmin, 18px) #2a170a, 0 0 0 clamp(14px, 2.8vmin, 26px) #1a0e05; }
+@keyframes hob-i-impact { 0%, 99% { opacity: 1; } 100% { opacity: 0; } }
+
+/* Letterbox bars, and the warm whiteout under which the page changes. */
+.hob-i-bars::before, .hob-i-bars::after { content: ""; position: absolute; left: 0; right: 0; height: 9vh; background: #0d0905; animation: hob-i-bar .3s ease-out both; }
+.hob-i-bars::before { top: 0; --from: -100%; }
+.hob-i-bars::after { bottom: 0; --from: 100%; }
+@keyframes hob-i-bar { from { translate: 0 var(--from); } to { translate: 0 0; } }
+.hob-i-flash { position: absolute; inset: 0; opacity: 0; background: radial-gradient(circle at 50% 60%, #fffaf0 0 40%, #ffe3a3 65%, rgba(255, 200, 110, 0) 85%); animation: hob-i-flash .7s ease-in 2.9s forwards; }
+@keyframes hob-i-flash { 0% { opacity: 0; transform: scale(.4); } 60% { opacity: 1; } 100% { opacity: 1; transform: scale(3); } }
+@media (max-width: 700px) { .hob-frame, .hob-i-ring { --d: 56vmin; } .hob-i-ring { width: 56vmin; } .hob-i-grass { filter: none; } }
+/* Tall screens: bring the rays, streaks and ink lines in, so they start at the door and not off screen. */
+@media (max-aspect-ratio: 1/1) { .hob-i-rays, .hob-i-streaks { scale: .6; transform-origin: 50% 50%; } }
 
 /* ---- Eggs ---------------------------------------------------------------------- */
 /* Fireflies: soft lights drift up and fade. */

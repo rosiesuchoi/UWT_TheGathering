@@ -3,6 +3,33 @@
 Newest entry first. One entry per working session: what was done, what was
 decided, what is next.
 
+## The Hobbit opening, re-cut in an anime style
+
+Third of the set openings re-cut, after Reality Fracture and Star Trek. The old one
+was a door opening and one plain zoom. Built and checked; waiting for approval to
+push.
+
+**What changed**
+- A new opening from a shot list (design/hob-opening-shot-list.md): a held shot of
+  the hill at dusk with fireflies and tall grass, a push in with the grass blurring
+  past, a glint on the knob, the round door opening on turning rays and glowing
+  dust, an inverted impact frame in brown ink, a rush through the doorway with warm
+  streaks, and a warm whiteout. About 3.6 s plus the fade.
+- Still all our own drawings and generic motifs, as the club chose for this set: no
+  names, characters, quoted lines or lettering from the books or films.
+- Every star, blade of grass, firefly, speck of dust, ray and streak is its own
+  piece, from a fixed seed. The door is the same drawing the hidden door egg uses.
+
+**Checked**
+- Frames of every shot on desktop and phone. Fixed the grass being hard to see
+  (taller and darker) and the fireflies being too small; on tall screens the rays,
+  streaks and ink lines now start at the door instead of off screen.
+- A real-time run: the cover left at 4.25 s, ended by the whiteout, with the theme
+  on. A press skips in about 0.6 s and the theme still changes. The door egg still
+  opens and says its line. Reduced motion: no opening. No console errors; build
+  clean.
+- Not checked: a slow phone's frame rate.
+
 ## Star Trek opening, re-cut in an anime style
 
 Second of the set openings re-cut after the Reality Fracture pilot. The old one had

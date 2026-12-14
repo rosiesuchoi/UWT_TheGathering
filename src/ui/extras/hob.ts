@@ -3,10 +3,10 @@
 // theme (src/ui/themes.ts). Styles, including the warm handmade look, are in
 // src/styles/hob.css.
 //
-// The opening: a round green door in a hillside swings open on warm light; we
-// walk through it (the whole scene zooms), the light floods the screen, the
-// theme changes under the light, and the light fades on the new page. Any click
-// or key skips it.
+// The opening (design/hob-opening-shot-list.md): dusk over the hill, a push in
+// past the grass, a glint on the knob, the round door opening on rays and dust, an
+// inverted impact frame, a rush through the doorway and a warm whiteout, under
+// which the theme changes. Any click or key skips it.
 //
 // The eggs, one at a time, every 35 to 80 seconds while the tab is visible and
 // nobody is editing:
@@ -23,6 +23,7 @@
 import '../../styles/hob.css';
 import type { Extras } from '../themes';
 import { EGG_EVERY_MS, EGG_RETRY_MS } from './timing';
+import { radialLines, seeded, starField } from './seeded';
 
 const html = document.documentElement;
 
@@ -36,24 +37,84 @@ const div = (className: string, markup = ''): HTMLDivElement => {
 
 const DOOR = '<div class="hob-frame"><div class="hob-door"><span class="hob-knob"></span></div></div>';
 
-const SCENE = `<div class="hob-scene">
-  <div class="hob-sky"></div>
-  <svg class="hob-hill" viewBox="0 0 1000 600" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
-    <path d="M0 360 C120 300 260 330 380 350 C520 372 640 300 780 320 C880 334 950 350 1000 340 L1000 600 L0 600Z" fill="#3f6b3a"/>
-    <path d="M0 430 C140 380 300 400 440 420 C600 442 760 380 1000 410 L1000 600 L0 600Z" fill="#2f5a2c"/>
-    <path d="M0 520 C200 480 420 500 620 520 C800 536 920 510 1000 500 L1000 600 L0 600Z" fill="#244a24"/>
-  </svg>
-  ${DOOR}
-</div><div class="hob-light"></div>`;
-
 // ---- The opening ------------------------------------------------------------
+// Cut like a TV anime opening (shot list: design/hob-opening-shot-list.md): a held
+// shot of the hill at dusk, a push in with the grass blurring past, a glint on the
+// knob, the door opening on rays and glowing dust, an inverted impact frame, a rush
+// through the doorway and a warm whiteout, under which the page changes. Our own
+// drawings and generic motifs only.
 
-const SAFETY_MS = 6500;
+const W = 1600;
+const H = 900;
+const SAFETY_MS = 7000;
 let introActive = false;
 
+const HILLS = (fills: [string, string, string]): string =>
+  `<path d="M0 360 C120 300 260 330 380 350 C520 372 640 300 780 320 C880 334 950 350 1000 340 L1000 600 L0 600Z" fill="${fills[0]}"/>` +
+  `<path d="M0 430 C140 380 300 400 440 420 C600 442 760 380 1000 410 L1000 600 L0 600Z" fill="${fills[1]}"/>` +
+  `<path d="M0 520 C200 480 420 500 620 520 C800 536 920 510 1000 500 L1000 600 L0 600Z" fill="${fills[2]}"/>`;
+
+/** Tall grass along the bottom edge, each blade its own height and lean. */
+function grass(rand: () => number): string {
+  let out = '';
+  for (let i = 0; i < 110; i++) {
+    const x = (i / 110) * W + rand() * 14;
+    const h = 150 + rand() * 190;
+    const lean = (rand() - 0.5) * 90;
+    const w = 5 + rand() * 7;
+    const shade = rand() < 0.5 ? '#0b1a0d' : '#122614';
+    out += `<path d="M${(x - w).toFixed(0)} ${H} Q${(x + lean * 0.4).toFixed(0)} ${(H - h * 0.55).toFixed(0)} ${(x + lean).toFixed(0)} ${(H - h).toFixed(0)} Q${(x + lean * 0.3 + w).toFixed(0)} ${(H - h * 0.5).toFixed(0)} ${(x + w).toFixed(0)} ${H}Z" fill="${shade}"/>`;
+  }
+  return out;
+}
+
+/** Small glowing dots, each its own place, size and drift (fireflies, or dust in the light). */
+function glows(rand: () => number, count: number, cls: string, area: [number, number, number, number], sizes: [number, number]): string {
+  let out = '';
+  for (let i = 0; i < count; i++) {
+    const [x0, y0, x1, y1] = area;
+    const x = x0 + rand() * (x1 - x0);
+    const y = y0 + rand() * (y1 - y0);
+    const size = sizes[0] + rand() * (sizes[1] - sizes[0]);
+    const dx = Math.round((rand() - 0.5) * 60);
+    const dy = Math.round(-40 - rand() * 90);
+    const t = Math.round(rand() * 900);
+    out += `<i class="${cls}" style="left:${x.toFixed(1)}%;top:${y.toFixed(1)}%;--s:${size.toFixed(1)}px;--dx:${dx}px;--dy:${dy}px;--t:${t}ms"></i>`;
+  }
+  return out;
+}
+
+function introMarkup(): string {
+  const svg = (cls: string, body: string, view = `0 0 ${W} ${H}`, fit = 'xMidYMid slice'): string =>
+    `<svg class="${cls}" viewBox="${view}" preserveAspectRatio="${fit}" aria-hidden="true">${body}</svg>`;
+  const stars = starField(seeded(61), 46, W, H * 0.45, [0.8, 1.8]);
+  const rays = radialLines(seeded(67), 22, { w: W, h: H, inner: [120, 170], weight: [10, 34] });
+  const streaks = radialLines(seeded(71), 56, { w: W, h: H, inner: [160, 360], weight: [2, 6], delay: 200 });
+  const ink = radialLines(seeded(73), 40, { w: W, h: H, inner: [230, 420], weight: [2, 9] });
+  return (
+    `<div class="hob-i-stage">` +
+    `<div class="hob-i-sky"></div>` +
+    svg('hob-i-stars', stars) +
+    svg('hob-i-hill', HILLS(['#3f6b3a', '#2f5a2c', '#244a24']), '0 0 1000 600', 'xMidYMax slice') +
+    svg('hob-i-rays', rays) +
+    DOOR +
+    `<i class="hob-i-glint"></i>` +
+    `<div class="hob-i-motes">${glows(seeded(79), 26, 'mote', [38, 40, 62, 80], [3, 9])}</div>` +
+    `<div class="hob-i-flies">${glows(seeded(83), 18, 'fly', [4, 30, 96, 80], [9, 16])}</div>` +
+    svg('hob-i-grass', grass(seeded(89))) +
+    `</div>` +
+    svg('hob-i-streaks', streaks) +
+    `<div class="hob-i-ink">` +
+    svg('hob-i-hill', HILLS(['#3a2412', '#2e1b0c', '#24150a']), '0 0 1000 600', 'xMidYMax slice') +
+    svg('hob-i-rays ink', ink) +
+    `<i class="hob-i-ring"></i></div>` +
+    `<div class="hob-i-bars"></div><div class="hob-i-flash"></div>`
+  );
+}
+
 function intro(reveal: () => void): { done: Promise<void>; skip: () => void } {
-  const root = div('hob-intro', SCENE);
-  const scene = root.querySelector<HTMLElement>('.hob-scene')!;
+  const root = div('hob-intro', introMarkup());
+  const flash = root.querySelector<HTMLElement>('.hob-i-flash')!;
   document.body.append(root);
   introActive = true;
 
@@ -87,9 +148,9 @@ function intro(reveal: () => void): { done: Promise<void>; skip: () => void } {
     timers.push(window.setTimeout(end, 650));
   }
 
-  // The zoom through the door ends: the screen is full of light, so change the page now and fade.
-  scene.addEventListener('animationend', (e) => {
-    if (e.target !== scene || e.animationName !== 'hob-walk') return;
+  // The whiteout fills the screen: change the page under it, then fade the light.
+  flash.addEventListener('animationend', (e) => {
+    if (e.animationName !== 'hob-i-flash') return;
     doReveal();
     root.classList.add('is-out');
   });
@@ -102,6 +163,7 @@ function intro(reveal: () => void): { done: Promise<void>; skip: () => void } {
   timers.push(window.setTimeout(skip, SAFETY_MS));
   return { done, skip };
 }
+
 
 // ---- Eggs -------------------------------------------------------------------
 
@@ -293,8 +355,26 @@ function startEggs(): () => void {
   };
 }
 
-// Development only: lets a test play an egg at a chosen moment (window.__hobEgg('map')).
-if (import.meta.env.DEV) Object.assign(window, { __hobEgg: play });
+// Development only: play an egg at a chosen moment (window.__hobEgg('map')), or
+// freeze the opening at a moment to look at one frame: __hobIntroAt(1500), then
+// __hobIntroEnd().
+if (import.meta.env.DEV) {
+  let frozen: { skip: () => void } | null = null;
+  const at = (ms: number): number => {
+    if (!document.querySelector('.hob-intro')) frozen = intro(() => {});
+    const anims = document.querySelector('.hob-intro')?.getAnimations({ subtree: true }) ?? [];
+    anims.forEach((anim) => {
+      anim.pause();
+      anim.currentTime = ms;
+    });
+    return anims.length;
+  };
+  const stop = (): void => {
+    frozen?.skip();
+    frozen = null;
+  };
+  Object.assign(window, { __hobEgg: play, __hobIntroAt: at, __hobIntroEnd: stop });
+}
 
 const extras: Extras = { intro, startEggs };
 export default extras;
