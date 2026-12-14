@@ -3,7 +3,40 @@
 Newest entry first. One entry per working session: what was done, what was
 decided, what is next.
 
-## Marvel Super Heroes opening, re-cut in an anime style
+## Marvel Super Heroes opening, take 2
+
+Before pushing take 1, the owner asked for a brutally honest review as a studio
+director would give it, and a full rework if it scored under 7. It scored about 6 as a
+web intro and 4 as anime: the hero was one stiff stick-figure drawing slid across the
+screen, the "smears" were blurred copies, the climax was a sound word, the city was
+flat and the cover was a still. Take 1 was never pushed. Take 2 (shot list rewritten,
+design/msh-opening-shot-list.md):
+
+- Our hero is redrawn on a small pose rig (rounded limbs, a torso, a club-purple cape,
+  gold rim light) as key poses that cut on twos: a crouch on a roof's edge with the
+  cape fluttering, a wind-up, the launch, a smear drawing (stretched along the motion,
+  the arm drawn three times, a trail), the top of the jump, a foreshortened punch at
+  the camera, and a landing pose for the cover. Still a plain nameless figure: no
+  emblem, mask or costume details.
+- The city has five layers panning at different speeds, haze, lit windows, a rooftop
+  with a water tower and a blinking antenna; the leap kicks up dust and speed lines.
+- A cut to the top of the jump against a huge moon, clouds falling past.
+- The punch is the climax: the fist grows in steps to fill the screen, then one
+  gold-on-black impact frame, then "WHAM!", two shockwaves and debris with shake on
+  twos.
+- A diagonal panel cut onto our cover, now showing his landing pose in a burst of
+  light; its words slam in one after another.
+- Fixed while checking: the fist first read as a ball and the cape as an umbrella
+  (redrawn with knuckles, finger lines, a wrapped thumb and flaring cape flaps); the
+  capes were thin; the hero vanished into the cover's skyline (now lit by a burst).
+- Checked: every shot frozen on desktop and phone, a real-time run (the cover left at
+  5.8 s with the theme on), a click skips it in 0.63 s, reduced motion shows no
+  opening and no eggs, the streak egg flies the new pose and cleans up, no console
+  errors, clean build. Not checked: smoothness on a slow phone.
+
+Built and checked; waiting for approval to push.
+
+## Marvel Super Heroes opening, take 1 (not pushed)
 
 The old opening was a cover that turned like a page onto three panels. Re-cut with the
 same anime techniques as the others, all in generic comic-book language and our own
@@ -23,7 +56,7 @@ design/msh-opening-shot-list.md.
   the theme on), Escape skips it in about 0.6 s, reduced motion shows no opening and
   no eggs, no console errors, clean build. Not checked: smoothness on a slow phone.
 
-Built and checked; waiting for approval to push.
+Reviewed before pushing and replaced by take 2 (above).
 
 ## The Hobbit opening, re-cut in an anime style
 

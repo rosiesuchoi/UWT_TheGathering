@@ -793,19 +793,25 @@ Bright and collectible. The card is the interface.
     section paints its own dark background with a shorthand, so msh.css gives it
     its color back. Small motions use steps() ("on twos", the way comics-on-screen
     move). The pink and cyan plate inks are fixed colors on purpose.
-  - The opening (anime pass; shot list in design/msh-opening-shot-list.md, about
-    3.9 s then a 0.6 s fade): letterbox bars; a held night panel (our skyline, a
-    moon, a halftone sky) with a yellow caption built from club.json; our caped
-    silhouette leaps across with two smear ghosts and concentration lines closing in;
-    one impact frame (black, the figure and a burst of lines in gold); a "WHAM!"
-    starburst slams in on steps with the camera shaking on twos; a diagonal panel cut
-    opens onto our cover, which pushes in, catches a gold rim light and racks out of
-    focus; a gold-white whiteout, under which the theme changes. It plays on its own
-    cover. The lines and the burst come from fixed seeds (src/ui/extras/seeded.ts), so
-    every run is the same; the eggs' bursts stay random. The cover's title and nights
-    come from club.json as text (never markup). Ended by the whiteout's animationend,
-    7 s safety skip; a press or any key skips it. Under reduced motion there is no
-    opening. Dev only: `__mshIntroAt(ms)`, `__mshIntroEnd()`.
+  - The opening (anime pass, take 2; shot list in design/msh-opening-shot-list.md,
+    about 5.1 s then a 0.6 s fade). Our hero is a plain nameless caped figure (no
+    emblem, mask or costume details) drawn as key poses on a small rig in msh.ts
+    (Pose, bodyOf, lit: rounded limbs, a torso, a club-purple cape, gold rim light):
+    CROUCH_1/2, WIND, LAUNCH, smear(), HANG_1/2, PUNCH (and PUNCH_GOLD for the impact
+    frame), LAND. Each pose is its own group, shown only while its own animation runs
+    (no fill mode), so poses cut, never cross-fade; the capes swap on twos. Shots: the
+    city in five panning layers with our hero crouched on a roof's edge and a caption
+    from club.json; the wind-up, launch and smear as he leaps out of frame; a cut to the
+    top of the jump against a huge moon (clouds fall past); the punch at the camera,
+    the fist growing in steps; one gold-on-black impact frame; "WHAM!", shockwaves and
+    debris with shake on twos; a diagonal panel cut onto our cover (his landing pose,
+    lit by a burst) whose words slam in one by one; a push with rim light and rack
+    focus; a gold-white whiteout under which the theme changes. Lines, stars, windows
+    and debris come from fixed seeds; the eggs' bursts stay random. The streak egg's
+    flyer is the LAUNCH pose. Ended by the whiteout's animationend, 8 s safety skip; a
+    press or any key skips it. Under reduced motion there is no opening. Dev only:
+    `__mshIntroAt(ms)`, `__mshIntroEnd()`, `__mshPoses()` (every key pose side by
+    side; click to close).
   - The hammer: our own plain hammer hangs from a strap on the pointer and swings
     behind it (a small spring in a requestAnimationFrame loop that stops when
     everything is still). A press pops a starburst. Mouse or pen only, never touch,
