@@ -6,8 +6,7 @@ decided, what is next.
 ## The Hobbit opening, re-cut in an anime style
 
 Third of the set openings re-cut, after Reality Fracture and Star Trek. The old one
-was a door opening and one plain zoom. Built and checked; waiting for approval to
-push.
+was a door opening and one plain zoom. Built, checked, approved and pushed.
 
 **What changed**
 - A new opening from a shot list (design/hob-opening-shot-list.md): a held shot of
