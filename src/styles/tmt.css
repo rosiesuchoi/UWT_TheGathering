@@ -84,10 +84,28 @@ html[data-set="tmt"] :is(.phases, .tally) { box-shadow: 0 0 0 2px #43c926; }
 @keyframes tmt-bar { from { transform: translateY(var(--from)); } }
 
 /* The camera sits low in the bottom-right corner and tilts up after the shadows. */
-.tmt-dolly { position: absolute; inset: 0; transform-origin: 72% 88%; animation: tmt-push 4.4s ease-in-out both; }
+.tmt-dolly { position: absolute; inset: 0; transform-origin: 72% 88%;
+  animation: tmt-push 4.4s ease-in-out both, tmt-impact .12s steps(1, end) 1.62s, tmt-quake .36s steps(1, end) 1.74s, tmt-quake2 .6s steps(1, end) 2.1s; }
+/* Impact frame (one window): the wall burns white and the shadows go black. */
+@keyframes tmt-impact { from, to { filter: grayscale(1) brightness(3.4) contrast(6); } }
+/* Shake on twos (the translate property, so it adds to the push's transform). */
+@keyframes tmt-quake { 0% { translate: -4px 2px; } 25% { translate: 4px -2px; } 50% { translate: -3px -2px; } 75% { translate: 2px 2px; } 100% { translate: 0 0; } }
+@keyframes tmt-quake2 {
+  0% { translate: -12px 6px; } 14% { translate: 10px -8px; } 28% { translate: -9px -5px; } 42% { translate: 8px 6px; }
+  57% { translate: -6px 3px; } 71% { translate: 4px -3px; } 85% { translate: -2px 1px; } 100% { translate: 0 0; }
+}
+/* Ink lines in the impact frame; light lines closing in during the growth. */
+.tmt-ink, .tmt-speed { position: absolute; inset: 0; width: 100%; height: 100%; z-index: 1; pointer-events: none; opacity: 0; }
+.tmt-ink line { stroke: #0b1a10; stroke-linecap: round; }
+.tmt-speed line { stroke: #e2ffc4; stroke-linecap: round; }
+.tmt-ink { animation: tmt-win .12s linear 1.62s; }
+.tmt-speed { mix-blend-mode: screen; animation: tmt-close .6s ease-out 2.1s; }
+@keyframes tmt-win { from, to { opacity: 1; } }
+@keyframes tmt-close { from { opacity: .3; scale: 1.35; } 30% { opacity: .85; } to { opacity: 0; scale: 1; } }
 @keyframes tmt-push { from { transform: translate(0, -2%) scale(1.03) rotate(.6deg); } to { transform: translate(-1%, 4%) scale(1.13) rotate(-1.4deg); } }
 .tmt-svg { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
 .tmt-baby, .tmt-splash { transform-box: fill-box; }
+@media (prefers-reduced-motion: reduce) { .tmt-dolly { animation: none; } }
 .tmt-teen, .tmt-drum { transform-box: view-box; }
 
 /* Only shadows: soft-edged, nearly black, on the lit wall. */
@@ -126,13 +144,18 @@ html[data-set="tmt"] :is(.phases, .tally) { box-shadow: 0 0 0 2px #43c926; }
 @keyframes tmt-flashpulse { 0% { opacity: 0; } 25% { opacity: .85; } 100% { opacity: 0; } }
 
 /* The four little shapes shake as the ooze soaks in, then vanish... */
-.tmt-baby { transform-origin: 50% 100%; animation: tmt-shake .45s steps(7, end) 1.68s both, tmt-gone .2s ease-in 2.05s forwards; }
+.tmt-baby { transform-origin: 50% 100%; animation: tmt-shake .42s steps(7, end) 1.74s both, tmt-gone .01s linear calc(2.1s + var(--i) * .1s) forwards; }
 @keyframes tmt-shake { 0%, 100% { transform: translate(0, 0) scale(1); } 20% { transform: translate(-3px, 0) scale(1.1); } 40% { transform: translate(3px, -2px) scale(1.25); } 60% { transform: translate(-3px, 0) scale(1.4); } 80% { transform: translate(3px, -2px) scale(1.6); } }
-@keyframes tmt-gone { to { opacity: 0; transform: scale(1.8); } }
-/* ...and four teenage shadows shoot up in their place, one after another. */
-.tmt-teen { transform-origin: 0 0; opacity: 0; animation: tmt-grow .7s cubic-bezier(.25, .9, .35, 1) calc(2.05s + var(--i) * .14s) both; }
-/* A shadow thrown from a low light stretches up the wall as it grows, then settles. */
-@keyframes tmt-grow { 0% { opacity: 0; transform: scale(.14); } 10% { opacity: 1; } 65% { transform: scale(1.04, 1.16); } 100% { opacity: 1; transform: scale(1); } }
+@keyframes tmt-gone { to { opacity: 0; } }
+/* ...and they grow one after another, cutting through drawings on twos: half grown,
+   a smear stretched up the wall, then the grown pose with a two-step settle. Each
+   drawing shows only while its own animation runs (no fill mode), so they cut. */
+.tmt-mid, .tmt-smear, .tmt-teen { opacity: 0; }
+.tmt-mid { animation: tmt-win .12s linear calc(2.1s + var(--i) * .1s); }
+.tmt-smear { animation: tmt-win .08s linear calc(2.22s + var(--i) * .1s); }
+.tmt-teen { transform-origin: 0 0; animation: tmt-land .17s steps(2, end) calc(2.3s + var(--i) * .1s) forwards; }
+@keyframes tmt-land { from { opacity: 1; transform: scale(1.05, 1.12); } to { opacity: 1; transform: scale(1); } }
+.tmt-mid, .tmt-smear { transform-box: view-box; }
 
 /* The light floods the screen; the page changes under it. */
 .tmt-flood { position: absolute; inset: 0; z-index: 2; opacity: 0; pointer-events: none; background: radial-gradient(circle at 50% 60%, #fbffe0 0%, #c8ff8a 40%, #7cff3c 100%); animation: tmt-flood .6s ease-in 3.75s both; }

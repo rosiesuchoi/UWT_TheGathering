@@ -846,12 +846,18 @@ Bright and collectible. The card is the interface.
     right in front of the camera is out of focus (blur). Only shadows show: a drum's
     shadow tips over, glowing ooze droplets (teardrops that stretch as they fall,
     nine per turtle from a seeded random, so every run is the same) shower down and
-    splat behind the lip; green light floods up the wall (a screen-blended wash); four tiny turtle
-    shadows shake, then stretch up the wall into four big mutant shapes that lean
-    toward the top left, while the camera tilts up after them. The light floods the
-    screen and the theme changes under it. Portrait screens get a tighter row and
-    viewBox. Driven by the flood's animationend with an 8 s safety skip; a press or
-    any key skips it. Skipped under reduced motion.
+    splat behind the lip; one impact frame (the wall burns white, the shadows go
+    black, ink lines burst out); green light floods up the wall (a screen-blended wash)
+    and four tiny turtle shadows shake with the camera shaking on twos; then each grows,
+    0.1 s after the one before, by cutting through drawn key poses on twos (MID, a
+    half-grown hunched shape; SMEAR, the grown shape stretched up the wall; then its
+    grown pose with a two-step settle) while light lines close in and the camera shakes
+    harder; four big mutant shapes lean toward the top left as the camera tilts up after
+    them. The light floods the screen and the theme changes under it. Shot list:
+    design/tmt-opening-shot-list.md. Portrait screens get a tighter row and viewBox.
+    Driven by the flood's animationend with an 8 s safety skip; a press or any key
+    skips it. Skipped under reduced motion. Dev only: `__tmtIntroAt(ms)`,
+    `__tmtIntroEnd()`, `__tmtPoses()`.
   - The pizza box: a spinning CSS 3D box (six faces, one lid drawing) fixed in the
     corner where the 3D deck rests. While it is on, `fx.restingHidden` is true and
     the deck's group is hidden at rest (`DeckFx.setRestingHidden`, applied again when

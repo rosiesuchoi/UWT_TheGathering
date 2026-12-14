@@ -8,9 +8,10 @@
 // low in the bottom-right corner, looking up a cold blue brick wall. The ledge's
 // near lip hides the turtles; only their shadows show. A drum's shadow tips over
 // and glowing ooze pours down, splits into four streams and falls behind the lip
-// onto four tiny turtles. Green light floods up the wall from the splash, the
-// four little shadows shake, then stretch up the wall into four big teenage
-// shapes as the camera tilts up after them. The light floods
+// onto four tiny turtles: one impact frame. Green light floods up the wall from the
+// splash, the four little shadows shake, then grow one after another through drawn
+// key poses on twos (half grown, a smear, grown) with the camera shaking and lines
+// closing in (shot list: design/tmt-opening-shot-list.md), as the camera tilts up. The light floods
 // the screen, the theme changes under it, and we are in the sewer. Any click or
 // key skips it.
 //
@@ -35,6 +36,7 @@ import { club } from '../../content';
 import { fx } from '../../core/fx';
 import '../../styles/tmt.css';
 import type { Extras } from '../themes';
+import { radialLines, seeded } from './seeded';
 import { EGG_EVERY_MS, EGG_RETRY_MS } from './timing';
 
 const html = document.documentElement;
@@ -108,6 +110,24 @@ const POSES = [
    <path d="M64 204 C56 236 44 262 32 286 L24 304 L66 304 L64 292 C70 268 80 242 86 214Z"/>`,
 ];
 
+/**
+ * Half grown, the in-between drawing of the growth (same box as BODY, feet at y = 300):
+ * hunched, the shell already big, the head pushed forward, knees bent, arms out for
+ * balance. Our own drawing.
+ */
+const MID = `
+  <path d="M14 214 C4 172 34 136 78 138 C112 140 126 172 120 210 L104 252 L28 250 C20 240 16 228 14 214Z"/>
+  <path d="M10 226 L-6 238 L14 236Z"/>
+  <path d="M100 150 C108 132 136 128 148 142 C156 152 152 166 140 170 L150 176 C146 184 132 186 120 182 L106 188 C100 176 98 162 100 150Z"/>
+  <path d="M102 196 C122 196 140 208 148 226 L162 228 L160 244 L140 242 C132 226 118 218 96 216Z"/>
+  <path d="M40 206 C24 216 10 230 4 248 L-10 250 L-8 264 L12 262 C18 246 30 234 48 226Z"/>
+  <path d="M42 242 C36 262 28 282 18 300 L58 300 C62 282 68 264 72 248Z"/>
+  <path d="M86 246 C98 262 110 282 116 300 L152 300 C140 280 124 260 108 242Z"/>`;
+
+/** The smear: the grown shape stretched up the wall in one drawing, with streaks below. */
+const SMEAR = (i: number): string => `<g transform="translate(60 300) skewX(-10) scale(.78 1.42) translate(-60 -300)">${shade(`tmtT${i}`)}</g>
+  <path class="tmt-shade" d="M30 300 L26 210 L38 210 L44 300Z M70 300 L72 180 L84 180 L84 300Z M108 300 L116 200 L126 200 L120 300Z" opacity=".75"/>`;
+
 /** A shape kept once in <defs> and drawn as a shadow on the wall wherever it is used. */
 const sil = (id: string, markup: string): string => `<g id="${id}">${markup}</g>`;
 const shade = (id: string): string => `<use href="#${id}" class="tmt-shade"/>`;
@@ -165,6 +185,7 @@ function scene(portrait: boolean): string {
     <filter id="tmtSoft" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="18"/></filter>
     <radialGradient id="tmtDrop" cx=".4" cy=".65" r=".7"><stop offset="0" stop-color="#f2ffd6"/><stop offset=".45" stop-color="#a8ff62"/><stop offset="1" stop-color="#3fc41f"/></radialGradient>
     ${sil('tmtB', BABY)}
+    ${sil('tmtM', MID)}
     ${POSES.map((p, i) => sil(`tmtT${i}`, BODY + p)).join('')}
   </defs>`;
 
@@ -192,6 +213,8 @@ function scene(portrait: boolean): string {
       const flip = i % 2 === 1 ? ' scale(-1 1)' : '';
       return `<g transform="translate(${x} ${y.toFixed(1)})" class="tmt-slot" style="--i:${i}">
         <g class="tmt-baby"><g transform="scale(${(s * 1.7).toFixed(2)})${flip} translate(-32 -36)">${shade('tmtB')}</g></g>
+        <g class="tmt-mid"><g transform="skewX(-6) scale(${s} ${(s * 1.22).toFixed(3)}) translate(-60 -300)">${shade('tmtM')}</g></g>
+        <g class="tmt-smear"><g transform="skewX(-6) scale(${s} ${(s * 1.22).toFixed(3)}) translate(-60 -300)">${SMEAR(i)}</g></g>
         <g class="tmt-teen"><g transform="skewX(-6) scale(${s} ${(s * 1.22).toFixed(3)}) translate(-60 -300)">${shade(`tmtT${i}`)}</g></g>
       </g>`;
     })
@@ -251,7 +274,12 @@ let introActive = false;
 
 function intro(reveal: () => void): { done: Promise<void>; skip: () => void } {
   const portrait = window.innerWidth / window.innerHeight < 0.9;
-  const root = div('tmt-intro', `<div class="tmt-dolly">${scene(portrait)}</div><div class="tmt-flash"></div><div class="tmt-flood"></div>`);
+  const lines = (cls: string, seed: number, count: number, weight: [number, number]): string =>
+    `<svg class="${cls}" viewBox="0 0 1600 900" preserveAspectRatio="xMidYMid slice" aria-hidden="true">${radialLines(seeded(seed), count, { w: 1600, h: 900, inner: [240, 440], weight })}</svg>`;
+  const root = div(
+    'tmt-intro',
+    `<div class="tmt-dolly">${scene(portrait)}</div>${lines('tmt-ink', 401, 54, [3, 12])}${lines('tmt-speed', 402, 46, [2, 7])}<div class="tmt-flash"></div><div class="tmt-flood"></div>`,
+  );
   document.body.append(root);
   introActive = true;
   const flood = root.querySelector<HTMLElement>('.tmt-flood')!;
@@ -523,8 +551,36 @@ function startEggs(): () => void {
   };
 }
 
-// Development only: lets a test play an egg at a chosen moment (window.__tmtEgg('star')).
-if (import.meta.env.DEV) Object.assign(window, { __tmtEgg: play });
+// Development only: play an egg at a chosen moment (window.__tmtEgg('star')), freeze the
+// opening at a moment to look at one frame (__tmtIntroAt(2200), then __tmtIntroEnd()),
+// or see every drawing of the growth side by side (__tmtPoses(); click to close).
+if (import.meta.env.DEV) {
+  let frozen: { skip: () => void } | null = null;
+  const at = (ms: number): number => {
+    if (!document.querySelector('.tmt-intro')) frozen = intro(() => {});
+    const anims = document.querySelector('.tmt-intro')?.getAnimations({ subtree: true }) ?? [];
+    anims.forEach((anim) => {
+      anim.pause();
+      anim.currentTime = ms;
+    });
+    return anims.length;
+  };
+  const stop = (): void => {
+    frozen?.skip();
+    frozen = null;
+  };
+  const poses = (): void => {
+    document.querySelector('.tmt-poses')?.remove();
+    const defs = `<defs>${sil('tmtB', BABY)}${sil('tmtM', MID)}${POSES.map((p, i) => sil(`tmtT${i}`, BODY + p)).join('')}</defs>`;
+    const cell = (body: string, view = '-40 -160 260 480'): string => `<svg viewBox="${view}">${defs}<g fill="#01040b">${body}</g></svg>`;
+    const list = [cell(`<g transform="translate(60 240) scale(2.4)">${shade('tmtB')}</g>`), cell(shade('tmtM')), cell(SMEAR(0)), ...POSES.map((_, i) => cell(shade(`tmtT${i}`)))];
+    const box = div('tmt-poses', list.join(''));
+    box.style.cssText = 'position:fixed;inset:0;z-index:200;display:grid;grid-template-columns:repeat(4,1fr);gap:8px;padding:8px;background:#9fbbe8';
+    box.addEventListener('click', () => box.remove());
+    document.body.append(box);
+  };
+  Object.assign(window, { __tmtEgg: play, __tmtIntroAt: at, __tmtIntroEnd: stop, __tmtPoses: poses });
+}
 
 // The slice picture is shared with the stylesheet through a custom property.
 document.documentElement.style.setProperty('--tmt-slice', SLICE_URL);

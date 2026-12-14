@@ -3,6 +3,29 @@
 Newest entry first. One entry per working session: what was done, what was
 decided, what is next.
 
+## Teenage Mutant Ninja Turtles opening, re-cut (take-2 style)
+
+The club's own concept is kept as it was asked for (a low camera up a brick wall; ooze
+falls on four small turtles behind the ledge and only their shadows are seen growing
+up). Only the craft changed (shot list: design/tmt-opening-shot-list.md):
+
+- The growth was one shape scaled smoothly. Now each turtle cuts through drawn key
+  poses on twos, 0.1 s after the one before: a half-grown hunched shape (shell bigger,
+  head forward, knees bent), a smear (the grown shape stretched up the wall with
+  streaks), then the grown pose with a two-step settle.
+- One impact frame when the ooze lands (the wall burns white, the shadows go black,
+  ink lines burst out), shake on twos while the tiny shadows tremble and harder while
+  they grow, and light lines closing in.
+- The grown shapes are still our own mutant turtles with a sewer prop each; the new
+  in-between drawings are ours too. No masks, headbands, ninja weapons, names or any
+  show's designs.
+- Checked: every shot frozen on desktop and phone, a real-time run (the theme changed at
+  4.4 s and the cover left at 5.0 s), Escape skips it in 0.64 s, reduced motion shows no
+  opening, the pizza box is in its corner, the ooze egg plays and cleans up, no console
+  errors, clean build. Not checked: smoothness on a slow phone.
+
+Built and checked; waiting for approval to push.
+
 ## Secrets of Strixhaven opening, re-cut (take-2 style)
 
 The next set opening, built the take-2 way from the start: a character drawn as key
