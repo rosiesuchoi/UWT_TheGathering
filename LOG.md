@@ -24,7 +24,7 @@ up). Only the craft changed (shot list: design/tmt-opening-shot-list.md):
   opening, the pizza box is in its corner, the ooze egg plays and cleans up, no console
   errors, clean build. Not checked: smoothness on a slow phone.
 
-Built and checked; waiting for approval to push.
+Built, checked, approved and pushed.
 
 ## Secrets of Strixhaven opening, re-cut (take-2 style)
 
