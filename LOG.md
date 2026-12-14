@@ -30,7 +30,7 @@ design/sos-opening-shot-list.md).
   no opening, the books and owl eggs still fly and clean up, no console errors, clean
   build. Not checked: smoothness on a slow phone.
 
-Built and checked; waiting for approval to push.
+Built, checked, approved and pushed.
 
 ## Marvel Super Heroes opening, take 2
 
