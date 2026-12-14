@@ -284,7 +284,8 @@ obvious placeholders and list them under "Content still owed" below.
   (held frames, impact frames, shake on twos, speed lines, smears, rim light,
   rack focus, whiteouts) in our own scenes and drawings only. Never copy a show's
   scenes, characters or frames, and the set-theme rules above still apply. Reality
-  Fracture is the pilot; the others follow one at a time, each approved first.
+  Fracture is the pilot (approved and pushed); the others follow one at a time,
+  each approved first.
 
 ## Creative direction: Top Deck
 Bright and collectible. The card is the interface.

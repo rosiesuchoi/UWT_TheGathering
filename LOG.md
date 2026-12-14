@@ -8,7 +8,7 @@ decided, what is next.
 The owner asked for openings cut like high-end TV anime, and reported that some
 openings looked like they reused cracks and glitched. In Reality Fracture they did:
 its "cracks" were one repeating pattern of evenly spaced lines, and every card wore
-the same three crack lines. Built and checked; waiting for approval to push.
+the same three crack lines. Built, checked, approved and pushed.
 
 **What changed**
 - A new opening from a shot list (design/fra-opening-shot-list.md): a held crack, one
