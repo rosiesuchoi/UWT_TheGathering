@@ -3,6 +3,20 @@
 Newest entry first. One entry per working session: what was done, what was
 decided, what is next.
 
+## Reverted: set openings pushed from another copy of the site
+
+Two commits (00dd390 and 1f97438) were pushed to main from a second copy of the
+project, edited by another tool: a new opening engine for the set themes, with
+generated images in public/intros/. Their openings named and drew franchise
+characters and designs the club had decided to keep off the site (CLAUDE.md, set
+themes): the real Enterprise with its registry, Spider-Man and the comics'
+newspaper and editor, the four Turtles, and Ugin (a Wizards character). Reverted
+at the owner's request; the site's openings are back to the approved ones. The two
+officer-panel saves made in between (cards, members) were kept.
+
+Work from one copy of the project only: two tools pushing to the same main undo each
+other, and every push goes live.
+
 ## Final update, part 4: the joining moment
 
 Joining should feel like it matters. Built, checked, approved and pushed. With it,

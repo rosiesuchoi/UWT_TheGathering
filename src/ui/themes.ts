@@ -10,8 +10,6 @@
 // are loaded only with that theme, and skipped under reduced motion.
 import themeData from '../content/set-themes.json';
 import { reducedMotion } from '../core/scroll';
-import { getCinemaScene, playCinemaIntro } from './extras/cinemaIntro';
-import { getVideoIntro, playVideoIntro } from './extras/videoIntro';
 import { deriveTokens, type Palette } from './themecolors';
 
 export type Motion = 'drift' | 'shimmer' | 'pulse' | 'rain';
@@ -119,30 +117,14 @@ export async function applyTheme(code: string | null, options: { intro?: boolean
   }
   if (mine !== run) return;
 
-  if (options.intro && !reducedMotion) {
-    const revealOnce = (): void => {
+  if (options.intro && theme.intro && !reducedMotion) {
+    const opening = theme.intro(() => {
       if (mine === run) paint(code);
-    };
-    const videoEntry = code ? getVideoIntro(code) : null;
-    const cinemaScene = code ? getCinemaScene(code) : null;
-    const fallbackIntro = cinemaScene
-      ? (rev: () => void) => playCinemaIntro(cinemaScene, rev, theme.intro)
-      : theme.intro;
-
-    let opening: { done: Promise<void>; skip(): void } | null = null;
-    if (videoEntry) {
-      opening = playVideoIntro(videoEntry, revealOnce, fallbackIntro);
-    } else if (fallbackIntro) {
-      opening = fallbackIntro(revealOnce);
-    }
-    if (opening) {
-      activeIntro = opening;
-      await opening.done;
-      if (mine !== run) return;
-      activeIntro = null;
-    } else {
-      paint(code);
-    }
+    });
+    activeIntro = opening;
+    await opening.done;
+    if (mine !== run) return;
+    activeIntro = null;
   } else {
     paint(code);
   }

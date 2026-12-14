@@ -144,79 +144,53 @@ const COVER = `<svg viewBox="0 0 400 600" preserveAspectRatio="xMidYMid slice" a
 </svg>`;
 
 function pageSvg(): string {
-  const esc = (s: string): string => s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
-  const city = esc((club.city.trim() || 'TACOMA').toUpperCase());
-  const time = club.nights[0]?.time ? ` · ${esc(club.nights[0].time.toUpperCase())}` : '';
-  const clubUp = esc(club.name.toUpperCase());
-  const days = esc(club.nights.map((n) => n.day.slice(0, 3).toUpperCase()).join(' & ') || 'THU & FRI');
+  const name = club.city.trim() ? club.city.trim().toUpperCase() : 'TOWN';
+  const time = club.nights[0]?.time ? `. ${club.nights[0].time.toUpperCase()}` : '';
   const cap = (x: number, y: number, w: number, text: string): string =>
-    `<rect x="${x}" y="${y}" width="${w}" height="22" fill="${GOLD}" stroke="${INK}" stroke-width="2.4"/><text x="${x + 7}" y="${y + 16}" font-family="Anton, Impact, sans-serif" font-size="12.5" letter-spacing="1" fill="${INK}">${text}</text>`;
+    `<rect x="${x}" y="${y}" width="${w}" height="22" fill="${GOLD}" stroke="${INK}" stroke-width="2.4"/><text x="${x + 7}" y="${y + 16}" font-family="Anton, Impact, sans-serif" font-size="13" letter-spacing="1" fill="${INK}">${text}</text>`;
   return `<svg viewBox="0 0 400 600" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
   <defs>
-    <linearGradient id="mshNight" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#14184a"/><stop offset="1" stop-color="#6e2046"/></linearGradient>
+    <linearGradient id="mshNight" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1b1a4d"/><stop offset="1" stop-color="#7a2a52"/></linearGradient>
     <radialGradient id="mshBurstBg" cx="50%" cy="55%" r="70%"><stop offset="0" stop-color="#ffd35c"/><stop offset=".6" stop-color="#e6451f"/><stop offset="1" stop-color="#7a1010"/></radialGradient>
-    <linearGradient id="mshPrizeBg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#281054"/><stop offset=".55" stop-color="#4b2e83"/><stop offset="1" stop-color="#180a33"/></linearGradient>
     <pattern id="mshDot2" width="8" height="8" patternUnits="userSpaceOnUse"><circle cx="4" cy="4" r="1.5" fill="#3a1010" opacity=".16"/></pattern>
   </defs>
   <rect width="400" height="600" fill="#f6ecd6"/>
   <rect width="400" height="600" fill="url(#mshDot2)"/>
 
-  <!-- Panel 1: Tacoma skyline & club assembly -->
   <g class="msh-pn" style="--i:0">
-    <svg x="20" y="20" width="174" height="172" viewBox="0 0 174 172" overflow="hidden">
-      <rect width="174" height="172" fill="url(#mshNight)"/>
-      <polygon points="36,172 96,10 132,10" fill="#ffe9a8" opacity=".18"/>
-      <circle cx="136" cy="40" r="18" fill="#fff3c4"/>
-      <g transform="translate(-6 0) scale(.46 .46) translate(0 198)">${skyline(250)}</g>
-      ${cap(8, 8, 128, `${city}${time}`)}
-      ${cap(8, 142, 152, 'THE POD ASSEMBLES!')}
+    <svg x="20" y="24" width="172" height="200" viewBox="0 0 172 200" overflow="hidden">
+      <rect width="172" height="200" fill="url(#mshNight)"/>
+      <circle cx="132" cy="46" r="20" fill="#fff3c4"/>
+      <g transform="translate(-6 0) scale(.46 .46) translate(0 252)">${skyline(250)}</g>
+      ${cap(8, 8, 118, `${name}${time}`)}
     </svg>
-    <rect x="20" y="20" width="174" height="172" fill="none" stroke="${INK}" stroke-width="5"/>
+    <rect x="20" y="24" width="172" height="200" fill="none" stroke="${INK}" stroke-width="5"/>
   </g>
 
-  <!-- Panel 2: Heroic Commander deck action -->
   <g class="msh-pn" style="--i:1">
-    <svg x="206" y="20" width="174" height="172" viewBox="0 0 174 172" overflow="hidden">
-      <rect width="174" height="172" fill="url(#mshBurstBg)"/>
-      ${rays(87, 86, 22, '#fff3c4', 0.24)}
-      <g stroke="#fff3c4" stroke-width="3" stroke-linecap="round" opacity=".82"><path d="M6 54 L50 50"/><path d="M2 102 L44 98"/><path d="M10 132 L52 128"/></g>
-      <g transform="translate(26 24) scale(.76)">${HERO}</g>
-      ${cap(8, 8, 156, `${days} · COMMANDER!`)}
-      ${cap(46, 142, 120, 'SHUFFLE UP!')}
+    <svg x="208" y="24" width="172" height="200" viewBox="0 0 172 200" overflow="hidden">
+      <rect width="172" height="200" fill="url(#mshBurstBg)"/>
+      ${rays(86, 100, 24, '#fff3c4', 0.22)}
+      <g stroke="#fff3c4" stroke-width="3" stroke-linecap="round" opacity=".8"><path d="M6 70 L50 66"/><path d="M2 118 L44 114"/><path d="M10 150 L52 146"/></g>
+      <g transform="translate(24 40) scale(.8)">${HERO}</g>
+      ${cap(8, 170, 128, 'SOMEONE SHUFFLES.')}
     </svg>
-    <rect x="206" y="20" width="174" height="172" fill="none" stroke="${INK}" stroke-width="5"/>
+    <rect x="208" y="24" width="172" height="200" fill="none" stroke="${INK}" stroke-width="5"/>
   </g>
 
-  <!-- Panel 3: Club weekly raffles & giveaways action strip -->
-  <g class="msh-pn" style="--i:1">
-    <svg x="20" y="204" width="360" height="132" viewBox="0 0 360 132" overflow="hidden">
-      <rect width="360" height="132" fill="url(#mshPrizeBg)"/>
-      ${rays(265, 66, 20, '#ffd35c', 0.22)}
-      <!-- Flying glowing Commander cards -->
-      <g transform="translate(232 66) rotate(-14)"><rect x="-24" y="-34" width="48" height="68" rx="5" fill="#1b1033" stroke="${GOLD}" stroke-width="3"/></g>
-      <g transform="translate(268 62) rotate(4)"><rect x="-24" y="-34" width="48" height="68" rx="5" fill="#4b2e83" stroke="${GOLD}" stroke-width="3"/><polygon points="0,-16 12,0 0,16 -12,0" fill="${GOLD}"/></g>
-      <g transform="translate(304 68) rotate(18)"><rect x="-24" y="-34" width="48" height="68" rx="5" fill="#1b1033" stroke="${GOLD}" stroke-width="3"/></g>
-      <text x="16" y="66" font-family="Anton, Impact, sans-serif" font-size="30" fill="#fff3c4" stroke="${INK}" stroke-width="2.5" paint-order="stroke">RAFFLES &amp; PRIZES!</text>
-      ${cap(12, 10, 174, 'WEEKLY GIVEAWAYS')}
-      ${cap(12, 98, 198, 'OPEN TO EVERY PLAYER!')}
-    </svg>
-    <rect x="20" y="204" width="360" height="132" fill="none" stroke="${INK}" stroke-width="5"/>
-  </g>
-
-  <!-- Panel 4: Heroic club splash burst into the live site -->
   <g class="msh-pn" style="--i:2">
-    <svg x="20" y="348" width="360" height="230" viewBox="0 0 360 230" overflow="hidden">
-      <rect width="360" height="230" fill="${GOLD}"/>
-      ${rays(180, 115, 30, '#ff8a3c', 0.32)}
-      <rect width="360" height="230" fill="url(#mshDot2)"/>
-      <g transform="translate(66 -12) scale(1.14)">
+    <svg x="20" y="240" width="360" height="330" viewBox="0 0 360 330" overflow="hidden">
+      <rect width="360" height="330" fill="${GOLD}"/>
+      ${rays(180, 165, 30, '#ff8a3c', 0.3)}
+      <rect width="360" height="330" fill="url(#mshDot2)"/>
+      <g transform="translate(56 18) scale(1.34)">
         <polygon points="${burst(16, 98, 66)}" transform="translate(7 8)" fill="${INK}"/>
         <polygon points="${burst(16, 98, 66)}" fill="#fff3c4" stroke="${INK}" stroke-width="5" stroke-linejoin="round"/>
       </g>
-      <text x="180" y="128" text-anchor="middle" font-family="Anton, Impact, sans-serif" font-size="52" fill="#d1301c" stroke="${INK}" stroke-width="3" paint-order="stroke" transform="rotate(-4 180 115)">DRAW SEVEN!</text>
-      ${cap(10, 196, 250, `JOIN ${clubUp} — GAME ON!`)}
+      <text x="180" y="190" text-anchor="middle" font-family="Anton, Impact, sans-serif" font-size="60" fill="#d1301c" stroke="${INK}" stroke-width="3" paint-order="stroke" transform="rotate(-5 180 165)">DRAW SEVEN!</text>
+      ${cap(10, 298, 210, 'AND THE GAME BEGINS...')}
     </svg>
-    <rect x="20" y="348" width="360" height="230" fill="none" stroke="${INK}" stroke-width="5"/>
+    <rect x="20" y="240" width="360" height="330" fill="none" stroke="${INK}" stroke-width="5"/>
   </g>
 </svg>`;
 }
