@@ -9,47 +9,120 @@
    The starship is our own drawing: an arrowhead hull with twin engines. It is
    not the Enterprise and carries no registry, insignia or logo. */
 
-/* ---- The opening ---------------------------------------------------------- */
-.trek-intro { position: fixed; inset: 0; z-index: 120; overflow: hidden; cursor: pointer; background: radial-gradient(70% 60% at 50% 55%, #0b1b3d, #03060f 70%); animation: trek-in .22s ease-out both; }
+/* ---- The opening (anime pass; design/trk-opening-shot-list.md) ------------- */
+/* Times are absolute delays from the pick. The ship's flight uses transform and its
+   jump to warp the separate scale property, so the two never fight. */
+.trek-intro { position: fixed; inset: 0; z-index: 120; overflow: hidden; cursor: pointer; background: radial-gradient(80% 70% at 50% 40%, #0a1736, #02040b 72%); animation: trek-in .22s ease-out both; }
 .trek-intro.is-out { animation: trek-out .5s ease-in both; pointer-events: none; }
-.trek-intro.is-skip { animation-duration: .2s; }
 @keyframes trek-in { from { opacity: 0; } }
 @keyframes trek-out { to { opacity: 0; } }
+.trek-intro svg { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
+.trek-i-stage, .trek-i-impact { position: absolute; inset: 0; }
 
-/* Two layers of stars. At warp each is stretched sideways, which turns the dots into streaks. */
-.trek-stars { position: absolute; inset: -5% -60%; opacity: .95; background-size: 220px 200px;
-  background-image: radial-gradient(1.6px 1.6px at 20px 30px, #fff, transparent), radial-gradient(2.2px 2.2px at 140px 90px, #cfeaff, transparent), radial-gradient(1.6px 1.6px at 80px 160px, #fff, transparent), radial-gradient(1.6px 1.6px at 190px 40px, #ffe9b8, transparent);
-  animation: trek-warp 1.45s cubic-bezier(.65, 0, .9, .5) .15s both; }
-.trek-stars.b { background-size: 340px 300px; opacity: .8;
-  background-image: radial-gradient(2px 2px at 60px 70px, #fff, transparent), radial-gradient(1.6px 1.6px at 200px 140px, #bfe3ff, transparent), radial-gradient(2.6px 2.6px at 130px 30px, #fff, transparent); }
-@keyframes trek-warp { 0% { transform: scaleX(1); } 55% { transform: scaleX(1.15); } 100% { transform: scaleX(16); } }
-
-/* The ship glides in from the lower left, hangs a moment, then jumps to warp. */
-.trek-ship { position: absolute; left: 50%; top: 50%; width: min(78vw, 760px); height: auto; translate: -50% -50%; filter: drop-shadow(0 0 24px rgba(127, 224, 230, .45)); animation: trek-fly 1.5s linear .1s both; }
-@keyframes trek-fly {
-  0% { transform: translate3d(-62vw, 16vh, 0) scale(.3) rotate(-9deg); opacity: 0; animation-timing-function: cubic-bezier(.2, .7, .3, 1); }
-  14% { opacity: 1; }
-  58% { transform: translate3d(0, 0, 0) scale(1) rotate(-2deg); animation-timing-function: linear; }
-  74% { transform: translate3d(5vw, -2vh, 0) scale(1.06) rotate(-1deg); animation-timing-function: cubic-bezier(.7, 0, 1, .5); }
-  100% { transform: translate3d(110vw, -9vh, 0) scale(6, .45) rotate(0); opacity: 0; }
+/* Camera: a slow push during the flyby, then shake on twos (each pose held) at the jump. */
+.trek-i-stage { animation: trek-i-push 1.6s ease-out both, trek-i-shake .45s steps(1, end) 1.75s both; }
+@keyframes trek-i-push { from { scale: 1; } to { scale: 1.05; } }
+@keyframes trek-i-shake {
+  0% { translate: 0 0; } 12% { translate: -12px 7px; } 25% { translate: 10px -8px; } 37% { translate: -8px -5px; }
+  50% { translate: 7px 6px; } 62% { translate: -4px 3px; } 75% { translate: 3px -2px; } 87% { translate: -1px 1px; } 100% { translate: 0 0; }
 }
-.trek-streak { position: absolute; left: 0; right: 0; top: 50%; height: 3px; opacity: 0; background: linear-gradient(90deg, transparent, #bfe9ff 40%, #fff 60%, transparent); animation: trek-streak .5s ease-out 1.05s both; }
-@keyframes trek-streak { 0% { opacity: 0; transform: scaleX(0); } 30% { opacity: 1; } 100% { opacity: 0; transform: scaleX(1); } }
 
-/* One white-blue flash while the ship leaves. The page changes underneath it. */
-.trek-flash { position: absolute; inset: 0; opacity: 0; background: radial-gradient(circle at 50% 50%, #fff 0%, #cfeaff 40%, rgba(127, 224, 230, 0) 85%); animation: trek-flash .5s ease-out 1.25s both; }
-@keyframes trek-flash { 0% { opacity: 0; } 35% { opacity: 1; } 100% { opacity: 0; } }
+/* Establishing shot: two layers of stars drifting at different speeds, a planet's curve and a sun at its edge. */
+.trek-i-far { animation: trek-i-drift 4s linear both, trek-i-gone .3s ease-in 1.75s forwards; }
+.trek-i-near { animation: trek-i-drift-near 4s linear both, trek-i-gone .3s ease-in 1.75s forwards; }
+@keyframes trek-i-drift { to { transform: translateX(-2%); } }
+@keyframes trek-i-drift-near { to { transform: translateX(-6%); } }
+@keyframes trek-i-gone { to { opacity: 0; } }
+.trek-i-planet { position: absolute; left: 50%; top: 76%; width: 230vmax; aspect-ratio: 1; border-radius: 50%; translate: -50% 0;
+  background: radial-gradient(circle at 50% 0%, #1c3d74 0%, #0b1a3a 6%, #050a1a 20%);
+  box-shadow: inset 0 16px 30px -10px rgba(170, 236, 255, .9), 0 -8px 46px rgba(127, 224, 230, .35);
+  animation: trek-i-sink .6s cubic-bezier(.6, 0, 1, .6) 1.75s forwards; }
+@keyframes trek-i-sink { to { transform: translateY(40vh); opacity: 0; } }
+.trek-i-sun { position: absolute; left: 62%; top: 76%; width: 26vmin; aspect-ratio: 1; translate: -50% -50%; border-radius: 50%;
+  background: radial-gradient(circle, #fff 0 8%, rgba(255, 233, 176, .85) 18%, rgba(255, 184, 77, .25) 40%, transparent 70%);
+  animation: trek-i-rise 1.6s ease-out both, trek-i-gone .3s ease-in 1.75s forwards; }
+@keyframes trek-i-rise { from { transform: translateY(5vh); opacity: .4; } to { transform: none; opacity: 1; } }
 
-/* The ring that pops out over the new page. It is separate, so it outlasts the fade. */
-.trek-pop { position: fixed; left: 50%; top: 50%; z-index: 121; width: 40vmin; aspect-ratio: 1; border-radius: 50%; pointer-events: none; translate: -50% -50%; border: 3px solid rgba(127, 224, 230, .9); box-shadow: 0 0 40px 8px rgba(127, 224, 230, .5), inset 0 0 40px 8px rgba(127, 224, 230, .4); animation: trek-ring .85s cubic-bezier(.1, .7, .2, 1) both; }
-@keyframes trek-ring { from { opacity: .95; transform: scale(.1); } to { opacity: 0; transform: scale(3.4); } }
+/* The flyby: our ship glides in big from the lower left, banking, rim-lit; then it stretches and shrinks into the middle. */
+.trek-i-ship { position: absolute; left: 50%; top: 50%; width: min(74vw, 760px); translate: -50% -50%;
+  filter: drop-shadow(0 0 2px #fff) drop-shadow(0 0 22px rgba(127, 224, 230, .55));
+  animation: trek-i-fly 1.4s cubic-bezier(.2, .7, .3, 1) .3s both, trek-i-jump .8s cubic-bezier(.7, 0, 1, .6) 1.75s forwards; }
+.trek-i-ship svg { position: static; display: block; width: 100%; height: auto; }
+@keyframes trek-i-fly {
+  0% { transform: translate(-70vw, 30vh) scale(.45) rotate(-12deg); opacity: 0; }
+  18% { opacity: 1; }
+  100% { transform: translate(0, 0) scale(1) rotate(-2deg); opacity: 1; }
+}
+@keyframes trek-i-jump {
+  0% { scale: 1 1; filter: drop-shadow(0 0 2px #fff) drop-shadow(0 0 22px rgba(127, 224, 230, .55)); }
+  25% { scale: 1.25 .85; }
+  100% { scale: .01 .01; opacity: 0; filter: blur(6px) brightness(2.5); }
+}
+
+/* A lens flare as the ship crosses the sun: one long streak and three ghost rings along a diagonal. */
+.trek-i-flare { position: absolute; left: 62%; top: 76%; opacity: 0; animation: trek-i-flare .75s ease-out .95s both; }
+.trek-i-flare i { position: absolute; border-radius: 50%; translate: -50% -50%; }
+.trek-i-flare .streak { left: 0; top: 0; width: 140vw; height: 3px; border-radius: 2px; background: linear-gradient(90deg, transparent, rgba(127, 224, 230, .8) 30%, #fff 50%, rgba(127, 224, 230, .8) 70%, transparent); }
+.trek-i-flare .g1 { left: -14vw; top: -12vh; width: 7vmin; aspect-ratio: 1; border: 2px solid rgba(127, 224, 230, .55); }
+.trek-i-flare .g2 { left: -26vw; top: -24vh; width: 3vmin; aspect-ratio: 1; background: rgba(255, 217, 138, .45); }
+.trek-i-flare .g3 { left: -40vw; top: -37vh; width: 11vmin; aspect-ratio: 1; background: radial-gradient(circle, transparent 55%, rgba(207, 234, 255, .35) 60%, transparent 70%); }
+@keyframes trek-i-flare { 0% { opacity: 0; } 30% { opacity: 1; } 100% { opacity: 0; } }
+
+/* Warp: each star streaks out of the middle on its own line (a short dash running outwards). */
+.trek-i-warp { opacity: 0; animation: trek-i-on .01s linear 1.75s forwards; }
+.trek-i-warp line { stroke: #dff4ff; stroke-linecap: round; stroke-dasharray: .25 1; stroke-dashoffset: .25; animation: trek-i-streak .55s cubic-bezier(.5, 0, 1, .5) calc(1750ms + var(--t)) infinite; }
+@keyframes trek-i-on { to { opacity: 1; } }
+@keyframes trek-i-streak { to { stroke-dashoffset: -1; } }
+
+/* Concentration lines close in on the middle at the jump. */
+.trek-i-lines line { stroke: #ffffff; stroke-linecap: round; }
+.trek-i-stage > .trek-i-lines { opacity: 0; mix-blend-mode: screen; transform-origin: 50% 50%; animation: trek-i-lines .9s ease-out 1.75s forwards; }
+@keyframes trek-i-lines { 0% { opacity: 0; scale: 1.3; } 25% { opacity: .5; } 70% { opacity: .35; } 100% { opacity: 0; scale: 1; } }
+
+/* The shockwave where the ship vanished: a point of light, then two rings. */
+.trek-i-point { position: absolute; left: 50%; top: 50%; width: 3vmin; aspect-ratio: 1; translate: -50% -50%; border-radius: 50%; opacity: 0;
+  background: radial-gradient(circle, #fff 0 30%, rgba(127, 224, 230, .7) 60%, transparent 72%); box-shadow: 0 0 30px 10px rgba(127, 224, 230, .6);
+  animation: trek-i-point .5s ease-out 2.5s forwards; }
+@keyframes trek-i-point { 0% { opacity: 0; scale: .2; } 40% { opacity: 1; scale: 1.6; } 100% { opacity: 1; scale: 1; } }
+.trek-i-wave { position: absolute; left: 50%; top: 50%; width: 10vmin; aspect-ratio: 1; translate: -50% -50%; border-radius: 50%; opacity: 0;
+  border: 4px solid #e6f8ff; box-shadow: 0 0 24px 6px rgba(127, 224, 230, .7), inset 0 0 18px 4px rgba(127, 224, 230, .6);
+  animation: trek-i-wave .85s cubic-bezier(.2, .6, .3, 1) 2.65s forwards; }
+.trek-i-wave.amber { border-color: #ffd98a; box-shadow: 0 0 20px 4px rgba(255, 184, 77, .5); animation-delay: 2.82s; }
+@keyframes trek-i-wave { from { scale: .1; opacity: 1; } to { scale: 16; opacity: 0; } }
+
+/* The impact frame: one held frame, black, with the ship and a burst of lines in white. */
+.trek-i-impact { opacity: 0; background: #000; animation: trek-i-impact .15s linear 1.6s forwards; }
+.trek-i-impact .trek-i-lines line { stroke: #fff; }
+.trek-i-ship.ink { animation: none; transform: rotate(-2deg); filter: brightness(0) invert(1); }
+@keyframes trek-i-impact { 0%, 99% { opacity: 1; } 100% { opacity: 0; } }
+
+/* Letterbox bars close in at the start. */
+.trek-i-bars::before, .trek-i-bars::after { content: ""; position: absolute; left: 0; right: 0; height: 10vh; background: #000; animation: trek-i-bar .3s ease-out both; }
+.trek-i-bars::before { top: 0; --from: -100%; }
+.trek-i-bars::after { bottom: 0; --from: 100%; }
+@keyframes trek-i-bar { from { translate: 0 var(--from); } to { translate: 0 0; } }
+
+/* The whiteout: blue-white light fills the screen and the page changes under it. */
+.trek-i-flash { position: absolute; inset: 0; opacity: 0; background: radial-gradient(circle, #fff 0 42%, #cfeaff 62%, rgba(127, 224, 230, 0) 80%);
+  animation: trek-i-flash .7s ease-in 3.1s forwards; }
+@keyframes trek-i-flash { 0% { opacity: 0; transform: scale(.4); } 60% { opacity: 1; } 100% { opacity: 1; transform: scale(3.2); } }
+
+/* Tall screens: the ship fills more of the width. */
+@media (max-aspect-ratio: 1/1) {
+  .trek-i-ship { width: 92vw; }
+  .trek-i-sun { left: 70%; }
+}
 
 /* ---- Easter eggs ---------------------------------------------------------- */
 /* Warp: stars streak out from the middle of the screen. */
 .trek-warp { position: fixed; inset: -20%; z-index: 110; pointer-events: none;
-  background: repeating-conic-gradient(from 0deg at 50% 50%, transparent 0 1.6deg, rgba(207, 234, 255, .85) 1.6deg 1.9deg, transparent 1.9deg 3.7deg), repeating-conic-gradient(from 1deg at 50% 50%, transparent 0 2.4deg, rgba(255, 233, 184, .7) 2.4deg 2.6deg, transparent 2.6deg 5.3deg);
+  /* Each streak is its own line (WARP_EGG in trk.ts), not a repeating pattern. */
   -webkit-mask-image: radial-gradient(circle at 50% 50%, transparent 8%, #000 55%); mask-image: radial-gradient(circle at 50% 50%, transparent 8%, #000 55%);
   animation: trek-warp-egg 1.8s ease-in both; }
+/* A thin dark edge so the pale streaks still read over the light sections. */
+.trek-warp svg { position: absolute; inset: 0; width: 100%; height: 100%; filter: drop-shadow(0 0 1.5px rgba(8, 20, 52, .85)); }
+.trek-warp line { stroke: rgba(207, 234, 255, .85); stroke-linecap: round; }
+.trek-warp line:nth-child(3n) { stroke: rgba(255, 233, 184, .85); }
 @keyframes trek-warp-egg { 0% { opacity: 0; transform: scale(.4); } 25% { opacity: .85; } 100% { opacity: 0; transform: scale(2.6); } }
 
 /* Red alert: the edges of the screen pulse red, three times. */

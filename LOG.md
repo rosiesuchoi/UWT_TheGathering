@@ -3,6 +3,32 @@
 Newest entry first. One entry per working session: what was done, what was
 decided, what is next.
 
+## Star Trek opening, re-cut in an anime style
+
+Second of the set openings re-cut after the Reality Fracture pilot. The old one had
+the same kind of bug the owner saw in Reality Fracture: its stars were two repeating
+tiles stretched sideways, and the warp egg's streaks were one repeating pattern.
+Built and checked; waiting for approval to push.
+
+**What changed**
+- A new opening from a shot list (design/trk-opening-shot-list.md): a held shot over
+  a planet, our starship's rim-lit flyby with a lens flare, one impact frame, the
+  jump to warp (shake on twos, streaking stars, concentration lines, the ship
+  shrinking into the middle), a shockwave and a whiteout. About 3.8 s plus the fade.
+- The ship is still our own drawing, not the Enterprise. No screens, sounds or
+  lettering in the show's style.
+- Stars, streaks and lines are each their own piece, from a fixed seed. The helper
+  (src/ui/extras/seeded.ts) is shared, for the openings still to come.
+- The warp egg is drawn the same way, with a thin dark edge and amber lines so it
+  reads over the light sections (the old one was almost invisible there).
+
+**Checked**
+- Frames of every shot on desktop and phone. A real-time run: the cover left at
+  4.33 s, ended by the whiteout, with the theme on. A key press skips in about 0.5 s
+  and the theme still changes. The warp egg: 90 lines, hidden from screen readers.
+  Reduced motion: no opening and no eggs. No console errors; build clean.
+- Not checked: a slow phone's frame rate.
+
 ## Reality Fracture opening, re-cut in an anime style (pilot)
 
 The owner asked for openings cut like high-end TV anime, and reported that some

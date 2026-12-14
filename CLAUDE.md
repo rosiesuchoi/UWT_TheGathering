@@ -684,15 +684,22 @@ Bright and collectible. The card is the interface.
     Strixhaven, Lorwyn Eclipsed, Avatar: The Last Airbender, Marvel's
     Spider-Man, Edge of Eternities, Final Fantasy, Tarkir: Dragonstorm, Aetherdrift
     and Innistrad Remastered (below).
-  - Star Trek opening: a cover with stars; our starship glides in, hangs,
-    jumps to warp (stars stretch into streaks); a white-blue flash; the page
-    changes colors under the flash; a ring pops out and the cover fades. About
-    2 s. It is driven by its own animation events (the flash's animationstart),
-    not a separate clock, so it cannot drift; safety timers guarantee the page is
-    revealed and the cover removed even if animations never run (a hidden tab).
-    A press or any key skips it (the page still changes). Picking another set
-    mid-opening ends it. Skipped entirely under reduced motion.
-  - Star Trek eggs: warp streaks, red alert (edges pulse red three times), a
+  - Star Trek opening (anime pass; shot list in design/trk-opening-shot-list.md,
+    about 3.8 s then a 0.5 s fade): letterbox bars; a held shot of two drifting
+    star layers over a planet's curve with a sun at its edge; our starship's flyby,
+    rim-lit, with a lens flare as it crosses the sun; one impact frame (black, the
+    ship and a burst of lines in white); the jump to warp with shake on twos, each
+    star streaking out on its own line and concentration lines closing in, while
+    the ship stretches and shrinks into the middle; a shockwave (two rings); a
+    whiteout, under which the page changes colors. It plays on its own cover.
+    Ended by the whiteout's animationend, 7 s safety skip; a press or any key
+    skips it (the page still changes). Picking another set mid-opening ends it.
+    Skipped entirely under reduced motion. Stars, streaks and lines come from a
+    fixed seed (src/ui/extras/seeded.ts, shared by the openings), so each is its
+    own piece and every run is the same; the old opening's stars were two
+    repeating tiles. Dev only: `__trkIntroAt(ms)`, `__trkIntroEnd()`.
+  - Star Trek eggs: warp streaks (90 seeded lines, every third amber, with a thin
+    dark edge so they read on light sections), red alert (edges pulse red three times), a
     visible card beams away and back, and the Vulcan salute with "Live long and
     prosper." One at a time, one every 20 s (the first 20 s after the theme
     loads; club's request 2026-11-29), never the same twice in a row, only while the tab is visible, no cutscene is playing

@@ -2,8 +2,9 @@
 // Easter eggs that pop up now and then while it is on. Loaded only with the
 // theme (see src/ui/themes.ts). Styles are in src/styles/trek.css.
 //
-// The opening: a starship glides in, jumps to warp in a flash, and the page
-// changes colors underneath the flash. Any click or key skips it.
+// The opening (design/trk-opening-shot-list.md): our starship's flyby over a
+// planet, an impact frame, the jump to warp, a shockwave and a whiteout, under
+// which the page changes colors. Any click or key skips it.
 // The eggs: warp streaks, red alert, a card beaming away and back, and a Vulcan
 // salute. One at a time, every 45 to 110 seconds, only while the tab is visible
 // and nobody is editing. Test switch: add ?egg=warp (or redalert, beam, vulcan)
@@ -14,6 +15,7 @@
 import '../../styles/trek.css';
 import type { Extras } from '../themes';
 import { EGG_EVERY_MS, EGG_RETRY_MS } from './timing';
+import { radialLines, seeded, starField } from './seeded';
 
 const SHIP = `<svg class="trek-ship" viewBox="0 0 560 190" aria-hidden="true">
   <defs>
@@ -42,27 +44,51 @@ const SHIP = `<svg class="trek-ship" viewBox="0 0 560 190" aria-hidden="true">
   <ellipse cx="528" cy="95" rx="10" ry="6" fill="url(#trkGlow)"/>
 </svg>`;
 
-/**
- * The opening is driven by its own animations, not by a separate clock: when the
- * flash starts, the page changes a moment later, under the brightest part, and
- * the cover fades once the cover's fade-out ends it. If the animations never run
- * (a hidden tab), a safety timer still reveals the page and removes the cover.
- */
-const REVEAL_AFTER_FLASH_START = 170;
-const FADE_AFTER_FLASH_START = 240;
-const SAFETY_REVEAL = 4000;
-const SAFETY_END = 4700;
+// ---- The opening ------------------------------------------------------------
+// Cut like a TV anime opening (shot list: design/trk-opening-shot-list.md): a held
+// establishing shot over a planet, our ship's flyby with rim light and a lens
+// flare, an impact frame, the jump to warp with streaking stars and shake on twos,
+// a shockwave and a whiteout under which the page changes. Our own ship and a
+// generic planet; no screens, sounds or lettering in the show's style.
 
+const SAFETY_MS = 7000;
+const W = 1600;
+const H = 900;
 let introActive = false;
 
-/** The opening. `reveal` changes the page; it is called once, under the flash. */
+function introMarkup(): string {
+  const far = starField(seeded(11), 140, W, H, [0.6, 1.4]);
+  const near = starField(seeded(23), 60, W, H, [1.2, 2.4]);
+  const warp = radialLines(seeded(37), 70, { w: W, h: H, inner: [40, 260], weight: [1, 3.4], delay: 260 });
+  const lines = radialLines(seeded(41), 44, { w: W, h: H, inner: [260, 470], weight: [1.5, 8] });
+  const ink = radialLines(seeded(43), 44, { w: W, h: H, inner: [220, 420], weight: [2, 10] });
+  const svg = (cls: string, body: string): string =>
+    `<svg class="${cls}" viewBox="0 0 ${W} ${H}" preserveAspectRatio="xMidYMid slice">${body}</svg>`;
+  return (
+    `<div class="trek-i-stage">` +
+    svg('trek-i-far', far) +
+    svg('trek-i-near', near) +
+    `<div class="trek-i-planet"></div><div class="trek-i-sun"></div>` +
+    svg('trek-i-warp', warp) +
+    svg('trek-i-lines', lines) +
+    `<div class="trek-i-ship">${SHIP}</div>` +
+    `<div class="trek-i-flare"><i class="streak"></i><i class="g1"></i><i class="g2"></i><i class="g3"></i></div>` +
+    `<div class="trek-i-point"></div><div class="trek-i-wave"></div><div class="trek-i-wave amber"></div>` +
+    `</div>` +
+    `<div class="trek-i-impact">${svg('trek-i-lines ink', ink)}<div class="trek-i-ship ink">${SHIP}</div></div>` +
+    `<div class="trek-i-bars"></div><div class="trek-i-flash"></div>`
+  );
+}
+
+/** The opening. `reveal` changes the page; it is called once, under the whiteout. */
 function intro(reveal: () => void): { done: Promise<void>; skip: () => void } {
   const root = document.createElement('div');
   root.className = 'trek-intro';
   root.setAttribute('aria-hidden', 'true');
-  root.innerHTML = `<div class="trek-stars"></div><div class="trek-stars b"></div>${SHIP}<div class="trek-streak"></div><div class="trek-flash"></div>`;
+  root.innerHTML = introMarkup();
   document.body.append(root);
   introActive = true;
+  const flash = root.querySelector<HTMLElement>('.trek-i-flash')!;
 
   const timers: number[] = [];
   let revealed = false;
@@ -70,55 +96,54 @@ function intro(reveal: () => void): { done: Promise<void>; skip: () => void } {
   let finish!: () => void;
   const done = new Promise<void>((resolve) => (finish = resolve));
 
-  const doReveal = (withRing: boolean): void => {
+  const doReveal = (): void => {
     if (revealed) return;
     revealed = true;
     reveal();
-    if (withRing) {
-      const ring = document.createElement('div');
-      ring.className = 'trek-pop';
-      ring.setAttribute('aria-hidden', 'true');
-      document.body.append(ring);
-      window.setTimeout(() => ring.remove(), 950);
-    }
   };
   const end = (): void => {
     if (ended) return;
     ended = true;
     timers.forEach((t) => window.clearTimeout(t));
     document.removeEventListener('keydown', skip);
+    doReveal();
     root.remove();
     introActive = false;
     finish();
   };
-  const skip = (): void => {
+  function skip(): void {
     if (ended) return;
     timers.forEach((t) => window.clearTimeout(t));
     timers.length = 0;
-    doReveal(false);
-    root.classList.add('is-out', 'is-skip');
-    timers.push(window.setTimeout(end, 260));
-  };
+    doReveal();
+    root.classList.add('is-out');
+    timers.push(window.setTimeout(end, 650));
+  }
 
-  // The flash starts at the end of the ship's flight.
-  root.querySelector('.trek-flash')?.addEventListener('animationstart', () => {
-    timers.push(window.setTimeout(() => doReveal(true), REVEAL_AFTER_FLASH_START));
-    timers.push(window.setTimeout(() => root.classList.add('is-out'), FADE_AFTER_FLASH_START));
+  // The whiteout fills the screen: change the page under it, then fade the cover.
+  flash.addEventListener('animationend', (e) => {
+    if (e.animationName !== 'trek-i-flash') return;
+    doReveal();
+    root.classList.add('is-out');
   });
   root.addEventListener('animationend', (e) => {
     if (e.target === root && e.animationName === 'trek-out') end();
   });
-  timers.push(
-    window.setTimeout(() => {
-      doReveal(false);
-      root.classList.add('is-out');
-    }, SAFETY_REVEAL),
-    window.setTimeout(end, SAFETY_END),
-  );
+  const hold = (e: Event): void => e.preventDefault();
+  root.addEventListener('wheel', hold, { passive: false });
+  root.addEventListener('touchmove', hold, { passive: false });
   root.addEventListener('pointerdown', skip);
   document.addEventListener('keydown', skip);
+  // If the animations never run (a hidden tab), the page still ends up revealed and the cover gone.
+  timers.push(window.setTimeout(skip, SAFETY_MS));
   return { done, skip };
 }
+
+/** The warp egg's streaks, each its own line (they were one repeating pattern). */
+const WARP_EGG = (() => {
+  const lines = radialLines(seeded(59), 90, { w: W, h: H, inner: [60, 320], weight: [1, 3] });
+  return `<svg viewBox="0 0 ${W} ${H}" preserveAspectRatio="xMidYMid slice">${lines}</svg>`;
+})();
 
 // ---- Easter eggs ------------------------------------------------------------
 
@@ -147,7 +172,7 @@ function visibleCard(): HTMLElement | null {
 function play(egg: Egg): void {
   switch (egg) {
     case 'warp':
-      layer('trek-warp', '', 2000);
+      layer('trek-warp', WARP_EGG, 2000);
       break;
     case 'redalert':
       layer('trek-red', '', 2900);
@@ -204,6 +229,26 @@ function startEggs(): () => void {
     document.querySelectorAll('.trek-egg').forEach((node) => node.remove());
     document.querySelectorAll('.trek-beam').forEach((card) => card.classList.remove('trek-beam'));
   };
+}
+
+// Development only: freeze the opening at a moment to look at one frame:
+// __trkIntroAt(1500), then __trkIntroEnd().
+if (import.meta.env.DEV) {
+  let frozen: { skip: () => void } | null = null;
+  const at = (ms: number): number => {
+    if (!document.querySelector('.trek-intro')) frozen = intro(() => {});
+    const anims = document.querySelector('.trek-intro')?.getAnimations({ subtree: true }) ?? [];
+    anims.forEach((anim) => {
+      anim.pause();
+      anim.currentTime = ms;
+    });
+    return anims.length;
+  };
+  const stop = (): void => {
+    frozen?.skip();
+    frozen = null;
+  };
+  Object.assign(window, { __trkIntroAt: at, __trkIntroEnd: stop });
 }
 
 const extras: Extras = { intro, startEggs };
