@@ -3,6 +3,35 @@
 Newest entry first. One entry per working session: what was done, what was
 decided, what is next.
 
+## Secrets of Strixhaven opening, re-cut (take-2 style)
+
+The next set opening, built the take-2 way from the start: a character drawn as key
+poses, layered scenes, and a climax that is an action (shot list:
+design/sos-opening-shot-list.md).
+
+- A new story. The old opening was an owl delivering a welcome letter to a new
+  student, which sits close to a very famous school-of-magic story. Take 2 tells our
+  own: a student, up late in a tower study, writes a spell in a notebook with a quill
+  and it comes alive. The student is our own drawing (a plain hooded robe in club
+  purple, no crest, scarf, house colors, glasses or wand). The owl is only a cameo
+  outside the window. The spell circle is plain geometry; its marks are random
+  strokes, not any real script.
+- The shots: the study at night (seeded book spines, the window, moon and castle, the
+  candle flame and the writing hand swapping on twos); the page inking its circle,
+  which glows gold; the student springing up, quill raised (held), a smear drawing,
+  the strike; an inverted impact frame; the spell erupting (the circle rushing at the
+  camera in steps, books flapping away, pages swirling, sparks in the five color
+  pairs, shake on twos); a page inking the club's welcome, with a push, rim light and
+  rack focus; a warm whiteout.
+- A shared pose rig, src/ui/extras/rig.ts, so the next openings can draw their own
+  characters the same way.
+- Checked: every shot frozen on desktop and phone, a real-time run (the theme changed at
+  5.15 s and the cover left at 5.8 s), a click skips it in 0.64 s, reduced motion shows
+  no opening, the books and owl eggs still fly and clean up, no console errors, clean
+  build. Not checked: smoothness on a slow phone.
+
+Built and checked; waiting for approval to push.
+
 ## Marvel Super Heroes opening, take 2
 
 Before pushing take 1, the owner asked for a brutally honest review as a studio

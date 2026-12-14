@@ -3,11 +3,12 @@
 // with the theme (src/ui/themes.ts). Styles, including the notebook look, are in
 // src/styles/sos.css.
 //
-// The opening (about 4.3 s): a moonlit sky over a castle skyline. An owl flies
-// past and an envelope drops in; its wax seal glows and cracks, the flap opens and
-// the letter rises, inked with "Welcome, new student." and the club's name and
-// nights. Five sparks, one in each pair of colors, swirl into the letter, its light
-// fills the screen, and the page changes under it. Any click or key skips it.
+// The opening (design/sos-opening-shot-list.md, about 5.1 s): our student, up late in
+// a tower study, writes a spell with a quill; the page inks its circle; the student
+// springs up and strikes (key poses and a smear); an impact frame; the spell erupts
+// (books flap away, pages swirl, sparks spiral); a page inks "Welcome, new student."
+// and the club's name and nights; a warm whiteout, under which the page changes. Any
+// click or key skips it.
 //
 // The eggs, one every 20 seconds while the tab is visible and nobody is editing:
 //   owl      an owl crosses the screen
@@ -26,6 +27,8 @@
 import { club } from '../../content';
 import '../../styles/sos.css';
 import type { Extras } from '../themes';
+import { bodyOf, lit, type Limb, type Look, type Pose, type Pt } from './rig';
+import { radialLines, seeded, starField } from './seeded';
 import { EGG_EVERY_MS, EGG_RETRY_MS } from './timing';
 
 const html = document.documentElement;
@@ -90,38 +93,261 @@ const BOOK = (cover: string): string => `<svg viewBox="0 0 100 70" aria-hidden="
 </svg>`;
 
 // ---- The opening --------------------------------------------------------------
+// Cut like a TV anime opening (shot list: design/sos-opening-shot-list.md). Our student,
+// up late in a tower study, writes a spell with a quill and it comes alive: the study
+// (the writing hand and the candle swap on twos, an owl glides past outside), the page
+// inking its circle, the student springing up and striking (key poses, a smear), an
+// impact frame, the spell erupting (books flap away, pages swirl, sparks spiral, shake on
+// twos), a page that inks the club's welcome, and a warm whiteout under which the page
+// changes. Our own drawings and generic school imagery only.
 
-const SAFETY_MS = 7500;
+const W = 1600;
+const H = 900;
+const SAFETY_MS = 8000;
 let introActive = false;
 
-function intro(reveal: () => void): { done: Promise<void>; skip: () => void } {
-  const sparks = PAIRS.map(([a, b], k) => {
-    const angle = (k / PAIRS.length) * Math.PI * 2 - Math.PI / 2;
-    const x = `${Math.round(Math.cos(angle) * 42)}vw`;
-    const y = `${Math.round(Math.sin(angle) * 36)}vh`;
-    return `<i style="--a:${a};--b:${b};--k:${k};--x:${x};--y:${y}"></i>`;
-  }).join('');
-  const root = div(
-    'sos-intro',
-    `<div class="sos-sky"></div><div class="sos-moon"></div>${CASTLE}
-     <div class="sos-owl">${OWL()}</div>
-     <div class="sos-env">
-       <div class="sos-env-back"></div>
-       <div class="sos-paper"><p class="sos-p1">Welcome, new student.</p><p class="sos-p2"></p><p class="sos-p3"></p></div>
-       <div class="sos-env-front"></div>
-       <div class="sos-flap"></div>
-       <div class="sos-seal"><i></i><i></i></div>
-     </div>
-     <div class="sos-sparks">${sparks}</div>
-     <div class="sos-flash"></div>`,
+const svg = (cls: string, body: string, view = `0 0 ${W} ${H}`, fit = 'xMidYMid slice'): string =>
+  `<svg class="${cls}" viewBox="${view}" preserveAspectRatio="${fit}" aria-hidden="true">${body}</svg>`;
+const n = (v: number): string => v.toFixed(0);
+
+// ---- Our student --------------------------------------------------------------
+// A plain hooded robe in club purple (no crest, scarf or house colors) and a quill.
+// Rim-lit gold by the candle and blue by the moon.
+
+const LOOK: Look = { sil: '#0b0e22', cloth: '#3b1670', rims: [[[2.6, -2.2], '#ffd681'], [[-2.4, -1.6], '#9fb6ff']] };
+const INK = '#1d2347';
+const INKED: Look = { sil: INK, cloth: INK, rims: [] };
+
+/** A quill in the hand at h, pointing along deg. */
+const quill = (h: Pt, deg: number): string =>
+  `<g transform="translate(${h[0]} ${h[1]}) rotate(${deg})"><path d="M-4 0 C4 -6 20 -11 36 -10 C26 -4 12 1 -4 0Z" fill="#f3ecd8" stroke="#c9b98f" stroke-width="1"/><path d="M-4 0 L-12 2" stroke="#1d2347" stroke-width="2.4"/></g>`;
+
+interface Drawn {
+  pose: Pose;
+  cloth: readonly string[];
+  quill: readonly [Pt, number];
+}
+const draw = (d: Drawn, look = LOOK): string => lit(d.cloth, bodyOf(d.pose), look, quill(d.quill[0], d.quill[1]));
+
+/** At the desk, writing: two drawings of the hand that swap on twos. */
+const SEATED = {
+  head: [96, 58], neck: [96, 72], hip: [90, 130],
+  legs: [[[90, 130], [124, 134], [124, 180]], [[90, 130], [118, 140], [114, 182]]],
+} as const;
+const SEAT_CLOTH = [
+  'M84 66 C74 98 72 132 78 162 L132 162 C128 146 120 138 104 130 C104 110 106 88 106 70 Z',
+  'M84 62 C80 42 96 34 108 42 C114 50 112 62 106 68 L88 74 Z',
+];
+const WRITE_1: Drawn = {
+  pose: { ...SEATED, arms: [[[100, 76], [118, 102], [140, 112]], [[94, 78], [112, 108], [130, 118]]] },
+  cloth: SEAT_CLOTH,
+  quill: [[140, 112], -60],
+};
+const WRITE_2: Drawn = {
+  pose: { ...SEATED, arms: [[[100, 76], [120, 100], [146, 108]], [[94, 78], [112, 108], [130, 118]]] },
+  cloth: SEAT_CLOTH,
+  quill: [[146, 108], -50],
+};
+
+/** Springing up, quill raised high: the held anticipation. */
+const RAISE: Drawn = {
+  pose: {
+    head: [104, 40], neck: [102, 54], hip: [96, 112],
+    arms: [[[104, 58], [122, 36], [134, 14]], [[98, 58], [84, 80], [78, 100]]],
+    legs: [[[96, 112], [110, 150], [112, 190]], [[96, 112], [86, 150], [80, 190]]],
+  },
+  cloth: ['M88 50 C78 90 70 150 64 190 L134 190 C126 150 116 110 110 54 Z', 'M90 46 C86 26 104 20 114 28 C118 36 116 48 110 54 L94 58 Z'],
+  quill: [[134, 14], -80],
+};
+
+/** The strike: a lunge, the quill thrust forward at the camera's side. */
+const STRIKE: Drawn = {
+  pose: {
+    head: [118, 52], neck: [110, 64], hip: [90, 116],
+    arms: [[[112, 66], [140, 76], [166, 92]], [[104, 68], [80, 74], [60, 68]]],
+    legs: [[[90, 116], [124, 140], [134, 190]], [[90, 116], [70, 152], [46, 190]]],
+  },
+  cloth: ['M100 60 C86 92 66 140 28 188 L80 190 C96 162 108 142 120 132 C112 110 110 84 112 64 Z', 'M104 56 C102 36 120 30 130 40 C134 48 130 58 122 62 L106 66 Z'],
+  quill: [[166, 92], 30],
+};
+
+/** The smear between them: the arm drawn three times along its sweep, with a trail. */
+function smear(): string {
+  const arms: Limb[] = [...STRIKE.pose.arms, [[112, 66], [134, 50], [156, 40]], [[112, 66], [130, 36], [146, 14]]];
+  const trail = `<path d="M150 6 C186 26 196 60 170 98 C178 62 168 34 140 18 Z" fill="#ffd681" opacity=".55"/>`;
+  return `<g transform="translate(100 100) scale(1.12 .94) translate(-100 -100)">${trail}${lit(STRIKE.cloth, bodyOf({ ...STRIKE.pose, arms }), LOOK, quill([166, 92], 30))}</g>`;
+}
+
+// ---- The scenes ---------------------------------------------------------------
+
+/** Shelves of book spines between x0 and x1, from seeded heights and colors. */
+function shelves(rand: () => number, x0: number, x1: number): string {
+  const colors = ['#3b2140', '#23356b', '#5a1f2a', '#1f3b33', '#4a3a1a', '#2a2f4f'];
+  let out = '';
+  for (const top of [150, 310, 470]) {
+    out += `<rect x="${x0 - 10}" y="${top + 136}" width="${x1 - x0 + 20}" height="14" fill="#1a1430"/>`;
+    for (let x = x0; x < x1 - 14; ) {
+      const w = 14 + rand() * 20;
+      const h = 90 + rand() * 44;
+      const c = colors[Math.floor(rand() * colors.length)]!;
+      out += `<rect x="${n(x)}" y="${n(top + 136 - h)}" width="${n(w - 2)}" height="${n(h)}" fill="${c}"/>`;
+      if (rand() < 0.5) out += `<rect x="${n(x + 2)}" y="${n(top + 146 - h)}" width="${n(w - 6)}" height="3" fill="#c9a23f" opacity=".6"/>`;
+      x += w + (rand() < 0.1 ? 18 : 0);
+    }
+  }
+  return out;
+}
+
+const WINDOW = 'M560 640 L560 300 A240 240 0 0 1 1040 300 L1040 640 Z';
+const CASTLE_G = `<g transform="translate(400 420) scale(.5)">${CASTLE.replace(/^<svg[^>]*>/, '').replace(/<\/svg>$/, '')}</g>`;
+
+function study(): string {
+  const stars = starField(seeded(301), 40, 480, 340, [0.8, 2]);
+  const owl = OWL(false).replace('<svg ', '<svg x="1060" y="160" width="110" height="71" ');
+  const student =
+    `<svg x="620" y="430" width="300" height="300" viewBox="0 0 200 200" overflow="visible">` +
+    `<g class="f1">${draw(WRITE_1)}</g><g class="f2">${draw(WRITE_2)}</g></svg>`;
+  return svg(
+    'sos-i-study',
+    `<defs>
+      <linearGradient id="sosISky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0a1238"/><stop offset="1" stop-color="#2b4282"/></linearGradient>
+      <radialGradient id="sosICandle"><stop offset="0" stop-color="#ffd681" stop-opacity=".55"/><stop offset="1" stop-color="#ffd681" stop-opacity="0"/></radialGradient>
+      <clipPath id="sosIWin"><path d="${WINDOW}"/></clipPath>
+    </defs>
+    <rect width="${W}" height="${H}" fill="#0c1028"/>
+    <g clip-path="url(#sosIWin)">
+      <rect x="560" y="60" width="480" height="580" fill="url(#sosISky)"/>
+      <g transform="translate(560 60)" fill="#fff" opacity=".85">${stars}</g>
+      <circle cx="930" cy="250" r="56" fill="#fff6d8"/><circle cx="930" cy="250" r="96" fill="#fff6d8" opacity=".14"/>
+      ${CASTLE_G}
+      <g class="sos-i-owl">${owl}</g>
+    </g>
+    <g fill="none" stroke="#1a1f3d"><path d="${WINDOW}" stroke-width="22"/><path d="M800 64 L800 640 M560 470 L1040 470" stroke-width="12"/></g>
+    <path d="M560 700 L1040 700 L1220 900 L420 900 Z" fill="#9fb6ff" opacity=".06"/>
+    ${shelves(seeded(302), 40, 480)}${shelves(seeded(303), 1120, 1560)}
+    <rect y="700" width="${W}" height="200" fill="#080a1c"/>
+    <g fill="#120c24"><path d="M738 560 L746 560 L746 700 L738 700 Z"/><rect x="690" y="620" width="96" height="10"/><path d="M700 630 L700 700 M776 630 L776 700" stroke="#120c24" stroke-width="8"/></g>
+    <circle cx="1084" cy="540" r="170" fill="url(#sosICandle)"/>
+    <g fill="#120c24"><rect x="790" y="604" width="340" height="16"/><path d="M806 620 L806 700 M1114 620 L1114 700" stroke="#120c24" stroke-width="12"/></g>
+    <path d="M830 604 L900 590 L980 604 Z" fill="#e9dfc6" opacity=".8"/>
+    <rect x="1072" y="556" width="18" height="48" rx="3" fill="#efe3c4"/><rect x="1062" y="600" width="38" height="6" rx="3" fill="#8a6a2c"/>
+    <g class="f1"><path d="M1081 524 C1072 538 1074 552 1081 556 C1089 552 1090 538 1081 524 Z" fill="#ffd681"/></g>
+    <g class="f2"><path d="M1083 520 C1071 536 1075 552 1081 556 C1090 551 1089 536 1083 520 Z" fill="#ffe7a8"/></g>
+    ${student}`,
+    undefined,
+    'xMidYMax slice',
   );
+}
+
+/** Shot 2: the notebook page, the spell circle inking itself in, then glowing gold.
+ *  Without paper, only the glowing circle: shot 5's spell rushing at the camera. */
+function page(paper = true): string {
+  const r = seeded(311);
+  let ruled = '';
+  for (let y = 70; y < H; y += 44) ruled += `<path d="M0 ${y} L${W} ${y}"/>`;
+  const cx = 860;
+  const cy = 450;
+  const star = [0, 1, 2, 3, 4].map((k) => {
+    const a = -Math.PI / 2 + (k * 2 * Math.PI * 2) / 5;
+    return `${n(cx + Math.cos(a) * 236)},${n(cy + Math.sin(a) * 236)}`;
+  });
+  const dots = PAIRS.map(([a, b], k) => {
+    const ang = -Math.PI / 2 + (k * 2 * Math.PI) / 5;
+    return `<circle cx="${n(cx + Math.cos(ang) * 236)}" cy="${n(cy + Math.sin(ang) * 236)}" r="22" fill="${a}" stroke="${b}" stroke-width="6" style="--t:${(1.42 + k * 0.03).toFixed(2)}s" class="sos-i-dot"/>`;
+  }).join('');
+  // A ring of random strokes between the circles: not any real script.
+  let marks = '';
+  for (let i = 0; i < 36; i++) {
+    const a = (i / 36) * Math.PI * 2;
+    const x = cx + Math.cos(a) * 270;
+    const y = cy + Math.sin(a) * 270;
+    const d = `M${n(x + (r() - 0.5) * 10)} ${n(y + (r() - 0.5) * 10)} l${n((r() - 0.5) * 18)} ${n((r() - 0.5) * 18)} l${n((r() - 0.5) * 14)} ${n((r() - 0.5) * 14)}`;
+    marks += `<path d="${d}" pathLength="1" style="--t:${(1.28 + (i / 36) * 0.18).toFixed(2)}s"/>`;
+  }
+  const sigil = (cls: string): string =>
+    `<g class="${cls}" fill="none" stroke-linecap="round" stroke-linejoin="round">
+      <circle cx="${cx}" cy="${cy}" r="300" pathLength="1" style="--t:1.1s" stroke-width="7"/>
+      <circle cx="${cx}" cy="${cy}" r="236" pathLength="1" style="--t:1.18s" stroke-width="5"/>
+      <polygon points="${star.join(' ')}" pathLength="1" style="--t:1.24s" stroke-width="5"/>
+      <circle cx="${cx}" cy="${cy}" r="84" pathLength="1" style="--t:1.34s" stroke-width="5"/>
+      <g stroke-width="4">${marks}</g>
+    </g>`;
+  if (!paper) return svg('sos-i-spell', `<g class="sos-i-gold">${sigil('')}</g>${dots}`);
+  return svg(
+    'sos-i-page',
+    `<defs><radialGradient id="sosIGlow" cx="70%" cy="40%" r="80%"><stop offset="0" stop-color="#ffd681" stop-opacity=".25"/><stop offset="1" stop-color="#0c1028" stop-opacity=".55"/></radialGradient></defs>
+    <rect width="${W}" height="${H}" fill="#fbf7ec"/>
+    <g stroke="#23356b" stroke-opacity=".16" stroke-width="2">${ruled}</g>
+    <path d="M300 0 L300 ${H}" stroke="#d2434a" stroke-opacity=".5" stroke-width="3"/>
+    ${sigil('sos-i-ink')}
+    <g class="sos-i-gold">${sigil('')}</g>
+    ${dots}
+    <rect width="${W}" height="${H}" fill="url(#sosIGlow)"/>`,
+  );
+}
+
+/** Shot 3's backdrop: the window huge behind the student. */
+function backdrop(): string {
+  return svg(
+    'sos-i-back',
+    `<defs><linearGradient id="sosIBack" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0a1238"/><stop offset="1" stop-color="#3a5aa0"/></linearGradient></defs>
+    <rect width="${W}" height="${H}" fill="#0c1028"/>
+    <path d="M300 ${H} L300 420 A500 500 0 0 1 1300 420 L1300 ${H} Z" fill="url(#sosIBack)"/>
+    <g transform="translate(300 -80)" fill="#fff" opacity=".8">${starField(seeded(321), 50, 1000, 700, [1, 2.4])}</g>
+    <circle cx="1020" cy="300" r="120" fill="#fff6d8"/>
+    <g fill="none" stroke="#1a1f3d"><path d="M300 ${H} L300 420 A500 500 0 0 1 1300 420 L1300 ${H}" stroke-width="40"/><path d="M800 -80 L800 ${H}" stroke-width="22"/></g>`,
+  );
+}
+
+/** Shot 5: books flapping away, loose pages and sparks, from fixed seeds. */
+function eruption(): string {
+  const r = seeded(331);
+  const covers = ['#7a1e2c', '#23356b', '#2f6b3a', '#8a5a1c', '#3b2140', '#5a1f2a', '#1f3b33', '#4a3a1a'];
+  const books = covers
+    .map((c, i) => {
+      const a = (i / covers.length) * Math.PI * 2 + r() * 0.4;
+      const d = 52 + r() * 20;
+      return `<span style="--dx:${n(Math.cos(a) * d)}vw;--dy:${n(Math.sin(a) * d * 0.8)}vh;--r:${n(-40 + r() * 80)}deg;--d:${(r() * 0.12).toFixed(2)}s">${BOOK(c)}</span>`;
+    })
+    .join('');
+  let pages = '';
+  for (let i = 0; i < 14; i++) {
+    const a = r() * Math.PI * 2;
+    const d = 30 + r() * 40;
+    pages += `<i style="--dx:${n(Math.cos(a) * d)}vw;--dy:${n(Math.sin(a) * d)}vh;--r:${n(-400 + r() * 800)}deg;--d:${(r() * 0.2).toFixed(2)}s"></i>`;
+  }
+  const sparks = PAIRS.map(([a, b], k) => {
+    const ang = (k / PAIRS.length) * Math.PI * 2;
+    return `<b style="--a:${a};--b:${b};--dx:${n(Math.cos(ang) * 44)}vw;--dy:${n(Math.sin(ang) * 38)}vh"></b>`;
+  }).join('');
+  return `<div class="sos-i-books">${books}</div><div class="sos-i-pages">${pages}</div><div class="sos-i-sparks">${sparks}</div>`;
+}
+
+function introMarkup(): string {
+  const lines = radialLines(seeded(341), 46, { w: W, h: H, inner: [260, 460], weight: [2, 8] });
+  const ink = radialLines(seeded(343), 50, { w: W, h: H, inner: [220, 420], weight: [3, 11] });
+  const student = (cls: string, body: string): string => `<svg class="sos-i-student ${cls}" viewBox="0 0 200 200" aria-hidden="true">${body}</svg>`;
+  const pose = (k: string, body: string): string => `<g class="k ${k}">${body}</g>`;
+  return (
+    `<div class="sos-i-c1">${study()}</div>` +
+    `<div class="sos-i-c2">${page()}</div>` +
+    `<div class="sos-i-c3">${backdrop()}${svg('sos-i-lines', lines)}${student('', pose('k-raise', draw(RAISE)) + pose('k-smear', smear()) + pose('k-strike', draw(STRIKE)))}</div>` +
+    `<div class="sos-i-impact">${svg('sos-i-lines ink', ink)}${student('ink', draw(STRIKE, INKED))}</div>` +
+    `<div class="sos-i-c5">${page(false)}${eruption()}</div>` +
+    `<div class="sos-i-c6"><div class="sos-i-note"><p class="sos-p1">Welcome, new student.</p><p class="sos-p2"></p><p class="sos-p3"></p></div></div>` +
+    `<div class="sos-i-flash"></div>`
+  );
+}
+
+function intro(reveal: () => void): { done: Promise<void>; skip: () => void } {
+  const root = div('sos-intro', introMarkup());
   // Words that officers can change go in as text, never as markup.
-  root.querySelector('.sos-p2')!.textContent = club.name;
-  const days = club.nights.map((n) => `${n.day}s`).join(' and ');
-  root.querySelector('.sos-p3')!.textContent = [days, club.nights[0]?.time, club.city].filter(Boolean).join(' · ');
+  root.querySelector('.sos-i-note .sos-p2')!.textContent = club.name;
+  const days = club.nights.map((night) => `${night.day}s`).join(' and ');
+  root.querySelector('.sos-i-note .sos-p3')!.textContent = [days, club.nights[0]?.time, club.city].filter(Boolean).join(' · ');
   document.body.append(root);
   introActive = true;
-  const flash = root.querySelector<HTMLElement>('.sos-flash')!;
+  const flash = root.querySelector<HTMLElement>('.sos-i-flash')!;
 
   const timers: number[] = [];
   let revealed = false;
@@ -153,9 +379,9 @@ function intro(reveal: () => void): { done: Promise<void>; skip: () => void } {
     timers.push(window.setTimeout(end, 650));
   }
 
-  // The letter's light fills the screen: change the page now and fade.
+  // The whiteout fills the screen: change the page under it, then fade the light.
   flash.addEventListener('animationend', (e) => {
-    if (e.animationName !== 'sos-flash') return;
+    if (e.animationName !== 'sos-i-flash') return;
     doReveal();
     root.classList.add('is-out');
   });
@@ -386,8 +612,34 @@ function startEggs(): () => void {
   };
 }
 
-// Development only: lets a test play an egg at a chosen moment (window.__sosEgg('quiz')).
-if (import.meta.env.DEV) Object.assign(window, { __sosEgg: play });
+// Development only: play an egg at a chosen moment (window.__sosEgg('quiz')), freeze the
+// opening at a moment to look at one frame (__sosIntroAt(1500), then __sosIntroEnd()),
+// or see every key pose side by side (__sosPoses(); click to close).
+if (import.meta.env.DEV) {
+  let frozen: { skip: () => void } | null = null;
+  const at = (ms: number): number => {
+    if (!document.querySelector('.sos-intro')) frozen = intro(() => {});
+    const anims = document.querySelector('.sos-intro')?.getAnimations({ subtree: true }) ?? [];
+    anims.forEach((anim) => {
+      anim.pause();
+      anim.currentTime = ms;
+    });
+    return anims.length;
+  };
+  const stop = (): void => {
+    frozen?.skip();
+    frozen = null;
+  };
+  const poses = (): void => {
+    document.querySelector('.sos-poses')?.remove();
+    const list = [draw(WRITE_1), draw(WRITE_2), draw(RAISE), smear(), draw(STRIKE), draw(STRIKE, INKED)];
+    const box = div('sos-poses', list.map((p) => `<svg viewBox="-20 -20 240 240">${p}</svg>`).join(''));
+    box.style.cssText = 'position:fixed;inset:0;z-index:200;display:grid;grid-template-columns:repeat(3,1fr);gap:8px;padding:8px;background:#2b4282';
+    box.addEventListener('click', () => box.remove());
+    document.body.append(box);
+  };
+  Object.assign(window, { __sosEgg: play, __sosIntroAt: at, __sosIntroEnd: stop, __sosPoses: poses });
+}
 
 const extras: Extras = { intro, startEggs };
 export default extras;

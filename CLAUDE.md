@@ -171,7 +171,9 @@ obvious placeholders and list them under "Content still owed" below.
   Scryfall by the 2026-11-29 decision above.
   Secrets of Strixhaven (club's request) is a Magic-only (in-universe) set about
   a school of magic. Its theme is generic school imagery and our own drawings: a
-  notebook-page look, an owl, a castle skyline, an envelope with a plain wax seal,
+  notebook-page look, an owl, a castle skyline, our own hooded student (a plain robe
+  in club purple, no crest, scarf, house colors or wand; a quill), a spell circle of
+  plain geometry whose marks are random strokes, not any real script,
   books, an ink blot, a fractal, paint strokes. No set symbol, card art, logo,
   typeface or college crest; the colleges are not named. The pop-quiz egg asks
   real Commander rules questions (facts about the game, not about the club).
@@ -874,13 +876,24 @@ Bright and collectible. The card is the interface.
     labels become ribbon bookmarks (gold on dark sections), buttons are plaques with
     a gold rim, cards get a gold-leaf frame, and the nav a double gold rule. The table
     section's own dark background is given back, as in the Marvel theme.
-  - The opening (about 4.6 s): a moonlit sky over our own castle skyline; an owl
-    flies past and an envelope drops in; the wax seal glows and cracks, the flap
-    opens (CSS 3D) and the letter rises, inked with "Welcome, new student." and the
-    club's name and nights (from club.json, as text). Five sparks in five pairs of
-    colors swirl into the letter, its light fills the screen and the theme changes.
-    The letter stays hidden until the flap is open. Driven by the flash's
-    animationend with a 7.5 s safety skip; a press or any key skips it.
+  - The opening (anime pass, take 2 style; shot list in design/sos-opening-shot-list.md,
+    about 5.1 s then a 0.6 s fade). It tells our own story, not the old owl-delivers-a-
+    letter one (too close to a famous school-of-magic story): our student, up late in
+    a tower study, writes a spell with a quill and it comes alive. The student is drawn
+    as key poses on the shared pose rig (src/ui/extras/rig.ts: Pose, bodyOf, lit) in
+    sos.ts: WRITE_1/2 (the hand swaps on twos), RAISE, smear(), STRIKE. Shots: the study
+    (shelves of seeded book spines, an arched window with stars, the moon and our castle,
+    a candle whose flame swaps on twos, an owl gliding past outside) with a slow push in;
+    the notebook page inking its spell circle line by line, which glows gold; the
+    student springs up, quill raised (held), a smear, the strike, with lines closing in;
+    one impact frame (cream paper, the student and lines in ink); the spell erupts
+    (the circle rushes at the camera turning in steps, books flap away, pages swirl,
+    sparks in the five color pairs spiral out, shake on twos); a page rises and inks
+    "Welcome, new student." and the club's name and nights (from club.json, as text),
+    with a push, a gold rim light and a rack focus; a warm whiteout under which the
+    theme changes. Driven by the whiteout's animationend with an 8 s safety skip; a press
+    or any key skips it. Dev only: `__sosIntroAt(ms)`, `__sosIntroEnd()`,
+    `__sosPoses()`.
   - Eggs (every 20 s, see Egg timing): an owl crossing, an ink blot, a fractal
     blooming from a bottom corner (a seven-level tree drawn branch by branch), paint
     arcs, books flapping like birds, and a pop quiz on an index card (a Commander
