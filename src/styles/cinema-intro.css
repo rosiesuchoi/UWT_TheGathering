@@ -1,0 +1,689 @@
+/* Pure DOM + CSS 3D + SVG + GSAP ufotable / MAPPA-inspired anime compositing stage
+   (zero <canvas>, zero Three.js, zero chase cards).
+   Layers theatrical painted anime plates with signature Japanese studio `satsuei`
+   (digital photography & compositing): volumetric god-rays, anamorphic lens flares,
+   drifting luminous mana/ember particles, RGB chromatic aberration punches, stark
+   B&W ink sakuga impact frames, animated SVG energy smear arcs, speed-ramped camera
+   whips, and pure CSS 3D painted screen-shatter reveals. */
+
+.cinema-stage {
+  position: fixed;
+  inset: 0;
+  z-index: 120;
+  overflow: hidden;
+  cursor: pointer;
+  background: var(--cs-bg, #080d1a);
+  perspective: 1100px;
+  opacity: 0;
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+.cinema-stage.is-out {
+  pointer-events: none;
+}
+
+.cinema-stage.is-shatter {
+  background: transparent !important;
+}
+
+.cinema-stage.is-shatter .cinema-cam,
+.cinema-stage.is-shatter .cinema-vignette,
+.cinema-stage.is-shatter .cinema-godrays,
+.cinema-stage.is-shatter .cinema-embers,
+.cinema-stage.is-shatter .cinema-speed,
+.cinema-stage.is-shatter .cinema-decor,
+.cinema-stage.is-shatter .cinema-sakuga,
+.cinema-stage.is-shatter .cinema-anamorphic,
+.cinema-stage.is-shatter .cinema-chroma,
+.cinema-stage.is-shatter .cinema-aura,
+.cinema-stage.is-shatter .cinema-grain,
+.cinema-stage.is-shatter .cinema-sub {
+  opacity: 0 !important;
+  visibility: hidden;
+}
+
+/* 2.5D GSAP camera rig holding full-bleed painted anime plates & color washes. */
+.cinema-cam {
+  position: absolute;
+  inset: -5%;
+  z-index: 1;
+  transform-origin: 50% 50%;
+  will-change: transform, filter;
+}
+
+.cinema-cut {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  overflow: hidden;
+  will-change: transform, opacity;
+}
+
+.cinema-cut > img,
+.cinema-cut > .cinema-bg {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+  transform-origin: 50% 50%;
+  will-change: transform, filter;
+}
+
+/* ufotable-style volumetric diagonal god-rays sweeping softly over the painted art. */
+.cinema-godrays {
+  position: absolute;
+  inset: -20%;
+  z-index: 2;
+  pointer-events: none;
+  opacity: 0.42;
+  mix-blend-mode: screen;
+  background:
+    linear-gradient(
+      118deg,
+      transparent 10%,
+      color-mix(in srgb, var(--cs-accent, #8efcff) 26%, transparent) 22%,
+      transparent 34%,
+      rgba(255, 255, 255, .14) 44%,
+      transparent 54%,
+      color-mix(in srgb, var(--cs-accent, #8efcff) 22%, transparent) 68%,
+      transparent 82%
+    );
+  filter: blur(16px);
+  animation: cs-godrays-drift 5.6s ease-in-out infinite alternate;
+  will-change: transform, opacity;
+}
+
+@keyframes cs-godrays-drift {
+  0% { transform: translate3d(-4%, -2%, 0) rotate(-3deg) scale(1.04); opacity: .34; }
+  100% { transform: translate3d(5%, 2%, 0) rotate(2deg) scale(1.1); opacity: .56; }
+}
+
+/* Atmospheric theatrical vignette with rich shadow roll-off. */
+.cinema-vignette {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  pointer-events: none;
+  background:
+    radial-gradient(74% 66% at 50% 48%, transparent 38%, rgba(3, 5, 14, .66) 100%),
+    linear-gradient(180deg, rgba(3, 5, 14, .48) 0%, transparent 18%, transparent 74%, rgba(3, 5, 14, .72) 100%);
+}
+
+/* ufotable floating luminous mana / firefly / ember bokeh motes (pure CSS, zero canvas). */
+.cinema-embers {
+  position: absolute;
+  inset: 0;
+  z-index: 3;
+  pointer-events: none;
+  overflow: hidden;
+  mix-blend-mode: screen;
+}
+
+.cinema-embers i {
+  position: absolute;
+  left: var(--ex, 50%);
+  bottom: -12%;
+  width: var(--es, 6px);
+  height: var(--es, 6px);
+  border-radius: 50%;
+  background: radial-gradient(circle, #ffffff 0%, var(--cs-accent, #8efcff) 46%, transparent 74%);
+  box-shadow: 0 0 calc(var(--es, 6px) * 2.2) var(--cs-accent, #8efcff);
+  opacity: 0;
+  filter: blur(var(--eb, 0px));
+  animation: cs-ember-rise var(--ed, 2.8s) linear var(--edelay, 0s) infinite;
+  will-change: transform, opacity;
+}
+
+@keyframes cs-ember-rise {
+  0% {
+    transform: translate3d(0, 0, 0) scale(.55);
+    opacity: 0;
+  }
+  18% {
+    opacity: var(--eo, .85);
+  }
+  82% {
+    opacity: var(--eo, .72);
+  }
+  100% {
+    transform: translate3d(var(--edrift, 48px), -118vh, 0) scale(1.25);
+    opacity: 0;
+  }
+}
+
+/* Pulsing anime ki / mana aura & expanding shockwave rings. */
+.cinema-aura {
+  position: absolute;
+  inset: 0;
+  z-index: 3;
+  pointer-events: none;
+  overflow: hidden;
+}
+
+.cinema-aura-glow {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 115vmax;
+  height: 115vmax;
+  translate: -50% -50%;
+  opacity: 0;
+  mix-blend-mode: screen;
+  background: radial-gradient(circle, var(--cs-accent, #8efcff) 0%, transparent 62%);
+  filter: blur(30px);
+}
+
+.cinema-shock {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: min(36vmin, 280px);
+  aspect-ratio: 1;
+  translate: -50% -50%;
+  border-radius: 50%;
+  border: 4px solid #ffffff;
+  box-shadow:
+    0 0 28px 8px var(--cs-accent, #8efcff),
+    inset 0 0 22px var(--cs-accent, #8efcff);
+  opacity: 0;
+  mix-blend-mode: screen;
+  will-change: transform, opacity;
+}
+
+/* Pure CSS stepped radial anime action speed lines (12fps sakuga cadence). */
+.cinema-speed {
+  position: absolute;
+  inset: -26%;
+  z-index: 4;
+  pointer-events: none;
+  opacity: 0;
+  mix-blend-mode: screen;
+  background: repeating-conic-gradient(
+    from 0deg at 50% 50%,
+    rgba(255, 255, 255, .34) 0deg 0.9deg,
+    transparent 0.9deg 6.5deg,
+    color-mix(in srgb, var(--cs-accent, #8efcff) 55%, white) 6.5deg 7.3deg,
+    transparent 7.3deg 12.8deg
+  );
+  -webkit-mask-image: radial-gradient(circle at 50% 50%, transparent 18%, #000 64%);
+  mask-image: radial-gradient(circle at 50% 50%, transparent 18%, #000 64%);
+  animation: cs-speed-step .12s steps(3) infinite;
+}
+
+@keyframes cs-speed-step {
+  0% { transform: rotate(0deg) scale(1); }
+  50% { transform: rotate(4.2deg) scale(1.05); }
+  100% { transform: rotate(-3.2deg) scale(1.02); }
+}
+
+/* Set-specific pure CSS/SVG lore decor layer. */
+.cinema-decor {
+  position: absolute;
+  inset: 0;
+  z-index: 4;
+  pointer-events: none;
+  overflow: hidden;
+}
+
+/* Animated SVG sakuga energy smear / lightning / blade slash overlay (ufotable & MAPPA FX). */
+.cinema-sakuga {
+  position: absolute;
+  inset: 0;
+  z-index: 5;
+  pointer-events: none;
+  overflow: hidden;
+  mix-blend-mode: screen;
+}
+
+.cinema-sakuga svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  display: block;
+  overflow: visible;
+}
+
+/* ufotable signature horizontal anamorphic lens flare streak. */
+.cinema-anamorphic {
+  position: absolute;
+  left: 50%;
+  top: 48%;
+  width: 130vw;
+  height: 18vmin;
+  translate: -50% -50%;
+  z-index: 5;
+  pointer-events: none;
+  opacity: 0;
+  mix-blend-mode: screen;
+  will-change: transform, opacity;
+}
+
+.cinema-anamorphic::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 50%;
+  height: 4px;
+  translate: 0 -50%;
+  background: linear-gradient(
+    90deg,
+    transparent 0%,
+    var(--cs-accent, #8efcff) 26%,
+    #ffffff 50%,
+    var(--cs-accent, #8efcff) 74%,
+    transparent 100%
+  );
+  box-shadow:
+    0 0 18px 4px #ffffff,
+    0 0 46px 14px var(--cs-accent, #8efcff);
+}
+
+.cinema-anamorphic::after {
+  content: "";
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: min(30vmin, 260px);
+  height: min(30vmin, 260px);
+  translate: -50% -50%;
+  border-radius: 50%;
+  background: radial-gradient(circle, #ffffff 0%, color-mix(in srgb, var(--cs-accent, #8efcff) 72%, transparent) 38%, transparent 72%);
+  filter: blur(8px);
+}
+
+/* MAPPA RGB chromatic aberration flash split on violent impact frames. */
+.cinema-chroma {
+  position: absolute;
+  inset: 0;
+  z-index: 6;
+  pointer-events: none;
+  opacity: 0;
+  mix-blend-mode: screen;
+  will-change: opacity, transform;
+}
+
+.cinema-chroma::before,
+.cinema-chroma::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+}
+
+.cinema-chroma::before {
+  background: radial-gradient(72% 64% at 44% 50%, rgba(0, 245, 255, .44), transparent 68%);
+  transform: translateX(-14px);
+}
+
+.cinema-chroma::after {
+  background: radial-gradient(72% 64% at 56% 50%, rgba(255, 42, 118, .44), transparent 68%);
+  transform: translateX(14px);
+}
+
+/* ---- Set-specific Pure CSS/SVG Lore Decor ---- */
+.cs-ugin-rings {
+  position: absolute;
+  left: 50%;
+  top: 46%;
+  width: min(78vmin, 660px);
+  aspect-ratio: 1;
+  translate: -50% -50%;
+  opacity: 0;
+  transform-style: preserve-3d;
+  mix-blend-mode: screen;
+}
+
+.cs-ugin-rings i {
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  border: 2.5px solid rgba(154, 252, 255, .86);
+  box-shadow: 0 0 26px rgba(90, 240, 255, .75), inset 0 0 20px rgba(154, 252, 255, .38);
+}
+
+.cs-ugin-rings i:nth-child(1) { animation: cs-ring-a 3.2s linear infinite; }
+.cs-ugin-rings i:nth-child(2) { inset: 12%; border-style: dashed; border-color: rgba(235, 255, 255, .94); animation: cs-ring-b 2.3s linear infinite; }
+.cs-ugin-rings i:nth-child(3) { inset: 24%; border-width: 3px; border-color: rgba(74, 232, 255, .9); animation: cs-ring-a 1.7s linear infinite reverse; }
+
+@keyframes cs-ring-a {
+  from { transform: rotateX(64deg) rotateY(16deg) rotateZ(0deg); }
+  to { transform: rotateX(64deg) rotateY(16deg) rotateZ(360deg); }
+}
+
+@keyframes cs-ring-b {
+  from { transform: rotateX(-58deg) rotateY(-22deg) rotateZ(0deg); }
+  to { transform: rotateX(-58deg) rotateY(-22deg) rotateZ(-360deg); }
+}
+
+.cs-blackhole {
+  position: absolute;
+  left: 50%;
+  top: 46%;
+  width: min(58vmin, 480px);
+  aspect-ratio: 1;
+  translate: -50% -50%;
+  opacity: 0;
+}
+
+.cs-bh-disk {
+  position: absolute;
+  inset: -20%;
+  border-radius: 50%;
+  background: conic-gradient(from 0deg, #5fd3e6, #8b6eff, #dffaff, #3c54d8, #5fd3e6);
+  -webkit-mask-image: radial-gradient(circle, transparent 34%, #000 44%, #000 62%, transparent 72%);
+  mask-image: radial-gradient(circle, transparent 34%, #000 44%, #000 62%, transparent 72%);
+  filter: blur(2px) drop-shadow(0 0 28px #64e6ff);
+  animation: cs-bh-spin 1.9s linear infinite;
+}
+
+.cs-bh-core {
+  position: absolute;
+  inset: 26%;
+  border-radius: 50%;
+  background: #020309;
+  box-shadow: 0 0 0 3px #e8fbff, 0 0 30px 8px rgba(100, 224, 255, .95), 0 0 92px 22px rgba(114, 118, 255, .64);
+}
+
+@keyframes cs-bh-spin {
+  from { transform: rotateX(72deg) rotateZ(-14deg) rotate(0deg); }
+  to { transform: rotateX(72deg) rotateZ(-14deg) rotate(360deg); }
+}
+
+.cs-eclipse {
+  position: absolute;
+  left: 50%;
+  top: 28%;
+  width: min(36vmin, 290px);
+  aspect-ratio: 1;
+  translate: -50% -50%;
+  opacity: 0;
+}
+
+.cs-eclipse-sun {
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  background: radial-gradient(circle, #fff8e6 0%, #f5cdea 58%, transparent 74%);
+  box-shadow: 0 0 46px 16px rgba(240, 184, 232, .88), 0 0 120px 32px rgba(164, 114, 224, .6);
+}
+
+.cs-eclipse-moon {
+  position: absolute;
+  inset: 7%;
+  border-radius: 50%;
+  background: #0b0714;
+  box-shadow: inset -4px -2px 14px rgba(255, 240, 200, .48);
+  transform: translateX(-90%);
+}
+
+.cs-eclipse-bead {
+  position: absolute;
+  right: 11%;
+  top: 16%;
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  background: #fff;
+  box-shadow: 0 0 24px 10px #fff, 0 0 60px 22px #f5cdea;
+  opacity: 0;
+}
+
+.cs-lights {
+  position: absolute;
+  left: 50%;
+  top: clamp(32px, 8vh, 80px);
+  translate: -50% 0;
+  display: flex;
+  gap: 14px;
+  padding: 12px 20px;
+  border-radius: 12px;
+  background: rgba(8, 18, 24, .88);
+  border: 2px solid rgba(255, 190, 92, .6);
+  box-shadow: 0 12px 32px rgba(0, 0, 0, .65);
+  opacity: 0;
+}
+
+.cs-lights i {
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  background: #2b1616;
+  transition: background .08s, box-shadow .08s;
+}
+
+.cs-lights i.is-red { background: #ff3a2f; box-shadow: 0 0 18px 5px rgba(255, 58, 47, .94); }
+.cs-lights.is-go i { background: #43ff7a; box-shadow: 0 0 24px 7px rgba(67, 255, 122, .98); }
+
+.cs-rift-web {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  mix-blend-mode: screen;
+}
+
+.cs-rift-web svg { width: 100%; height: 100%; display: block; }
+
+.cs-tla-orbs {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: min(68vmin, 480px);
+  aspect-ratio: 1;
+  translate: -50% -50%;
+  opacity: 0;
+  mix-blend-mode: screen;
+}
+
+.cs-tla-orbs i {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 36px;
+  height: 36px;
+  margin: -18px;
+  border-radius: 50%;
+  background: radial-gradient(circle, #fff 0%, var(--c) 48%, transparent 72%);
+  box-shadow: 0 0 32px 12px var(--c);
+  transform: rotate(var(--a)) translateX(var(--r, 170px));
+}
+
+/* ---- Pure CSS 3D Painted Screen-Shatter Layer ---- */
+.cinema-shatter {
+  position: absolute;
+  inset: 0;
+  z-index: 7;
+  perspective: 1050px;
+  transform-style: preserve-3d;
+  pointer-events: none;
+  display: none;
+}
+
+.cinema-stage.is-shatter .cinema-shatter { display: block; }
+
+.cinema-shard {
+  position: absolute;
+  inset: 0;
+  background-size: cover;
+  background-position: center;
+  transform-origin: var(--ox, 50%) var(--oy, 50%);
+  will-change: transform, opacity;
+  filter: contrast(1.12) saturate(1.16) drop-shadow(0 0 8px var(--cs-shard-glow, #7ef9ff));
+}
+
+.cinema-cracks {
+  position: absolute;
+  inset: 0;
+  z-index: 8;
+  pointer-events: none;
+  opacity: 0;
+}
+
+.cinema-cracks svg { width: 100%; height: 100%; display: block; }
+
+/* ---- Stark B&W / Inverted MAPPA Sakuga Impact Frame ---- */
+.cinema-impact {
+  position: absolute;
+  inset: 0;
+  z-index: 9;
+  opacity: 0;
+  pointer-events: none;
+  background: radial-gradient(circle at 50% 48%, #ffffff 0%, #ffffff 30%, #05070e 66%, #000000 100%);
+  mix-blend-mode: difference;
+}
+
+.cinema-impact svg {
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+
+/* Subtle theatrical 35mm anime film grain overlay. */
+.cinema-grain {
+  position: absolute;
+  inset: -8%;
+  z-index: 9;
+  pointer-events: none;
+  opacity: 0.05;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 160 160' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.88' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  animation: cs-grain-step .18s steps(3) infinite;
+}
+
+@keyframes cs-grain-step {
+  0% { transform: translate(0, 0); }
+  50% { transform: translate(-2%, 1.5%); }
+  100% { transform: translate(1.5%, -2%); }
+}
+
+.cinema-word {
+  position: absolute;
+  left: 50%;
+  bottom: clamp(56px, 11vh, 118px);
+  z-index: 10;
+  translate: -50% 0;
+  margin: 0;
+  padding: 4px 20px;
+  font-family: var(--f-d);
+  font-size: clamp(32px, 6vw, 72px);
+  line-height: 1;
+  letter-spacing: .22em;
+  text-indent: .22em;
+  text-transform: uppercase;
+  color: #fffdf8;
+  opacity: 0;
+  pointer-events: none;
+  text-shadow: 0 0 28px var(--cs-word-glow, rgba(255, 214, 129, .95)), 0 6px 26px rgba(0, 0, 0, .9);
+}
+
+/* Theatrical anime subtitle (optional, crisp sans/display above lower letterbox bar). */
+.cinema-sub {
+  position: absolute;
+  left: 50%;
+  bottom: clamp(46px, 8.8vh, 92px);
+  z-index: 10;
+  translate: -50% 0;
+  width: min(92vw, 780px);
+  text-align: center;
+  pointer-events: none;
+  opacity: 0;
+  will-change: transform, opacity;
+}
+
+.cinema-sub-speaker {
+  display: inline-block;
+  margin: 0 0 6px;
+  padding: 2px 12px;
+  font-family: var(--f-m);
+  font-size: clamp(10px, 1.25vw, 12px);
+  font-weight: 700;
+  letter-spacing: .24em;
+  text-transform: uppercase;
+  color: #080c18;
+  background: var(--cs-accent, #8efcff);
+  transform: skewX(-10deg);
+  box-shadow: 0 0 18px color-mix(in srgb, var(--cs-accent, #8efcff) 70%, transparent);
+}
+
+.cinema-sub-line {
+  margin: 0;
+  font-family: var(--f-d);
+  font-style: italic;
+  font-size: clamp(22px, 3.8vw, 42px);
+  line-height: 1.08;
+  letter-spacing: .04em;
+  text-transform: uppercase;
+  color: #fffdf8;
+  text-shadow:
+    0 0 22px color-mix(in srgb, var(--cs-accent, #8efcff) 75%, transparent),
+    0 4px 18px rgba(0, 0, 0, .95),
+    0 2px 0 #070912;
+}
+
+.cinema-bar {
+  position: absolute;
+  left: 0;
+  right: 0;
+  height: clamp(22px, 5.4vh, 56px);
+  z-index: 11;
+  pointer-events: none;
+  background: #03050a;
+  will-change: transform;
+}
+
+.cinema-bar.top { top: 0; }
+.cinema-bar.bot { bottom: 0; }
+
+.cinema-skip {
+  position: absolute;
+  right: clamp(16px, 3vw, 32px);
+  bottom: clamp(14px, 2.6vh, 28px);
+  z-index: 12;
+  padding: 5px 11px;
+  border-radius: 999px;
+  font-family: var(--f-m);
+  font-size: 11px;
+  letter-spacing: .08em;
+  text-transform: uppercase;
+  color: rgba(255, 255, 255, .82);
+  background: rgba(5, 8, 18, .58);
+  border: 1px solid rgba(255, 255, 255, .2);
+  backdrop-filter: blur(6px);
+  opacity: 0;
+  pointer-events: none;
+  animation: cs-hint .45s ease-out .75s both;
+}
+
+.cinema-stage.is-out .cinema-skip { opacity: 0; animation: none; }
+
+@keyframes cs-hint {
+  from { opacity: 0; transform: translateY(6px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.cinema-flash {
+  position: absolute;
+  inset: 0;
+  z-index: 13;
+  opacity: 0;
+  pointer-events: none;
+  background: var(--cs-flash, radial-gradient(circle at 50% 48%, #ffffff 0%, #eef5ff 55%, #b9d2ff 100%));
+  will-change: opacity;
+}
+
+@media (max-width: 700px) {
+  .cinema-bar { height: 16px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .cinema-stage,
+  .cinema-godrays,
+  .cinema-embers i,
+  .cinema-speed,
+  .cinema-grain,
+  .cinema-skip {
+    animation: none !important;
+    transition: none !important;
+  }
+}

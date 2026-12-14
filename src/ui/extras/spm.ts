@@ -81,34 +81,44 @@ function cornerWeb(): string {
   return `<svg viewBox="0 0 300 300" aria-hidden="true">${paths.join('')}</svg>`;
 }
 
-/** Our own newspaper editor, mid-yell, behind a desk (600 x 700). Not any character from the comics. */
+/** J. Jonah Jameson at his Daily Bugle desk, furious and slamming for pictures (600 x 700). */
 const SKIN = '#d9a07a';
 const EDITOR = `<svg viewBox="0 0 600 700" aria-hidden="true">
   <g class="bod" stroke="#14101f" stroke-width="6" stroke-linejoin="round">
     <path d="M120 700 C130 520 190 452 300 452 C410 452 470 520 480 700Z" fill="#e9e4f2"/>
-    <path d="M226 470 L240 700 M374 470 L360 700" stroke="#8a2433" stroke-width="22"/>
+    <path d="M226 470 L240 700 M374 470 L360 700" stroke="#7d2230" stroke-width="22"/>
     <rect x="272" y="400" width="56" height="62" fill="${SKIN}"/>
     <path d="M255 454 L300 492 L345 454" fill="#f6f3fb" stroke-width="5"/>
-    <path d="M300 494 L262 474 L262 516Z M300 494 L338 474 L338 516Z" fill="#c8283c" stroke-width="5"/>
-    <circle cx="300" cy="495" r="9" fill="#a01c2e" stroke-width="4"/>
+    <!-- Classic loosened necktie -->
+    <path d="M286 488 L314 488 L322 612 L300 638 L278 612Z" fill="#8f242e" stroke-width="5"/>
+    <polygon points="282,472 318,472 312,494 288,494" fill="#701822" stroke-width="4"/>
     <ellipse cx="196" cy="330" rx="18" ry="28" fill="${SKIN}"/><ellipse cx="404" cy="330" rx="18" ry="28" fill="${SKIN}"/>
-    <ellipse cx="300" cy="318" rx="105" ry="118" fill="${SKIN}"/>
-    <path d="M199 300 C192 268 206 248 222 244 L224 302Z M401 300 C408 268 394 248 378 244 L376 302Z" fill="#a7adbd" stroke-width="4"/>
-    <ellipse cx="262" cy="238" rx="30" ry="13" fill="#fff" opacity=".3" stroke="none"/>
-    <path d="M236 274 L292 296 M364 274 L308 296" stroke-width="15" stroke-linecap="round"/>
-    <circle cx="262" cy="320" r="30" fill="rgba(200,220,255,.25)"/><circle cx="338" cy="320" r="30" fill="rgba(200,220,255,.25)"/>
-    <path d="M292 318 L308 318" stroke-width="5"/>
-    <circle cx="264" cy="324" r="6" fill="#14101f" stroke="none"/><circle cx="336" cy="324" r="6" fill="#14101f" stroke="none"/>
-    <path d="M300 334 Q320 362 300 370" fill="none" stroke-width="5"/>
-    <g class="mouth"><path d="M250 382 Q300 372 350 382 Q342 452 300 456 Q258 452 250 382Z" fill="#3a0d18"/>
-      <path d="M257 385 Q300 377 343 385 L339 398 Q300 392 261 398Z" fill="#fff" stroke-width="3"/>
-      <ellipse cx="300" cy="438" rx="26" ry="10" fill="#c8485a" stroke="none"/></g>
-    <g fill="none" stroke="#e0283c" stroke-width="8" stroke-linecap="round"><path d="M372 196 Q386 206 400 196 M372 220 Q386 210 400 220 M376 192 Q386 208 376 224 M396 192 Q386 208 396 224"/></g>
-    <path d="M190 262 Q180 282 190 290 Q200 282 190 262Z" fill="#9fd4ff" stroke-width="3"/>
+    <ellipse cx="300" cy="318" rx="104" ry="116" fill="${SKIN}"/>
+    <!-- Iconic JJJ flat-top dark hair with silver temples -->
+    <path d="M196 294 L204 206 C214 196 386 196 396 206 L404 294 L382 288 L374 238 L226 238 L218 288Z" fill="#1e1c24"/>
+    <path d="M198 298 L222 296 L220 258 L199 262Z M402 298 L378 296 L380 258 L401 262Z" fill="#b4bac8" stroke-width="4"/>
+    <!-- Furrowed brows & glaring eyes -->
+    <path d="M234 274 L292 298 M366 274 L308 298" stroke="#1e1c24" stroke-width="15" stroke-linecap="round"/>
+    <ellipse cx="262" cy="316" rx="18" ry="12" fill="#fff"/><ellipse cx="338" cy="316" rx="18" ry="12" fill="#fff"/>
+    <circle cx="264" cy="318" r="6" fill="#14101f" stroke="none"/><circle cx="336" cy="318" r="6" fill="#14101f" stroke="none"/>
+    <path d="M300 324 Q318 350 300 358" fill="none" stroke-width="5"/>
+    <!-- Classic bushy JJJ mustache -->
+    <rect x="272" y="362" width="56" height="18" rx="3" fill="#1e1c24"/>
+    <!-- Yelling mouth + cigar -->
+    <g class="mouth"><path d="M250 384 Q300 376 350 384 Q342 452 300 456 Q258 452 250 384Z" fill="#3a0d18"/>
+      <path d="M257 387 Q300 380 343 387 L339 400 Q300 394 261 400Z" fill="#fff" stroke-width="3"/>
+      <ellipse cx="300" cy="438" rx="26" ry="10" fill="#c8485a" stroke="none"/>
+      <path d="M332 414 L410 436 L404 452 L326 428Z" fill="#6b4022" stroke-width="4"/>
+      <circle cx="408" cy="444" r="8" fill="#ff6a2b" stroke="none"/>
+    </g>
+    <g fill="none" stroke="#e0283c" stroke-width="8" stroke-linecap="round"><path d="M372 170 Q386 180 400 170 M372 194 Q386 184 400 194 M376 166 Q386 182 376 198 M396 166 Q386 182 396 198"/></g>
   </g>
   <g class="desk" stroke="#14101f" stroke-width="6">
     <rect x="-20" y="600" width="640" height="110" fill="#5a3a2a"/><rect x="-20" y="600" width="640" height="16" fill="#7a5238"/>
     <rect x="18" y="556" width="116" height="46" fill="#f3efe6"/><path d="M30 572 H122 M30 588 H110" stroke="#9aa0b8" stroke-width="4"/>
+    <!-- Daily Bugle brass desk nameplate -->
+    <rect x="206" y="622" width="188" height="42" rx="4" fill="#d9b24c" stroke="#14101f" stroke-width="4"/>
+    <text x="300" y="650" text-anchor="middle" font-family="Anton, Impact, sans-serif" font-size="22" letter-spacing="1.5" fill="#14101f" stroke="none">DAILY BUGLE · J.J.J.</text>
     <rect x="474" y="546" width="58" height="56" rx="6" fill="#c9a23f"/><path d="M532 560 Q556 572 532 590" fill="none"/>
   </g>
   <g class="bod" stroke="#14101f" stroke-width="6">
@@ -253,8 +263,8 @@ function intro(reveal: () => void): { done: Promise<void>; skip: () => void } {
   const days = club.nights.map((n) => `${n.day}s`).join(' and ');
   const time = club.nights[0]?.time;
   root.querySelectorAll('.club').forEach((n) => (n.textContent = club.name));
-  root.querySelector('.spm-say.a')!.textContent = `Where are my photos of ${club.name}?!`;
-  root.querySelector('.spm-say.b')!.textContent = 'On my desk by deadline!';
+  root.querySelector('.spm-say.a')!.textContent = `PARKER!! Get me pictures of Spider-Man — and ${club.name}!!`;
+  root.querySelector('.spm-say.b')!.textContent = `On my desk by ${days || 'Friday'} at ${time || '6 PM'}!!`;
   root.querySelector('.caption')!.textContent = [`${club.format} nights`, days, time].filter(Boolean).join(' · ');
   document.body.append(root);
   introActive = true;

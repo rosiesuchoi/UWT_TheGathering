@@ -76,37 +76,45 @@ const BODY = `
   <path d="M52 52 C52 26 82 16 100 26 C110 32 116 42 116 50 L124 56 C126 68 116 78 102 78 C92 88 70 88 60 78 C54 72 52 62 52 52Z"/>
   <path d="M86 32 L118 42 L116 50 L86 44Z"/>`;
 
-/** Four poses with thick limbs, each with its own prop: a skateboard overhead, a pipe wrench, a plunger held high, a pizza box on one hand. */
+/** Four TMNT hero poses with signature weapons: Leonardo (twin katana), Raphael (twin sai), Donatello (bo staff), Michelangelo (nunchaku). */
 const POSES = [
-  // Board overhead with both hands, wide stance.
-  `<path d="M82 100 C102 88 114 66 116 40 L106 32 L134 28 L140 40 L130 46 C130 80 112 116 90 130Z"/>
-   <path d="M52 102 C38 82 30 60 30 36 L20 30 L48 26 L52 38 L46 42 C48 64 58 84 70 100Z"/>
-   <path d="M0 12 L160 12 Q170 12 170 24 L-8 24 Q-8 12 0 12Z"/>
-   <circle cx="20" cy="31" r="8"/><circle cx="144" cy="31" r="8"/>
+  // Leonardo: twin crossed katana blades held high in warrior stance
+  `<path d="M84 100 C104 84 118 62 122 36 L112 28 L138 24 L144 38 L134 44 C132 78 114 114 90 128Z"/>
+   <path d="M52 102 C36 82 26 58 24 34 L14 28 L42 22 L48 36 L40 40 C44 64 56 84 70 100Z"/>
+   <path d="M126 26 L186 -76 L194 -72 L134 32Z M116 20 L144 34 L140 40 L112 26Z"/>
+   <path d="M26 26 L-36 -74 L-28 -78 L34 20Z M12 30 L40 16 L44 22 L16 36Z"/>
    <path d="M74 196 C98 220 112 252 120 280 L144 288 L146 304 L98 304 L94 292 C86 264 72 240 54 214Z"/>
    <path d="M66 202 C54 232 40 260 26 284 L12 304 L60 304 L58 292 C68 270 82 244 90 212Z"/>`,
-  // Pipe wrench over the shoulder, knees bent.
-  `<path d="M86 104 C106 102 120 90 122 70 L136 64 L140 78 L130 84 C130 110 114 126 90 132Z"/>
-   <path d="M126 74 L56 0 L68 -10 L136 64Z"/>
-   <path d="M40 -16 L64 -36 L82 -20 L70 -8 L62 -14 L54 0Z"/>
-   <path d="M52 106 C36 126 32 150 36 172 L24 178 L30 194 L52 188 C48 162 56 138 70 118Z"/>
+  // Raphael: twin three-pronged sai thrust forward
+  `<path d="M88 104 C112 96 130 82 142 64 L156 64 L156 82 L144 86 C132 108 112 122 88 130Z"/>
+   <path d="M150 70 L206 54 L208 62 L152 78Z M162 60 C172 48 184 52 182 62 M166 78 C176 86 188 80 184 70" stroke-width="5" stroke-linecap="round"/>
+   <path d="M52 104 C30 110 14 124 4 140 L-10 140 L-10 156 L8 156 C24 140 44 128 66 120Z"/>
+   <path d="M-4 148 L-58 164 L-60 156 L-6 140Z M-16 140 C-28 134 -36 144 -30 152 M-18 158 C-28 168 -38 160 -34 150" stroke-width="5" stroke-linecap="round"/>
    <path d="M76 200 C104 210 124 236 128 266 L146 286 L144 304 L102 304 L104 290 C100 264 86 242 60 222Z"/>
    <path d="M62 206 C48 236 34 262 20 284 L8 304 L54 304 L52 292 C62 270 76 246 86 214Z"/>`,
-  // Plunger raised like a torch, fist on the hip, front leg forward.
-  `<path d="M84 100 C98 80 106 48 104 8 L94 0 L114 -4 L120 8 L114 12 C118 58 108 96 94 120Z"/>
-   <path d="M102 4 L104 -112 L114 -112 L112 4Z"/>
-   <path d="M84 -108 C84 -136 134 -136 134 -108Z"/>
+  // Donatello: long bo staff angled dynamically across shoulders
+  `<path d="M84 100 C102 82 114 54 114 26 L132 22 L136 38 L124 44 C122 76 110 106 92 124Z"/>
    <path d="M52 104 C32 114 20 132 22 152 L44 160 L50 146 C48 132 56 124 70 118Z"/>
+   <path d="M-38 176 L192 -52 L202 -42 L-28 186Z"/>
    <path d="M76 202 C108 216 134 238 148 260 L166 280 L162 296 L124 296 L130 282 C114 262 92 246 62 224Z"/>
    <path d="M62 206 C54 238 42 266 30 288 L22 304 L66 304 L64 292 C72 270 82 244 86 214Z"/>`,
-  // A pizza box balanced high on one hand, the other arm pointing.
-  `<path d="M86 102 C108 96 126 78 134 54 L128 44 L150 40 L156 54 L146 60 C138 92 118 118 92 130Z"/>
-   <path d="M118 26 L200 26 L200 44 L118 44Z"/>
-   <path d="M118 26 L126 17 L192 17 L200 26Z"/>
+  // Michelangelo: spinning nunchaku raised in action pose
+  `<path d="M86 102 C108 94 126 76 134 50 L128 40 L150 36 L156 50 L146 58 C138 90 118 116 92 128Z"/>
+   <path d="M144 36 L176 -6 L186 2 L154 44Z M180 -10 Q206 -22 224 -2 M224 -2 L252 38 L242 46 L214 6Z" stroke-width="5" stroke-linecap="round"/>
    <path d="M52 104 C34 104 16 96 0 82 L-12 86 L-16 72 L4 66 C20 78 40 86 64 92Z"/>
    <path d="M74 198 C92 226 102 256 106 286 L128 294 L128 304 L86 304 L84 292 C82 262 74 238 56 214Z"/>
    <path d="M64 204 C56 236 44 262 32 286 L24 304 L66 304 L64 292 C70 268 80 242 86 214Z"/>`,
 ];
+
+/** Iconic colored TMNT hero headbands (Leo blue, Raph red, Donnie purple, Mikey orange) + glowing white ninja eyes. */
+const TMNT_MASKS = ['#1e90ff', '#ff2e2e', '#9c4dff', '#ff8a1f'] as const;
+const heroMask = (color: string): string => `<g class="tmt-mask">
+  <path d="M50 38 C76 34 102 36 122 46 L120 58 C98 50 74 49 48 52Z" fill="${color}" style="filter:drop-shadow(0 0 8px ${color})"/>
+  <path d="M50 42 C32 36 16 24 2 14 L8 30 C22 38 36 45 48 48Z" fill="${color}"/>
+  <path d="M48 48 C30 50 14 58 -2 68 L8 76 C24 64 38 58 50 54Z" fill="${color}"/>
+  <polygon points="84,42 100,45 96,51 82,48" fill="#ffffff" style="filter:drop-shadow(0 0 6px #ffffff)"/>
+  <polygon points="106,46 118,50 114,55 104,51" fill="#ffffff" style="filter:drop-shadow(0 0 6px #ffffff)"/>
+</g>`;
 
 /** A shape kept once in <defs> and drawn as a shadow on the wall wherever it is used. */
 const sil = (id: string, markup: string): string => `<g id="${id}">${markup}</g>`;
@@ -192,7 +200,7 @@ function scene(portrait: boolean): string {
       const flip = i % 2 === 1 ? ' scale(-1 1)' : '';
       return `<g transform="translate(${x} ${y.toFixed(1)})" class="tmt-slot" style="--i:${i}">
         <g class="tmt-baby"><g transform="scale(${(s * 1.7).toFixed(2)})${flip} translate(-32 -36)">${shade('tmtB')}</g></g>
-        <g class="tmt-teen"><g transform="skewX(-6) scale(${s} ${(s * 1.22).toFixed(3)}) translate(-60 -300)">${shade(`tmtT${i}`)}</g></g>
+        <g class="tmt-teen"><g transform="skewX(-6) scale(${s} ${(s * 1.22).toFixed(3)}) translate(-60 -300)">${shade(`tmtT${i}`)}${heroMask(TMNT_MASKS[i]!)}</g></g>
       </g>`;
     })
     .join('');
@@ -250,7 +258,8 @@ const SAFETY_MS = 8000;
 let introActive = false;
 
 function intro(reveal: () => void): { done: Promise<void>; skip: () => void } {
-  const portrait = window.innerWidth / window.innerHeight < 0.9;
+  // Use the tighter row framing on portrait and square/mid-width viewports so all 4 turtles stay in frame.
+  const portrait = window.innerWidth / window.innerHeight < 1.15;
   const root = div('tmt-intro', `<div class="tmt-dolly">${scene(portrait)}</div><div class="tmt-flash"></div><div class="tmt-flood"></div>`);
   document.body.append(root);
   introActive = true;

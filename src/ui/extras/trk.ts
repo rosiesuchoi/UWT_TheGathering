@@ -15,31 +15,46 @@ import '../../styles/trek.css';
 import type { Extras } from '../themes';
 import { EGG_EVERY_MS, EGG_RETRY_MS } from './timing';
 
-const SHIP = `<svg class="trek-ship" viewBox="0 0 560 190" aria-hidden="true">
+/** USS Enterprise (NCC-1701) starship gliding into warp (580 x 210). */
+const SHIP = `<svg class="trek-ship" viewBox="0 0 580 210" aria-hidden="true">
   <defs>
-    <linearGradient id="trkHull" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#eef4fc"/><stop offset=".5" stop-color="#aebfd6"/><stop offset="1" stop-color="#66789a"/></linearGradient>
-    <linearGradient id="trkDark" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#8fa3be"/><stop offset="1" stop-color="#46577a"/></linearGradient>
-    <radialGradient id="trkGlow"><stop offset="0" stop-color="#fff"/><stop offset=".35" stop-color="#7fe0e6"/><stop offset="1" stop-color="#7fe0e6" stop-opacity="0"/></radialGradient>
-    <linearGradient id="trkAmber" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#f2b84b" stop-opacity="0"/><stop offset="1" stop-color="#ffd98a"/></linearGradient>
-    <linearGradient id="trkTrail" x1="1" y1="0" x2="0" y2="0"><stop offset="0" stop-color="#7fe0e6" stop-opacity=".9"/><stop offset="1" stop-color="#7fe0e6" stop-opacity="0"/></linearGradient>
+    <linearGradient id="trkHull" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f4f8ff"/><stop offset=".48" stop-color="#bccbe0"/><stop offset="1" stop-color="#697c9e"/></linearGradient>
+    <linearGradient id="trkDark" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#8fa3be"/><stop offset="1" stop-color="#435475"/></linearGradient>
+    <radialGradient id="trkBussard"><stop offset="0" stop-color="#fff0c2"/><stop offset=".45" stop-color="#ff5a2f"/><stop offset="1" stop-color="#a81d14" stop-opacity=".2"/></radialGradient>
+    <radialGradient id="trkGlow"><stop offset="0" stop-color="#fff"/><stop offset=".38" stop-color="#6ce8ff"/><stop offset="1" stop-color="#6ce8ff" stop-opacity="0"/></radialGradient>
+    <linearGradient id="trkPlasma" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#3bc9ff" stop-opacity=".2"/><stop offset=".6" stop-color="#8bf2ff"/><stop offset="1" stop-color="#ffffff"/></linearGradient>
+    <linearGradient id="trkTrail" x1="1" y1="0" x2="0" y2="0"><stop offset="0" stop-color="#7fe8ff" stop-opacity=".95"/><stop offset="1" stop-color="#7fe8ff" stop-opacity="0"/></linearGradient>
   </defs>
-  <rect x="8" y="46" width="90" height="6" rx="3" fill="url(#trkTrail)" opacity=".8"/>
-  <rect x="8" y="136" width="90" height="6" rx="3" fill="url(#trkTrail)" opacity=".8"/>
-  <path d="M268 78 L236 60 L252 54 L296 72Z" fill="url(#trkDark)"/>
-  <path d="M268 112 L236 130 L252 136 L296 118Z" fill="url(#trkDark)"/>
-  <path d="M96 44 L236 40 C252 40 262 50 262 58 C262 66 252 72 236 72 L96 66 C86 62 86 48 96 44Z" fill="url(#trkHull)"/>
-  <path d="M96 124 L236 118 C252 118 262 124 262 132 C262 140 252 148 236 148 L96 144 C86 140 86 128 96 124Z" fill="url(#trkHull)"/>
-  <rect x="110" y="52" width="104" height="8" rx="4" fill="url(#trkAmber)" opacity=".9"/>
-  <rect x="110" y="130" width="104" height="8" rx="4" fill="url(#trkAmber)" opacity=".9"/>
-  <ellipse cx="256" cy="56" rx="13" ry="12" fill="url(#trkGlow)"/>
-  <ellipse cx="256" cy="134" rx="13" ry="12" fill="url(#trkGlow)"/>
-  <path d="M536 95 C486 50 396 34 292 64 C300 78 312 88 322 95 C312 102 300 112 292 126 C396 156 486 140 536 95Z" fill="url(#trkHull)"/>
-  <path d="M520 95 C478 62 400 52 318 74 C380 62 458 66 520 95Z" fill="#fff" opacity=".5"/>
-  <path d="M322 95 L520 95" stroke="#46577a" stroke-width="1.6" opacity=".55"/>
-  <path d="M380 80 C420 74 462 80 492 94 C456 88 416 86 380 92Z" fill="url(#trkDark)" opacity=".5"/>
-  <ellipse cx="452" cy="88" rx="20" ry="6" fill="#46577a" opacity=".55"/>
-  <g fill="#bfe9ff"><circle cx="350" cy="84" r="1.7"/><circle cx="374" cy="88" r="1.7"/><circle cx="398" cy="90" r="1.7"/><circle cx="350" cy="106" r="1.7"/><circle cx="374" cy="102" r="1.7"/><circle cx="398" cy="100" r="1.7"/></g>
-  <ellipse cx="528" cy="95" rx="10" ry="6" fill="url(#trkGlow)"/>
+  <!-- Warp trails -->
+  <rect x="0" y="34" width="112" height="7" rx="3.5" fill="url(#trkTrail)" opacity=".88"/>
+  <rect x="0" y="169" width="112" height="7" rx="3.5" fill="url(#trkTrail)" opacity=".88"/>
+  <!-- Swept nacelle pylons -->
+  <path d="M238 92 L198 46 L222 44 L272 86Z" fill="url(#trkDark)"/>
+  <path d="M238 118 L198 164 L222 166 L272 124Z" fill="url(#trkDark)"/>
+  <!-- Twin warp nacelles with glowing blue warp grilles & red Bussard collectors -->
+  <rect x="86" y="24" width="194" height="26" rx="13" fill="url(#trkHull)" stroke="#4c5f82" stroke-width="1.5"/>
+  <rect x="86" y="160" width="194" height="26" rx="13" fill="url(#trkHull)" stroke="#4c5f82" stroke-width="1.5"/>
+  <rect x="104" y="33" width="136" height="8" rx="4" fill="url(#trkPlasma)"/>
+  <rect x="104" y="169" width="136" height="8" rx="4" fill="url(#trkPlasma)"/>
+  <ellipse cx="276" cy="37" rx="13" ry="11" fill="url(#trkBussard)"/>
+  <ellipse cx="276" cy="173" rx="13" ry="11" fill="url(#trkBussard)"/>
+  <!-- Secondary engineering hull & glowing navigational deflector dish -->
+  <path d="M196 90 L338 82 C354 84 364 94 364 105 C364 116 354 126 338 128 L196 120 C184 114 184 96 196 90Z" fill="url(#trkHull)" stroke="#4c5f82" stroke-width="1.4"/>
+  <ellipse cx="358" cy="105" rx="12" ry="15" fill="url(#trkGlow)"/>
+  <!-- Dorsal neck -->
+  <rect x="308" y="96" width="54" height="18" rx="5" fill="url(#trkDark)"/>
+  <!-- Primary saucer section (USS Enterprise) -->
+  <ellipse cx="446" cy="105" rx="116" ry="66" fill="url(#trkHull)" stroke="#53678b" stroke-width="2"/>
+  <ellipse cx="446" cy="105" rx="92" ry="50" fill="none" stroke="#64789c" stroke-width="1.4" opacity=".6"/>
+  <ellipse cx="446" cy="105" rx="56" ry="30" fill="none" stroke="#64789c" stroke-width="1.2" opacity=".5"/>
+  <!-- Bridge dome & impulse deck -->
+  <ellipse cx="446" cy="105" rx="22" ry="14" fill="#eef5ff" stroke="#53678b" stroke-width="1.5"/>
+  <ellipse cx="446" cy="105" rx="9" ry="6" fill="#7fe8ff" opacity=".85"/>
+  <rect x="334" y="98" width="14" height="14" rx="3" fill="#ff7043" opacity=".85"/>
+  <!-- Registry marking NCC-1701 -->
+  <text x="488" y="84" font-family="JetBrains Mono, monospace" font-size="11" font-weight="700" letter-spacing="1.2" fill="#2d3b59" transform="rotate(14 488 84)">NCC-1701</text>
+  <!-- Rim running lights -->
+  <g fill="#bfefff"><circle cx="386" cy="70" r="2"/><circle cx="424" cy="56" r="2"/><circle cx="472" cy="56" r="2"/><circle cx="520" cy="74" r="2"/><circle cx="386" cy="140" r="2"/><circle cx="424" cy="154" r="2"/><circle cx="472" cy="154" r="2"/><circle cx="520" cy="136" r="2"/></g>
 </svg>`;
 
 /**
