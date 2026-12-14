@@ -34,7 +34,7 @@ design/msh-opening-shot-list.md):
   opening and no eggs, the streak egg flies the new pose and cleans up, no console
   errors, clean build. Not checked: smoothness on a slow phone.
 
-Built and checked; waiting for approval to push.
+Built, checked, approved and pushed.
 
 ## Marvel Super Heroes opening, take 1 (not pushed)
 
