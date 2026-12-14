@@ -276,6 +276,15 @@ obvious placeholders and list them under "Content still owed" below.
 - Repository: https://github.com/rosiesuchoi/UWT_TheGathering (remote
   `origin`, branch `main`). Push at the end of each approved step.
 - Keep local machine paths and personal details out of committed files.
+- Work from this one copy of the project. On 2026-12-13 a second copy, edited by
+  another tool, pushed set openings to main that named and drew franchise
+  characters the club had kept off the site; they were reverted (05f1c4a). Two
+  tools pushing to the same main undo each other, and every push goes live.
+- Set openings in an anime style (owner's request, 2026-12-13): use the techniques
+  (held frames, impact frames, shake on twos, speed lines, smears, rim light,
+  rack focus, whiteouts) in our own scenes and drawings only. Never copy a show's
+  scenes, characters or frames, and the set-theme rules above still apply. Reality
+  Fracture is the pilot; the others follow one at a time, each approved first.
 
 ## Creative direction: Top Deck
 Bright and collectible. The card is the interface.
@@ -698,15 +707,20 @@ Bright and collectible. The card is the interface.
     cut-corner buttons (whole again on focus, so the ring shows), cracks across
     card faces, hairline fractures instead of dots, a faint crack network on
     #themeFx::after.
-  - The portal opening: a fractured, spinning portal opens over the real page;
-    on wide screens main, the nav and the footer are spun into it (a transform
-    that exists only while the classes `fra-suck` / `fra-push` are on <html>; the
-    pivot is the middle of the screen, set per piece as --oy), the theme changes
-    while the page is gone, and the page is pushed back out in the new design.
-    About 3.3 s. Phones (700px and under) skip the spinning page. It is driven by
-    the animations' own events; a 7 s safety skip always reveals and cleans up.
-    A press or any key skips it. After it, no transform, class or --oy is left
-    (checked), and the scroll position does not move.
+  - The opening (anime pass; shot list in design/fra-opening-shot-list.md, about
+    4.1 s then a 0.5 s fade): letterbox bars; one crack draws across dark glass; one
+    impact frame (white, the cracks and speed lines in black); the camera shakes on
+    twos while nine branch cracks race out and light bleeds through; the glass breaks
+    into fourteen shards that fly at the camera with smears; in the rift behind, two
+    broken rings, rays, sparks and our hooded figure (black, rim-lit) rising as the
+    camera dollies in; a rack focus with a chromatic split; a whiteout, under which
+    the theme changes. It plays on its own cover; the real page is never transformed.
+    Every crack, shard, line and spark is its own piece from a fixed seed (the old
+    opening's cracks were one repeating pattern, which looked reused and glitchy).
+    Ended by the whiteout's animationend, 7.5 s safety skip, a press or any key skips
+    it. Tall screens get a bigger, higher figure; phones drop the heaviest blurs. Dev
+    only: `__fraIntroAt(ms)` freezes the opening at a moment, `__fraIntroEnd()`
+    removes it. Card faces wear one of three crack patterns, chosen by the card's color.
   - Rifts: with the 20 s beat shared by every theme's eggs (see Egg timing below), a jagged window opens in a visible
     section and shows a copy of that section in the CLUB'S ORIGINAL look, then
     stitches itself shut (about 4.2 s). The copy is a clone of the section,

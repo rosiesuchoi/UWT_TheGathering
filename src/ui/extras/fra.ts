@@ -3,9 +3,9 @@
 // hidden alternate-reality eggs. Loaded only with the theme (src/ui/themes.ts).
 // Styles, including the new Fractured look, are in src/styles/fra.css.
 //
-// The opening: a fractured portal opens in the middle of the screen, the real
-// page is spun into it (wide screens), the theme changes while the page is gone,
-// and the page is pushed back out in its new design. Any click or key skips it.
+// The opening (design/fra-opening-shot-list.md): a crack, an impact frame, glass
+// shattering at the camera, a backlit figure in the rift and a whiteout, under
+// which the theme changes. Any click or key skips it.
 //
 // The eggs, one at a time, every 35 to 80 seconds while the tab is visible and
 // nobody is editing:
@@ -33,28 +33,153 @@ const div = (className: string, html = ''): HTMLDivElement => {
 const html = document.documentElement;
 
 // ---- The opening ------------------------------------------------------------
+// Cut like a TV anime opening: a held crack, one impact frame, the camera shaking
+// on twos, the glass shattering at the camera, a backlit figure in the rift, a rack
+// focus and a whiteout. Shot list: design/fra-opening-shot-list.md. Everything
+// plays on its own cover; the real page is never transformed.
 
-const SAFETY_MS = 7000;
+const SAFETY_MS = 7500;
 let introActive = false;
 
-function intro(reveal: () => void): { done: Promise<void>; skip: () => void } {
-  const wide = window.matchMedia('(min-width: 701px)').matches;
-  const root = div('fra-intro', '<div class="fra-portal"><div class="fra-ring"></div><div class="fra-ring r2"></div><div class="fra-core"></div><div class="fra-cracks"></div></div><div class="fra-flash"></div>');
-  const parts = Array.from(document.querySelectorAll<HTMLElement>('main, .nav, .foot'));
-  const main = document.querySelector<HTMLElement>('main');
-  const portal = root.querySelector<HTMLElement>('.fra-portal')!;
-  // The page must not scroll while it is being pulled in: the pivot is the middle of the screen as it is now.
-  const hold = (e: Event): void => {
-    e.preventDefault();
-    e.stopPropagation();
+/** A small seeded random, so the layout is the same every run and no two pieces match. */
+function seeded(seed: number): () => number {
+  let s = seed >>> 0;
+  return () => {
+    s = (s + 0x6d2b79f5) >>> 0;
+    let t = s;
+    t = Math.imul(t ^ (t >>> 15), t | 1);
+    t ^= t + Math.imul(t ^ (t >>> 7), t | 61);
+    return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
   };
-  root.addEventListener('wheel', hold, { passive: false });
-  root.addEventListener('touchmove', hold, { passive: false });
+}
+
+const W = 1600;
+const H = 900;
+const pt = (x: number, y: number): string => `${Math.round(x)} ${Math.round(y)}`;
+
+/** The main crack, left to right through the middle, and nine branches off it, each its own path. */
+function crackPaths(): { main: string; branches: string[] } {
+  const r = seeded(7);
+  const main: [number, number][] = [];
+  for (let x = -40, y = 470; x <= W + 40; x += 60 + r() * 70) {
+    main.push([x, y]);
+    y = H / 2 + (r() - 0.5) * 90 + (y - H / 2) * 0.35;
+  }
+  const branches: string[] = [];
+  for (let i = 0; i < 9; i++) {
+    const from = main[2 + Math.floor((i / 9) * (main.length - 4)) + (i % 2)]!;
+    const up = i % 2 === 0 ? -1 : 1;
+    let [x, y] = from;
+    let angle = up * (0.55 + r() * 0.9) + (r() - 0.5) * 0.6;
+    const steps: [number, number][] = [[x, y]];
+    const length = 260 + r() * 300;
+    for (let gone = 0; gone < length; ) {
+      const step = 28 + r() * 46;
+      angle += (r() - 0.5) * 0.9;
+      x += Math.cos(angle) * step * (i < 4 ? -1 : 1) * 0.6;
+      y += Math.sin(angle) * step;
+      steps.push([x, y]);
+      gone += step;
+    }
+    branches.push('M' + steps.map(([a, b]) => pt(a, b)).join(' L'));
+  }
+  return { main: 'M' + main.map(([a, b]) => pt(a, b)).join(' L'), branches };
+}
+
+/** Fourteen glass shards around the point where the crack meets the middle. */
+function shards(): string {
+  const r = seeded(31);
+  const n = 14;
+  const cx = 50 + (r() - 0.5) * 6;
+  const cy = 50 + (r() - 0.5) * 6;
+  const cuts = Array.from({ length: n }, (_, i) => ((i + 0.2 + r() * 0.6) / n) * Math.PI * 2);
+  const far = (a: number): string => `${(cx + Math.cos(a) * 150).toFixed(1)}% ${(cy + Math.sin(a) * 150).toFixed(1)}%`;
+  return cuts
+    .map((a, i) => {
+      const b = cuts[(i + 1) % n]! + (i === n - 1 ? Math.PI * 2 : 0);
+      const mid = (a + b) / 2;
+      const inner = 2 + r() * 7;
+      const poly = `polygon(${(cx + Math.cos(mid) * inner).toFixed(1)}% ${(cy + Math.sin(mid) * inner).toFixed(1)}%, ${far(a)}, ${far(b)})`;
+      const fly = 70 + r() * 60;
+      const style = [
+        `clip-path:${poly}`,
+        `--dx:${(Math.cos(mid) * fly).toFixed(1)}vmax`,
+        `--dy:${(Math.sin(mid) * fly).toFixed(1)}vmax`,
+        `--r:${Math.round((r() - 0.5) * 120)}deg`,
+        `--t:${Math.round(r() * 160)}ms`,
+        `--sh:${(0.015 + r() * 0.03).toFixed(3)}`,
+        `--ox:${(cx + Math.cos(mid) * 32).toFixed(1)}%`,
+        `--oy:${(cy + Math.sin(mid) * 32).toFixed(1)}%`,
+      ].join(';');
+      return `<i style="${style}"></i>`;
+    })
+    .join('');
+}
+
+/** Concentration lines closing in on the middle: forty spokes of different angles, lengths and weights. */
+function speedLines(): string {
+  const r = seeded(53);
+  let lines = '';
+  for (let i = 0; i < 40; i++) {
+    const a = ((i + r() * 0.8) / 40) * Math.PI * 2;
+    const inner = 230 + r() * 220;
+    const x1 = W / 2 + Math.cos(a) * inner;
+    const y1 = H / 2 + Math.sin(a) * inner;
+    const x2 = W / 2 + Math.cos(a) * 1300;
+    const y2 = H / 2 + Math.sin(a) * 1300;
+    const w = (1 + r() * 7).toFixed(1);
+    lines += `<line x1="${Math.round(x1)}" y1="${Math.round(y1)}" x2="${Math.round(x2)}" y2="${Math.round(y2)}" stroke-width="${w}"/>`;
+  }
+  return lines;
+}
+
+/** Sparks rising in the rift, seeded. */
+function sparks(): string {
+  const r = seeded(77);
+  return Array.from({ length: 24 }, (_, i) => {
+    const style = `left:${(18 + r() * 64).toFixed(1)}%;--d:${(1.4 + r() * 1.4).toFixed(2)}s;--t:${(1.5 + r() * 1.2).toFixed(2)}s;--x:${Math.round((r() - 0.5) * 120)}px;--s:${(0.5 + r()).toFixed(2)};--c:var(--fra-c${i % 3})`;
+    return `<i style="${style}"></i>`;
+  }).join('');
+}
+
+/** Six rays of light, each its own width, angle and speed (not a repeating pattern). */
+function rays(): string {
+  const r = seeded(91);
+  return Array.from({ length: 6 }, (_, i) => {
+    const style = `--a:${Math.round(i * 60 + r() * 40)}deg;--w:${(4 + r() * 12).toFixed(1)}vmin;--sp:${(9 + r() * 8).toFixed(1)}s;--o:${(0.25 + r() * 0.35).toFixed(2)}`;
+    return `<i style="${style}"></i>`;
+  }).join('');
+}
+
+function introMarkup(): string {
+  const { main, branches } = crackPaths();
+  const branchPaths = branches.map((d, i) => `<path class="b" d="${d}" pathLength="1" style="--t:${700 + i * 55}ms"/>`).join('');
+  const crackSvg = (cls: string): string =>
+    `<svg class="${cls}" viewBox="0 0 ${W} ${H}" preserveAspectRatio="xMidYMid slice"><path class="m" d="${main}" pathLength="1"/>${branchPaths}</svg>`;
+  return (
+    `<div class="fra-i-stage">` +
+    `<div class="fra-i-void"><div class="fra-i-rays">${rays()}</div>` +
+    `<div class="fra-i-ring"></div><div class="fra-i-ring r2"></div>` +
+    `<div class="fra-i-ring ghost p"></div><div class="fra-i-ring ghost c"></div>` +
+    `<div class="fra-i-core"></div><div class="fra-i-sparks">${sparks()}</div>` +
+    `<div class="fra-i-figure">${JACE}</div></div>` +
+    `<div class="fra-i-glass">${shards()}</div>` +
+    `<svg class="fra-i-lines" viewBox="0 0 ${W} ${H}" preserveAspectRatio="xMidYMid slice">${speedLines()}</svg>` +
+    crackSvg('fra-i-crack glow') +
+    crackSvg('fra-i-crack') +
+    `</div>` +
+    `<div class="fra-i-impact">${crackSvg('fra-i-crack ink')}<svg class="fra-i-lines ink" viewBox="0 0 ${W} ${H}" preserveAspectRatio="xMidYMid slice">${speedLines()}</svg></div>` +
+    `<div class="fra-i-bars"></div><div class="fra-i-flash"></div>`
+  );
+}
+
+function intro(reveal: () => void): { done: Promise<void>; skip: () => void } {
+  const root = div('fra-intro', introMarkup());
   document.body.append(root);
   introActive = true;
+  const flash = root.querySelector<HTMLElement>('.fra-i-flash')!;
 
   const timers: number[] = [];
-  let phase: 'open' | 'pull' | 'push' = 'open';
   let revealed = false;
   let ended = false;
   let finish!: () => void;
@@ -65,82 +190,41 @@ function intro(reveal: () => void): { done: Promise<void>; skip: () => void } {
     revealed = true;
     reveal();
   };
-  const setOrigins = (): void =>
-    parts.forEach((el) => el.style.setProperty('--oy', `${window.innerHeight / 2 - el.getBoundingClientRect().top}px`));
-  const clearPage = (): void => {
-    html.classList.remove('fra-suck', 'fra-push');
-    parts.forEach((el) => el.style.removeProperty('--oy'));
-  };
   const end = (): void => {
     if (ended) return;
     ended = true;
     timers.forEach((t) => window.clearTimeout(t));
     document.removeEventListener('keydown', skip);
-    main?.removeEventListener('animationend', onPage);
-    clearPage();
     doReveal();
     root.remove();
     introActive = false;
     finish();
   };
-  const closeOut = (): void => {
-    root.classList.add('is-out');
-    timers.push(window.setTimeout(end, 320));
-  };
-
-  /** The portal is open: pull the page in. */
-  const startPull = (): void => {
-    if (phase !== 'open') return;
-    phase = 'pull';
-    root.classList.add('is-pulling');
-    if (wide) {
-      setOrigins();
-      html.classList.add('fra-suck');
-    } else {
-      timers.push(window.setTimeout(afterPull, 550)); // phones: no spinning page, just the portal
-    }
-  };
-  /** The page is gone: change the theme, then push the new page out. */
-  const afterPull = (): void => {
-    if (phase !== 'pull') return;
-    phase = 'push';
-    html.classList.remove('fra-suck');
-    doReveal();
-    root.classList.remove('is-pulling');
-    root.classList.add('is-closing');
-    if (wide) {
-      setOrigins();
-      html.classList.add('fra-push');
-    }
-  };
-  function onPage(e: AnimationEvent): void {
-    if (e.target !== main) return;
-    if (e.animationName === 'fra-suck') afterPull();
-    else if (e.animationName === 'fra-push') {
-      clearPage();
-      closeOut();
-    }
-  }
   function skip(): void {
     if (ended) return;
     timers.forEach((t) => window.clearTimeout(t));
     timers.length = 0;
-    phase = 'push';
-    clearPage();
     doReveal();
     root.classList.add('is-out');
-    timers.push(window.setTimeout(end, 320));
+    timers.push(window.setTimeout(end, 650));
   }
 
-  portal.addEventListener('animationend', (e) => {
-    if (e.target !== portal) return;
-    if (e.animationName === 'fra-open') startPull();
-    else if (e.animationName === 'fra-close' && !wide) closeOut();
+  // The whiteout fills the screen: change the page under it, then fade the cover.
+  flash.addEventListener('animationend', (e) => {
+    if (e.animationName !== 'fra-i-flash') return;
+    doReveal();
+    root.classList.add('is-out');
   });
-  main?.addEventListener('animationend', onPage);
+  root.addEventListener('animationend', (e) => {
+    if (e.target === root && e.animationName === 'fra-out') end();
+  });
+  // Keep the page from scrolling under the cover.
+  const hold = (e: Event): void => e.preventDefault();
+  root.addEventListener('wheel', hold, { passive: false });
+  root.addEventListener('touchmove', hold, { passive: false });
   root.addEventListener('pointerdown', skip);
   document.addEventListener('keydown', skip);
-  // If the animations never run (a hidden tab), the page still ends up revealed and clean.
+  // If the animations never run (a hidden tab), the page still ends up revealed and the cover gone.
   timers.push(window.setTimeout(skip, SAFETY_MS));
   return { done, skip };
 }
@@ -399,7 +483,25 @@ function startEggs(): () => void {
 }
 
 // Development only: lets a test play an egg at a chosen moment (window.__fraEgg('rift')).
-if (import.meta.env.DEV) Object.assign(window, { __fraEgg: play });
+if (import.meta.env.DEV) {
+  // ...and freeze the opening at a moment, to look at one frame: __fraIntroAt(1500), then __fraIntroEnd().
+  let frozen: { skip: () => void } | null = null;
+  const at = (ms: number): number => {
+    // The opening's own safety timer removes the cover after a few seconds, so start a fresh one when it is gone.
+    if (!document.querySelector('.fra-intro')) frozen = intro(() => {});
+    const anims = document.querySelector('.fra-intro')?.getAnimations({ subtree: true }) ?? [];
+    anims.forEach((anim) => {
+      anim.pause();
+      anim.currentTime = ms;
+    });
+    return anims.length;
+  };
+  const stop = (): void => {
+    frozen?.skip();
+    frozen = null;
+  };
+  Object.assign(window, { __fraEgg: play, __fraIntroAt: at, __fraIntroEnd: stop });
+}
 
 const extras: Extras = { intro, startEggs };
 export default extras;

@@ -3,6 +3,31 @@
 Newest entry first. One entry per working session: what was done, what was
 decided, what is next.
 
+## Reality Fracture opening, re-cut in an anime style (pilot)
+
+The owner asked for openings cut like high-end TV anime, and reported that some
+openings looked like they reused cracks and glitched. In Reality Fracture they did:
+its "cracks" were one repeating pattern of evenly spaced lines, and every card wore
+the same three crack lines. Built and checked; waiting for approval to push.
+
+**What changed**
+- A new opening from a shot list (design/fra-opening-shot-list.md): a held crack, one
+  impact frame, shake on twos, nine branch cracks, glass shattering at the camera with
+  smears, a backlit hooded figure (our own drawing) in the rift, a dolly, a rack
+  focus with a chromatic split, and a whiteout. About 4.1 s plus the fade.
+- Every crack, shard, speed line and spark is its own piece, from a fixed seed.
+- It plays on its own cover: the real page is no longer spun or transformed.
+- Cards get one of three crack patterns, chosen by their color.
+
+**Checked**
+- Frames of every shot on desktop and phone; fixed the glass showing a starburst
+  before it broke (seams between shards) and the figure being cut off on phones.
+- A real-time run: the cover left at 4.64 s, ended by the whiteout (not the safety
+  timer), with the theme on and nothing left on the page. A press skips in about
+  0.5 s and the theme still changes. Reduced motion: no opening. No console errors;
+  build clean.
+- Not checked: a slow phone's frame rate.
+
 ## Reverted: set openings pushed from another copy of the site
 
 Two commits (00dd390 and 1f97438) were pushed to main from a second copy of the

@@ -30,6 +30,9 @@ html[data-set="fra"] main .label::before { content: "// "; opacity: .65; }
 /* Cards crack: thin light lines across the face. */
 html[data-set="fra"] main .face::before { content: ""; position: absolute; inset: 0; z-index: 1; pointer-events: none; mix-blend-mode: soft-light; opacity: .75;
   background: linear-gradient(115deg, transparent 46.8%, rgba(255, 255, 255, .85) 47%, transparent 47.4%), linear-gradient(62deg, transparent 63.6%, rgba(255, 255, 255, .55) 63.8%, transparent 64.1%), linear-gradient(158deg, transparent 22.8%, rgba(255, 255, 255, .5) 23%, transparent 23.3%); }
+html[data-set="fra"] main :is(.tone-tide, .tone-ember, .tone-foil) > .face::before { background: linear-gradient(72deg, transparent 31.8%, rgba(255, 255, 255, .8) 32%, transparent 32.4%), linear-gradient(141deg, transparent 58.6%, rgba(255, 255, 255, .6) 58.8%, transparent 59.1%), linear-gradient(18deg, transparent 80.8%, rgba(255, 255, 255, .45) 81%, transparent 81.3%); }
+html[data-set="fra"] main :is(.tone-dusk, .tone-grove, .tone-chalk) > .face::before { background: linear-gradient(97deg, transparent 69.8%, rgba(255, 255, 255, .8) 70%, transparent 70.4%), linear-gradient(33deg, transparent 18.6%, rgba(255, 255, 255, .55) 18.8%, transparent 19.1%), linear-gradient(126deg, transparent 39.8%, rgba(255, 255, 255, .5) 40%, transparent 40.3%); }
+html[data-set="fra"] main .rare > .face::before { transform: scaleX(-1); }
 html[data-set="fra"] main .face { box-shadow: 0 0 0 1px color-mix(in srgb, var(--gold) 55%, transparent), 0 5cqw 11cqw rgba(15, 6, 36, .38); }
 
 /* Buttons have cut corners. The focus ring would be cut too, so a focused button is whole. */
@@ -42,46 +45,123 @@ html[data-set="fra"] .nav { border-bottom-color: color-mix(in srgb, var(--gold) 
 html[data-set="fra"][data-fx] #themeFx::after { display: block; inset: 0; opacity: .6; animation: none; will-change: auto;
   background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1000 600' preserveAspectRatio='none'%3E%3Cg fill='none' stroke-linecap='round'%3E%3Cpath d='M120 0 L150 90 L110 170 L190 260 L160 340 L240 430 L210 600' stroke='%233be0d0' stroke-opacity='.32' stroke-width='1.5'/%3E%3Cpath d='M860 0 L820 110 L880 200 L800 300 L850 410 L780 500 L820 600' stroke='%23ff86de' stroke-opacity='.3' stroke-width='1.5'/%3E%3Cpath d='M0 380 L110 350 L180 410 L300 380 L380 450 L500 420' stroke='%23ffffff' stroke-opacity='.18'/%3E%3Cpath d='M1000 140 L880 170 L820 120 L700 160' stroke='%233be0d0' stroke-opacity='.25'/%3E%3C/g%3E%3C/svg%3E") center / 100% 100% no-repeat; }
 
-/* ---- The portal ------------------------------------------------------------- */
-/* The cover has no background: the real page stays visible while it is pulled in. */
-.fra-intro { position: fixed; inset: 0; z-index: 120; overflow: hidden; cursor: pointer; }
-.fra-intro.is-out { animation: fra-out .25s ease-in both; pointer-events: none; }
+/* ---- The opening (anime pass; design/fra-opening-shot-list.md) ---------------- */
+/* Plays on its own cover, so the real page is never transformed. Times are absolute
+   delays from the pick. Pieces that change both pose and size use the separate
+   translate / rotate / scale properties, so two animations never fight over one. */
+.fra-intro { position: fixed; inset: 0; z-index: 120; overflow: hidden; cursor: pointer; background: #05020c; --fra-c0: #3be0d0; --fra-c1: #ff86de; --fra-c2: #ffffff; }
+.fra-intro.is-out { animation: fra-out .5s ease-in both; pointer-events: none; }
 @keyframes fra-out { to { opacity: 0; } }
+.fra-intro > .fra-i-stage, .fra-i-void, .fra-i-glass, .fra-i-impact { position: absolute; inset: 0; }
+.fra-intro svg.fra-i-crack, .fra-intro svg.fra-i-lines { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
 
-.fra-portal { position: absolute; left: 50%; top: 50%; width: min(78vmin, 700px); aspect-ratio: 1; translate: -50% -50%; animation: fra-open .75s cubic-bezier(.2, 1.2, .3, 1) both; }
-.fra-intro.is-pulling .fra-portal { animation: fra-pull .45s ease-in-out infinite alternate; }
-.fra-intro.is-closing .fra-portal { animation: fra-close .95s cubic-bezier(.6, 0, .9, .4) both; }
-@keyframes fra-open { from { transform: scale(.04) rotate(-90deg); opacity: 0; } 60% { opacity: 1; } to { transform: scale(1) rotate(0); opacity: 1; } }
-@keyframes fra-pull { from { transform: scale(1); } to { transform: scale(1.08); } }
-@keyframes fra-close { from { transform: scale(1); opacity: 1; } 40% { transform: scale(1.14); opacity: 1; } to { transform: scale(.05) rotate(120deg); opacity: 0; } }
+/* Camera: shake on twos while the glass fractures (each pose held, no easing), then a slow dolly into the rift. */
+.fra-i-stage { animation: fra-i-shake .5s steps(1, end) .7s both, fra-i-dolly 1.8s cubic-bezier(.4, 0, .2, 1) 1.7s both; }
+@keyframes fra-i-shake {
+  0% { translate: 0 0; } 10% { translate: -16px 9px; } 20% { translate: 13px -11px; } 30% { translate: -10px -7px; }
+  40% { translate: 11px 10px; } 50% { translate: -7px 5px; } 60% { translate: 8px -5px; } 70% { translate: -4px 3px; }
+  80% { translate: 3px -2px; } 90% { translate: -1px 1px; } 100% { translate: 0 0; }
+}
+@keyframes fra-i-dolly { from { scale: 1; } to { scale: 1.14; } }
 
-/* The fractured ring: a spinning band of color whose outline is broken. */
-.fra-ring { position: absolute; inset: 0; animation: fra-spin 2.2s linear infinite; filter: drop-shadow(0 0 18px #3be0d0) drop-shadow(0 0 40px #ff86de);
-  background: conic-gradient(from 0deg, #3be0d0, #ff86de, #7b2fd0, #ffffff, #3be0d0);
+/* The rift behind the glass: a void, rays of light, two broken rings, a core, sparks, the figure. */
+.fra-i-void { overflow: hidden; background: radial-gradient(62% 62% at 50% 52%, #3a1170 0%, #14062e 42%, #05020c 76%); }
+.fra-i-rays i { position: absolute; left: 50%; top: 50%; width: var(--w); height: 150vmax; translate: -50% -100%; transform-origin: 50% 100%; rotate: var(--a); opacity: 0; mix-blend-mode: screen; filter: blur(5px);
+  background: linear-gradient(to top, color-mix(in srgb, var(--fra-c1) 75%, transparent), color-mix(in srgb, var(--fra-c0) 30%, transparent) 35%, transparent 70%);
+  animation: fra-i-ray-in .8s ease-out 1.5s forwards, fra-i-ray-turn var(--sp) linear 1.5s infinite; }
+@keyframes fra-i-ray-in { to { opacity: var(--o); } }
+@keyframes fra-i-ray-turn { to { transform: rotate(50deg); } }
+
+.fra-i-ring { position: absolute; left: 50%; top: 50%; width: min(70vmin, 640px); aspect-ratio: 1; translate: -50% -50%; opacity: 0;
+  background: conic-gradient(from 0deg, var(--fra-c0), var(--fra-c1), #7b2fd0, var(--fra-c2), var(--fra-c0));
+  filter: drop-shadow(0 0 18px var(--fra-c0)) drop-shadow(0 0 40px var(--fra-c1));
   -webkit-mask: radial-gradient(circle, transparent 50%, #000 52%, #000 66%, transparent 70%); mask: radial-gradient(circle, transparent 50%, #000 52%, #000 66%, transparent 70%);
-  clip-path: polygon(50% 0, 58% 4%, 66% 1%, 74% 7%, 84% 6%, 90% 16%, 99% 22%, 96% 33%, 100% 44%, 97% 55%, 100% 66%, 92% 72%, 91% 83%, 81% 86%, 74% 95%, 63% 93%, 55% 100%, 45% 96%, 36% 100%, 28% 92%, 17% 92%, 12% 82%, 3% 76%, 6% 65%, 0 54%, 5% 44%, 1% 33%, 9% 26%, 10% 15%, 20% 12%, 26% 4%, 38% 6%); }
-.fra-ring.r2 { inset: 7%; animation-duration: 3.4s; animation-direction: reverse; opacity: .8; }
-@keyframes fra-spin { to { transform: rotate(360deg); } }
-.fra-core { position: absolute; inset: 14%; border-radius: 50%; background: radial-gradient(circle, #000 0 55%, #12062a 76%, transparent 79%); box-shadow: 0 0 90px 34px rgba(8, 0, 24, .92); }
-/* Cracks of light run out of the portal. */
-.fra-cracks { position: absolute; inset: -34%; pointer-events: none; animation: fra-cracks .9s ease-out both;
-  background: repeating-conic-gradient(from 7deg, transparent 0 5deg, rgba(255, 255, 255, .9) 5deg 5.25deg, transparent 5.25deg 11deg), repeating-conic-gradient(from 0deg, transparent 0 8deg, rgba(59, 224, 208, .8) 8deg 8.2deg, transparent 8.2deg 17deg);
-  -webkit-mask: radial-gradient(circle, transparent 22%, #000 40%, transparent 72%); mask: radial-gradient(circle, transparent 22%, #000 40%, transparent 72%); }
-@keyframes fra-cracks { from { transform: scale(.2); opacity: 0; } 40% { opacity: 1; } to { transform: scale(1); opacity: .85; } }
+  clip-path: polygon(50% 0, 58% 4%, 66% 1%, 74% 7%, 84% 6%, 90% 16%, 99% 22%, 96% 33%, 100% 44%, 97% 55%, 100% 66%, 92% 72%, 91% 83%, 81% 86%, 74% 95%, 63% 93%, 55% 100%, 45% 96%, 36% 100%, 28% 92%, 17% 92%, 12% 82%, 3% 76%, 6% 65%, 0 54%, 5% 44%, 1% 33%, 9% 26%, 10% 15%, 20% 12%, 26% 4%, 38% 6%);
+  animation: fra-i-open .8s cubic-bezier(.2, 1.3, .3, 1) 1.3s forwards, fra-i-spin 2.2s linear infinite; }
+.fra-i-ring.r2 { width: min(56vmin, 520px); animation-duration: .8s, 3.4s; animation-direction: normal, reverse; }
+@keyframes fra-i-open { from { scale: .3; opacity: 0; } to { scale: 1; opacity: 1; } }
+@keyframes fra-i-spin { to { transform: rotate(360deg); } }
+/* The chromatic split at the rack focus: a pink and a cyan ghost of the ring pull apart. */
+.fra-i-ring.ghost { filter: none; mix-blend-mode: screen; animation: fra-i-split .5s ease-out 2.9s forwards, fra-i-spin 2.2s linear infinite; }
+.fra-i-ring.ghost.p { background: var(--fra-c1); --sx: 16px; }
+.fra-i-ring.ghost.c { background: var(--fra-c0); --sx: -16px; }
+@keyframes fra-i-split { from { opacity: 0; translate: -50% -50%; } to { opacity: .55; translate: calc(-50% + var(--sx)) -50%; } }
 
-/* One bright flash as the new reality arrives. */
-.fra-flash { position: absolute; inset: 0; opacity: 0; background: radial-gradient(circle at 50% 50%, #fff 0%, rgba(255, 134, 222, .75) 35%, rgba(59, 224, 208, 0) 80%); }
-.fra-intro.is-closing .fra-flash { animation: fra-flash .6s ease-out both; }
-@keyframes fra-flash { 0% { opacity: 0; } 30% { opacity: .9; } 100% { opacity: 0; } }
+.fra-i-core { position: absolute; left: 50%; top: 50%; width: min(34vmin, 300px); aspect-ratio: 1; translate: -50% -50%; border-radius: 50%; opacity: 0;
+  background: radial-gradient(circle, var(--fra-c2) 0 12%, color-mix(in srgb, var(--fra-c1) 80%, transparent) 30%, color-mix(in srgb, #7b2fd0 60%, transparent) 55%, transparent 72%);
+  animation: fra-i-core-in .8s ease-out 1.4s forwards, fra-i-charge .6s ease-in 2.9s forwards; }
+@keyframes fra-i-core-in { to { opacity: .85; } }
+@keyframes fra-i-charge { from { opacity: .85; scale: 1; } to { opacity: 1; scale: 1.9; } }
 
-/* The page is pulled into the portal, then pushed back out as the new design. The
-   origin is the middle of the screen, set from script per piece of the page. This
-   only lasts while it plays, so no transform stays on the page afterwards. */
-html.fra-suck, html.fra-push { overflow-x: clip; }
-html.fra-suck :is(main, .nav, .foot) { transform-origin: 50% var(--oy, 50%); animation: fra-suck 1.05s cubic-bezier(.55, 0, 1, .45) both; }
-html.fra-push :is(main, .nav, .foot) { transform-origin: 50% var(--oy, 50%); animation: fra-push .95s cubic-bezier(.2, 1.25, .35, 1) both; }
-@keyframes fra-suck { from { transform: scale(1) rotate(0); opacity: 1; } 75% { opacity: 1; } to { transform: scale(.02) rotate(150deg); opacity: 0; } }
-@keyframes fra-push { from { transform: scale(.02) rotate(-150deg); opacity: 0; } 25% { opacity: 1; } to { transform: scale(1) rotate(0); opacity: 1; } }
+.fra-i-sparks i { position: absolute; bottom: -4%; width: 6px; height: 6px; border-radius: 50%; background: var(--c); box-shadow: 0 0 10px 3px var(--c); scale: var(--s); opacity: 0;
+  animation: fra-i-spark var(--d) ease-out var(--t) infinite; }
+@keyframes fra-i-spark { 0% { opacity: 0; transform: translate(0, 0); } 15% { opacity: 1; } 100% { opacity: 0; transform: translate(var(--x), -80vh); } }
+
+/* Our hooded figure (the same drawing as the Jace egg), only as a black shape with a light rim. */
+.fra-i-figure { position: absolute; left: 50%; bottom: 0; width: min(28vmin, 250px); translate: -50% 0; opacity: 0;
+  animation: fra-i-rise .9s cubic-bezier(.2, .9, .3, 1) 1.9s forwards, fra-i-focus .5s ease-in 2.9s forwards; }
+.fra-i-figure svg { display: block; width: 100%; height: auto; transform-origin: 50% 0;
+  filter: brightness(0) drop-shadow(0 0 2px var(--fra-c2)) drop-shadow(0 0 10px var(--fra-c0)) drop-shadow(0 0 28px var(--fra-c1));
+  animation: fra-i-sway 1.6s ease-in-out 1.9s infinite alternate; }
+@keyframes fra-i-rise { from { opacity: 0; transform: translateY(45%); } to { opacity: 1; transform: translateY(10%); } }
+@keyframes fra-i-focus { to { filter: blur(7px); opacity: .75; } }
+@keyframes fra-i-sway { from { transform: skewX(-1.5deg); } to { transform: skewX(1.5deg); } }
+
+/* The glass: fourteen shards over the rift, each flying at the camera, spinning and smearing (blur along the flight). */
+/* A solid backing until the glass breaks, so the seams between shards never show the rift early. */
+.fra-i-glass { background: #05020c; animation: fra-i-unback .01s linear 1.3s forwards; }
+@keyframes fra-i-unback { to { background: transparent; } }
+.fra-i-glass i { position: absolute; inset: 0; transform-origin: var(--ox) var(--oy);
+  background: linear-gradient(135deg, rgba(255, 255, 255, var(--sh)), transparent 42%), linear-gradient(160deg, #0d0720, #05020c 60%, #110a24);
+  animation: fra-i-shatter .75s cubic-bezier(.3, 0, .8, .6) calc(1300ms + var(--t)) forwards; }
+@keyframes fra-i-shatter {
+  0% { transform: none; filter: none; opacity: 1; }
+  15% { filter: brightness(2.2); }
+  100% { transform: translate(var(--dx), var(--dy)) rotate(var(--r)) scale(1.6); filter: blur(12px) brightness(1.4); opacity: 0; }
+}
+
+/* Concentration lines close in on the middle while the glass fractures. */
+.fra-i-lines line { stroke: var(--fra-c2); stroke-linecap: round; }
+.fra-i-stage > .fra-i-lines { opacity: 0; mix-blend-mode: screen; transform-origin: 50% 50%; animation: fra-i-lines 1s ease-out .7s forwards; }
+@keyframes fra-i-lines { 0% { opacity: 0; scale: 1.3; } 25% { opacity: .55; } 70% { opacity: .4; } 100% { opacity: 0; scale: 1; } }
+
+/* The cracks: one main crack drawn left to right, then nine branches, each its own path, with light bleeding through. */
+.fra-i-crack path { fill: none; stroke: var(--fra-c2); stroke-width: 3; stroke-linecap: round; stroke-linejoin: round; stroke-dasharray: 1; stroke-dashoffset: 1; }
+.fra-i-crack .m { animation: fra-i-draw .4s cubic-bezier(.6, 0, .4, 1) .15s forwards; }
+.fra-i-crack .b { stroke-width: 2; animation: fra-i-draw .45s ease-out var(--t) forwards; }
+@keyframes fra-i-draw { to { stroke-dashoffset: 0; } }
+.fra-i-stage > .fra-i-crack { animation: fra-i-crack-out .3s ease-in 1.35s forwards; }
+.fra-i-stage > .fra-i-crack.glow { opacity: 0; filter: blur(8px); animation: fra-i-bleed .9s linear .55s forwards; }
+.fra-i-crack.glow path { stroke: var(--fra-c1); stroke-width: 14; }
+@keyframes fra-i-crack-out { to { opacity: 0; } }
+@keyframes fra-i-bleed { 0% { opacity: 0; } 20% { opacity: .7; } 85% { opacity: 1; } 100% { opacity: 0; } }
+
+/* The impact frame: one held frame in two tones (white, with the cracks and lines in black). */
+.fra-i-impact { opacity: 0; background: #fff; animation: fra-i-impact .15s linear .55s forwards; }
+.fra-i-impact .fra-i-crack path { stroke: #000; stroke-width: 7; stroke-dasharray: none; stroke-dashoffset: 0; animation: none; }
+.fra-i-impact .fra-i-lines line { stroke: #000; }
+@keyframes fra-i-impact { 0%, 99% { opacity: 1; } 100% { opacity: 0; } }
+
+/* Letterbox bars close in at the start. */
+.fra-i-bars::before, .fra-i-bars::after { content: ""; position: absolute; left: 0; right: 0; height: 10vh; background: #000; animation: fra-i-bar .3s ease-out both; }
+.fra-i-bars::before { top: 0; --from: -100%; }
+.fra-i-bars::after { bottom: 0; --from: 100%; }
+@keyframes fra-i-bar { from { translate: 0 var(--from); } to { translate: 0 0; } }
+
+/* The whiteout: the rift's light fills the screen and the theme changes under it. */
+.fra-i-flash { position: absolute; inset: 0; opacity: 0; background: radial-gradient(circle, #fff 0 42%, color-mix(in srgb, var(--fra-c1) 70%, #fff) 60%, transparent 78%);
+  animation: fra-i-flash .7s ease-in 3.4s forwards; }
+@keyframes fra-i-flash { 0% { opacity: 0; transform: scale(.4); } 60% { opacity: 1; } 100% { opacity: 1; transform: scale(3.2); } }
+
+/* Tall screens: a bigger figure, lifted clear of the bottom edge and the dolly. */
+@media (max-aspect-ratio: 1/1) {
+  .fra-i-figure { width: min(46vmin, 250px); bottom: 14vh; }
+}
+/* Phones: the same cut without the heaviest blurs. */
+@media (max-width: 700px) {
+  .fra-i-rays i { filter: none; }
+  @keyframes fra-i-shatter { 0% { transform: none; opacity: 1; } 100% { transform: translate(var(--dx), var(--dy)) rotate(var(--r)) scale(1.6); opacity: 0; } }
+}
 
 /* ---- Jace Beleren ------------------------------------------------------------ */
 .fra-jace { position: fixed; bottom: 0; z-index: 110; width: clamp(110px, 14vw, 170px); pointer-events: none; animation: fra-jace 4.6s ease-in-out both; }
