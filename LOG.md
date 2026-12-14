@@ -30,8 +30,9 @@ repository's demo/ folder, committed as an mp4 and linked from the Artifact 5 ca
   Checked with ffprobe and by looking at stills every few seconds. Not checked: playing
   it in a real video player with sound (it has none; captions only).
 
-Built and checked; not pushed. Still to do by the owner: link it from the real portfolio
-card and submit on Canvas.
+Built, checked, approved and pushed; the file on GitHub matches the local one byte for
+byte, and the card's link opens. Still to do by the owner: link it from the real
+portfolio card and submit on Canvas.
 
 ## Teenage Mutant Ninja Turtles opening, re-cut (take-2 style)
 
