@@ -8,7 +8,7 @@ decided, what is next.
 Second of the set openings re-cut after the Reality Fracture pilot. The old one had
 the same kind of bug the owner saw in Reality Fracture: its stars were two repeating
 tiles stretched sideways, and the warp egg's streaks were one repeating pattern.
-Built and checked; waiting for approval to push.
+Built, checked, approved and pushed.
 
 **What changed**
 - A new opening from a shot list (design/trk-opening-shot-list.md): a held shot over
