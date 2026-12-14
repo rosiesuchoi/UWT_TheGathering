@@ -3,10 +3,9 @@
 // eggs and two hidden ones. Loaded only with the theme (src/ui/themes.ts).
 // Styles, including the printed-comic look, are in src/styles/msh.css.
 //
-// The opening: a comic cover fills the screen between cinema bars and pushes in
-// slowly. The cover turns like a page to a strip of comic panels, a flash of
-// light goes off, and we fall into the page: the theme changes under the light
-// and the page is the comic. Any click or key skips it.
+// The opening (design/msh-opening-shot-list.md): a night panel with a caption, our
+// caped figure's leap, an impact frame, a "WHAM!" slam, a panel cut onto our comic
+// cover, and a whiteout under which the theme changes. Any click or key skips it.
 //
 // The pointer: a plain hammer (our own drawing) hangs from the cursor on a strap
 // and swings behind it. Pressing anywhere pops a small starburst. Only with a
@@ -27,6 +26,7 @@ import { club } from '../../content';
 import '../../styles/msh.css';
 import type { Extras } from '../themes';
 import { EGG_EVERY_MS, EGG_RETRY_MS } from './timing';
+import { radialLines, seeded } from './seeded';
 
 const html = document.documentElement;
 const INK = '#1b0a0a';
@@ -58,18 +58,18 @@ const HERO = `<g fill="#140606" stroke="${GOLD}" stroke-width="1.6" stroke-linej
 </g>`;
 
 /** A jagged starburst in a 200 x 200 box. */
-function burst(points = 14, outer = 98, inner = 64): string {
+function burst(points = 14, outer = 98, inner = 64, src: () => number = Math.random): string {
   const list: string[] = [];
   for (let i = 0; i < points * 2; i++) {
-    const r = (i % 2 === 0 ? outer : inner) * rand(0.9, 1.04);
+    const r = (i % 2 === 0 ? outer : inner) * (0.9 + src() * 0.14);
     const a = (Math.PI * i) / points;
     list.push(`${(100 + r * Math.cos(a)).toFixed(1)},${(100 + r * Math.sin(a)).toFixed(1)}`);
   }
   return list.join(' ');
 }
 
-const STAR = (word: string, fill = GOLD): string => {
-  const points = burst();
+const STAR = (word: string, fill = GOLD, src?: () => number): string => {
+  const points = burst(14, 98, 64, src);
   return `<svg viewBox="0 0 200 200" aria-hidden="true">
   <polygon points="${points}" transform="translate(7 8)" fill="${INK}"/>
   <polygon points="${points}" fill="${fill}" stroke="${INK}" stroke-width="6" stroke-linejoin="round"/>
@@ -143,89 +143,70 @@ const COVER = `<svg viewBox="0 0 400 600" preserveAspectRatio="xMidYMid slice" a
   <g transform="translate(34 300) scale(1.18)">${HERO}</g>
 </svg>`;
 
-function pageSvg(): string {
-  const name = club.city.trim() ? club.city.trim().toUpperCase() : 'TOWN';
-  const time = club.nights[0]?.time ? `. ${club.nights[0].time.toUpperCase()}` : '';
-  const cap = (x: number, y: number, w: number, text: string): string =>
-    `<rect x="${x}" y="${y}" width="${w}" height="22" fill="${GOLD}" stroke="${INK}" stroke-width="2.4"/><text x="${x + 7}" y="${y + 16}" font-family="Anton, Impact, sans-serif" font-size="13" letter-spacing="1" fill="${INK}">${text}</text>`;
-  return `<svg viewBox="0 0 400 600" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
-  <defs>
-    <linearGradient id="mshNight" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1b1a4d"/><stop offset="1" stop-color="#7a2a52"/></linearGradient>
-    <radialGradient id="mshBurstBg" cx="50%" cy="55%" r="70%"><stop offset="0" stop-color="#ffd35c"/><stop offset=".6" stop-color="#e6451f"/><stop offset="1" stop-color="#7a1010"/></radialGradient>
-    <pattern id="mshDot2" width="8" height="8" patternUnits="userSpaceOnUse"><circle cx="4" cy="4" r="1.5" fill="#3a1010" opacity=".16"/></pattern>
-  </defs>
-  <rect width="400" height="600" fill="#f6ecd6"/>
-  <rect width="400" height="600" fill="url(#mshDot2)"/>
-
-  <g class="msh-pn" style="--i:0">
-    <svg x="20" y="24" width="172" height="200" viewBox="0 0 172 200" overflow="hidden">
-      <rect width="172" height="200" fill="url(#mshNight)"/>
-      <circle cx="132" cy="46" r="20" fill="#fff3c4"/>
-      <g transform="translate(-6 0) scale(.46 .46) translate(0 252)">${skyline(250)}</g>
-      ${cap(8, 8, 118, `${name}${time}`)}
-    </svg>
-    <rect x="20" y="24" width="172" height="200" fill="none" stroke="${INK}" stroke-width="5"/>
-  </g>
-
-  <g class="msh-pn" style="--i:1">
-    <svg x="208" y="24" width="172" height="200" viewBox="0 0 172 200" overflow="hidden">
-      <rect width="172" height="200" fill="url(#mshBurstBg)"/>
-      ${rays(86, 100, 24, '#fff3c4', 0.22)}
-      <g stroke="#fff3c4" stroke-width="3" stroke-linecap="round" opacity=".8"><path d="M6 70 L50 66"/><path d="M2 118 L44 114"/><path d="M10 150 L52 146"/></g>
-      <g transform="translate(24 40) scale(.8)">${HERO}</g>
-      ${cap(8, 170, 128, 'SOMEONE SHUFFLES.')}
-    </svg>
-    <rect x="208" y="24" width="172" height="200" fill="none" stroke="${INK}" stroke-width="5"/>
-  </g>
-
-  <g class="msh-pn" style="--i:2">
-    <svg x="20" y="240" width="360" height="330" viewBox="0 0 360 330" overflow="hidden">
-      <rect width="360" height="330" fill="${GOLD}"/>
-      ${rays(180, 165, 30, '#ff8a3c', 0.3)}
-      <rect width="360" height="330" fill="url(#mshDot2)"/>
-      <g transform="translate(56 18) scale(1.34)">
-        <polygon points="${burst(16, 98, 66)}" transform="translate(7 8)" fill="${INK}"/>
-        <polygon points="${burst(16, 98, 66)}" fill="#fff3c4" stroke="${INK}" stroke-width="5" stroke-linejoin="round"/>
-      </g>
-      <text x="180" y="190" text-anchor="middle" font-family="Anton, Impact, sans-serif" font-size="60" fill="#d1301c" stroke="${INK}" stroke-width="3" paint-order="stroke" transform="rotate(-5 180 165)">DRAW SEVEN!</text>
-      ${cap(10, 298, 210, 'AND THE GAME BEGINS...')}
-    </svg>
-    <rect x="20" y="240" width="360" height="330" fill="none" stroke="${INK}" stroke-width="5"/>
-  </g>
-</svg>`;
-}
-
 // ---- The opening --------------------------------------------------------------
+// Cut like a TV anime opening (shot list: design/msh-opening-shot-list.md): a held
+// night panel with a caption, our caped figure's leap with smears and concentration
+// lines, an impact frame, a sound-effect slam with shake on twos, a diagonal panel
+// cut onto our cover, a push with rim light and rack focus, and a whiteout, under
+// which the page changes. Generic comic-book language and our own drawings only.
 
+const W = 1600;
+const H = 900;
 const SAFETY_MS = 7000;
 let introActive = false;
 
-function intro(reveal: () => void): { done: Promise<void>; skip: () => void } {
-  const root = div(
-    'msh-intro',
-    `<div class="msh-dolly"><div class="msh-book">
-      <div class="msh-page">${pageSvg()}</div>
-      <div class="msh-cover">
-        <div class="msh-front">${COVER}
-          <span class="msh-issue">Issue #1</span>
-          <span class="msh-free">Free</span>
-          <b class="msh-title"></b>
-          <span class="msh-tag">Shuffle up. Draw seven.</span>
-          <span class="msh-when"></span>
-        </div>
-        <div class="msh-back"></div>
-      </div>
-    </div></div>
-    <div class="msh-flash"></div>`,
+/** The figure in gold, for the impact frame. */
+const HERO_GOLD = HERO.replace('fill="#140606"', `fill="${GOLD}"`);
+
+/** The establishing panel: a night skyline in a printed dot screen, with a moon. */
+const NIGHT = `<svg class="msh-i-night" viewBox="0 0 400 300" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+  <defs>
+    <linearGradient id="mshINight" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#14123a"/><stop offset="1" stop-color="#6e2449"/></linearGradient>
+    <pattern id="mshIDot" width="7" height="7" patternUnits="userSpaceOnUse"><circle cx="3.5" cy="3.5" r="1.3" fill="#fff3c4" opacity=".14"/></pattern>
+  </defs>
+  <rect width="400" height="300" fill="url(#mshINight)"/>
+  <rect width="400" height="300" fill="url(#mshIDot)"/>
+  <circle cx="300" cy="74" r="34" fill="#fff3c4"/>
+  ${skyline(300)}
+</svg>`;
+
+function introMarkup(): string {
+  const lines = radialLines(seeded(101), 48, { w: W, h: H, inner: [260, 460], weight: [2, 9] });
+  const ink = radialLines(seeded(103), 52, { w: W, h: H, inner: [200, 420], weight: [3, 12] });
+  const svg = (cls: string, body: string, view = `0 0 ${W} ${H}`): string =>
+    `<svg class="${cls}" viewBox="${view}" preserveAspectRatio="xMidYMid slice" aria-hidden="true">${body}</svg>`;
+  const hero = (cls: string, body = HERO): string => `<svg class="msh-i-hero ${cls}" viewBox="0 0 200 160" aria-hidden="true">${body}</svg>`;
+  return (
+    `<div class="msh-i-stage">${NIGHT}<span class="msh-i-cap"></span>` +
+    svg('msh-i-lines', lines) +
+    hero('g2') +
+    hero('g1') +
+    hero('') +
+    `<div class="msh-i-pow">${STAR('WHAM!', GOLD, seeded(97))}</div>` +
+    `</div>` +
+    `<div class="msh-i-impact">${svg('msh-i-lines ink', ink)}${hero('ink', HERO_GOLD)}</div>` +
+    `<div class="msh-i-cover"><div class="msh-book"><div class="msh-front">${COVER}
+      <span class="msh-issue">Issue #1</span>
+      <span class="msh-free">Free</span>
+      <b class="msh-title"></b>
+      <span class="msh-tag">Shuffle up. Draw seven.</span>
+      <span class="msh-when"></span>
+    </div></div></div>` +
+    `<div class="msh-i-flash"></div>`
   );
+}
+
+function intro(reveal: () => void): { done: Promise<void>; skip: () => void } {
+  const root = div('msh-intro', introMarkup());
   // Words that officers can change go in as text, never as markup.
   root.querySelector('.msh-title')!.textContent = club.name;
   const days = club.nights.map((n) => `${n.day}s`).join(' and ');
   const when = [days, club.nights[0]?.time, club.city].filter(Boolean).join(' · ');
   root.querySelector('.msh-when')!.textContent = when;
+  root.querySelector('.msh-i-cap')!.textContent = [club.city, club.nights[0]?.time].filter(Boolean).join('. ') || 'Meanwhile...';
   document.body.append(root);
   introActive = true;
-  const dolly = root.querySelector<HTMLElement>('.msh-dolly')!;
+  const flash = root.querySelector<HTMLElement>('.msh-i-flash')!;
 
   const timers: number[] = [];
   let revealed = false;
@@ -257,9 +238,9 @@ function intro(reveal: () => void): { done: Promise<void>; skip: () => void } {
     timers.push(window.setTimeout(end, 650));
   }
 
-  // The move into the page ends: the screen is full of light, so change the page now and fade.
-  dolly.addEventListener('animationend', (e) => {
-    if (e.target !== dolly || e.animationName !== 'msh-zoom') return;
+  // The whiteout fills the screen: change the page under it, then fade the light.
+  flash.addEventListener('animationend', (e) => {
+    if (e.animationName !== 'msh-i-flash') return;
     doReveal();
     root.classList.add('is-out');
   });
@@ -272,6 +253,7 @@ function intro(reveal: () => void): { done: Promise<void>; skip: () => void } {
   timers.push(window.setTimeout(skip, SAFETY_MS));
   return { done, skip };
 }
+
 
 // ---- The hammer ---------------------------------------------------------------
 
@@ -542,8 +524,26 @@ function startEggs(): () => void {
   };
 }
 
-// Development only: lets a test play an egg at a chosen moment (window.__mshEgg('pow')).
-if (import.meta.env.DEV) Object.assign(window, { __mshEgg: play });
+// Development only: play an egg at a chosen moment (window.__mshEgg('pow')), or
+// freeze the opening at a moment to look at one frame: __mshIntroAt(1500), then
+// __mshIntroEnd().
+if (import.meta.env.DEV) {
+  let frozen: { skip: () => void } | null = null;
+  const at = (ms: number): number => {
+    if (!document.querySelector('.msh-intro')) frozen = intro(() => {});
+    const anims = document.querySelector('.msh-intro')?.getAnimations({ subtree: true }) ?? [];
+    anims.forEach((anim) => {
+      anim.pause();
+      anim.currentTime = ms;
+    });
+    return anims.length;
+  };
+  const stop = (): void => {
+    frozen?.skip();
+    frozen = null;
+  };
+  Object.assign(window, { __mshEgg: play, __mshIntroAt: at, __mshIntroEnd: stop });
+}
 
 const extras: Extras = { intro, startEggs };
 export default extras;

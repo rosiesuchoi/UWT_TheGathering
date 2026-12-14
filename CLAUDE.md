@@ -793,13 +793,19 @@ Bright and collectible. The card is the interface.
     section paints its own dark background with a shorthand, so msh.css gives it
     its color back. Small motions use steps() ("on twos", the way comics-on-screen
     move). The pink and cyan plate inks are fixed colors on purpose.
-  - The opening (about 4.2 s): a comic cover between cinema bars pushes in
-    slowly; the cover turns like a page (CSS 3D, hinged on its left edge) to a
-    spread of three panels; a flash of light; the view falls into the page, the
-    theme changes under the light, and the page is the comic. The cover's title and
-    nights come from club.json as text (never markup). Driven by the zoom's
-    animationend with a 7 s safety skip; a press or any key skips it. Under reduced
-    motion there is no opening.
+  - The opening (anime pass; shot list in design/msh-opening-shot-list.md, about
+    3.9 s then a 0.6 s fade): letterbox bars; a held night panel (our skyline, a
+    moon, a halftone sky) with a yellow caption built from club.json; our caped
+    silhouette leaps across with two smear ghosts and concentration lines closing in;
+    one impact frame (black, the figure and a burst of lines in gold); a "WHAM!"
+    starburst slams in on steps with the camera shaking on twos; a diagonal panel cut
+    opens onto our cover, which pushes in, catches a gold rim light and racks out of
+    focus; a gold-white whiteout, under which the theme changes. It plays on its own
+    cover. The lines and the burst come from fixed seeds (src/ui/extras/seeded.ts), so
+    every run is the same; the eggs' bursts stay random. The cover's title and nights
+    come from club.json as text (never markup). Ended by the whiteout's animationend,
+    7 s safety skip; a press or any key skips it. Under reduced motion there is no
+    opening. Dev only: `__mshIntroAt(ms)`, `__mshIntroEnd()`.
   - The hammer: our own plain hammer hangs from a strap on the pointer and swings
     behind it (a small spring in a requestAnimationFrame loop that stops when
     everything is still). A press pops a starburst. Mouse or pen only, never touch,

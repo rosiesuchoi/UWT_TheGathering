@@ -76,39 +76,75 @@ html[data-set="msh"] .ph-track i.done { background: var(--ink); }
 html[data-set="msh"] .ph-track i.now { background: var(--purple); box-shadow: 0 0 0 1px var(--ink); }
 html[data-set="msh"] .phases.flip b { animation-timing-function: steps(3, end); }
 
-/* ---- The opening: a comic cover, a page turn, a flash, and we are inside ---------- */
-.msh-intro { position: fixed; inset: 0; z-index: 120; overflow: hidden; cursor: pointer; background: radial-gradient(120% 90% at 50% 45%, #2a0d0d 0%, #0a0405 70%); animation: msh-in .35s ease-out both; }
+/* ---- The opening (anime pass; design/msh-opening-shot-list.md) ---------------- */
+/* Times are absolute delays from the pick. Our own drawings and generic comic language only. */
+.msh-intro { position: fixed; inset: 0; z-index: 120; overflow: hidden; cursor: pointer; background: #0a0405; animation: msh-in .25s ease-out both; }
 .msh-intro.is-out { animation: msh-out .6s ease-in both; pointer-events: none; }
 @keyframes msh-in { from { opacity: 0; } }
 @keyframes msh-out { to { opacity: 0; } }
 /* Cinema bars slide in, so it reads as a film. */
-.msh-intro::before, .msh-intro::after { content: ""; position: absolute; left: 0; right: 0; height: 9vh; background: #000; z-index: 3; animation: msh-bar .6s cubic-bezier(.2, .7, .2, 1) both; }
+.msh-intro::before, .msh-intro::after { content: ""; position: absolute; left: 0; right: 0; height: 9vh; background: #000; z-index: 3; animation: msh-bar .5s cubic-bezier(.2, .7, .2, 1) both; }
 .msh-intro::before { top: 0; --from: -100%; }
 .msh-intro::after { bottom: 0; --from: 100%; }
 @keyframes msh-bar { from { transform: translateY(var(--from)); } }
+.msh-i-stage, .msh-i-impact, .msh-i-cover { position: absolute; inset: 0; }
+.msh-intro svg { overflow: visible; }
 
-/* The dolly: a slow push toward the book, then the big move into the page. */
-.msh-dolly { position: absolute; inset: 0; display: grid; place-items: center; transform-origin: 50% 52%; animation: msh-push 2.3s ease-out both, msh-zoom .9s cubic-bezier(.7, 0, .9, .4) 2.35s both; }
-@keyframes msh-push { from { transform: scale(.96); } to { transform: scale(1.06); } }
-@keyframes msh-zoom { from { transform: scale(1.06); } to { transform: scale(16); } }
+/* The camera: a slow push on the panel, then shake on twos (each pose held) at the slam. */
+.msh-i-stage { animation: msh-i-push 1.45s ease-out both, msh-i-shake .48s steps(1, end) 1.43s both; }
+@keyframes msh-i-push { from { scale: 1; } to { scale: 1.08; } }
+@keyframes msh-i-shake {
+  0% { translate: 0 0; } 12% { translate: -14px 8px; } 25% { translate: 12px -9px; } 37% { translate: -9px -6px; }
+  50% { translate: 8px 7px; } 62% { translate: -5px 3px; } 75% { translate: 3px -2px; } 87% { translate: -1px 1px; } 100% { translate: 0 0; }
+}
 
-.msh-book { --h: min(76svh, 126vw); position: relative; height: var(--h); width: calc(var(--h) * 2 / 3); perspective: 1700px; animation: msh-rise .8s cubic-bezier(.2, .7, .2, 1) .15s both; filter: drop-shadow(0 26px 40px rgba(0, 0, 0, .6)); }
-@keyframes msh-rise { from { opacity: 0; transform: translateY(34px) rotateX(12deg) scale(.9); } }
+/* Shot 1: the night panel and its caption. */
+.msh-i-night { position: absolute; inset: 0; width: 100%; height: 100%; overflow: hidden !important; }
+.msh-i-cap { position: absolute; left: 6%; top: 13vh; padding: .5em .8em; background: #ffc531; border: 3px solid #1b0a0a; box-shadow: 5px 5px 0 #1b0a0a;
+  font: 400 clamp(14px, 2.6vmin, 26px)/1 var(--f-d); letter-spacing: .08em; text-transform: uppercase; color: #1b0a0a; animation: msh-i-cap .36s steps(3, end) .25s both; }
+@keyframes msh-i-cap { from { opacity: 0; transform: translateX(-30px) rotate(-3deg); } }
 
-/* Page two: the comic strip we turn to. */
-.msh-page { position: absolute; inset: 0; background: #f6ecd6; overflow: hidden; }
-.msh-page svg, .msh-front svg { display: block; width: 100%; height: 100%; }
-.msh-page::after { content: ""; position: absolute; inset: 0; background: linear-gradient(90deg, rgba(0, 0, 0, .55), rgba(0, 0, 0, 0) 55%); opacity: 0; animation: msh-shade .9s ease-in-out 1.4s both; }
-@keyframes msh-shade { 0% { opacity: 0; } 40% { opacity: 1; } 100% { opacity: 0; } }
-.msh-pn { transform-box: fill-box; transform-origin: 50% 50%; animation: msh-panel .45s steps(4, end) calc(1.75s + var(--i) * .13s) both; }
-@keyframes msh-panel { from { opacity: 0; transform: scale(.82) rotate(-1.5deg); } }
+/* Shot 2: the leap, with two smear ghosts trailing and concentration lines closing in. */
+.msh-i-lines { position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0; transform-origin: 50% 50%; animation: msh-i-lines .75s ease-out .62s both; }
+.msh-i-lines line { stroke: #fff8e0; stroke-linecap: round; }
+@keyframes msh-i-lines { 0% { opacity: 0; scale: 1.25; } 30% { opacity: .75; } 100% { opacity: .3; scale: 1; } }
+.msh-i-hero { position: absolute; left: 50%; top: 52%; width: min(36vw, 440px); height: auto; translate: -50% -50%; opacity: 0;
+  animation: msh-i-leap .7s cubic-bezier(.2, .8, .3, 1) .6s both, msh-i-gone .01s linear 1.43s forwards; }
+.msh-i-hero.g1 { --a: .45; filter: blur(2px); animation-delay: .655s, 1.43s; }
+.msh-i-hero.g2 { --a: .22; filter: blur(5px); animation-delay: .71s, 1.43s; }
+@keyframes msh-i-leap {
+  0% { opacity: 0; transform: translate(-70vw, 40vh) scale(.5) rotate(-18deg); }
+  15% { opacity: var(--a, 1); }
+  100% { opacity: var(--a, 1); transform: translate(8vw, -6vh) scale(1.6) rotate(-4deg); }
+}
+@keyframes msh-i-gone { to { opacity: 0; } }
 
-/* The cover, hinged on its left edge. Front and back are one two-sided sheet. */
-.msh-cover { position: absolute; inset: 0; transform-origin: 0 50%; transform-style: preserve-3d; animation: msh-turn 1s cubic-bezier(.55, 0, .25, 1) 1.4s both; }
-@keyframes msh-turn { from { transform: rotateY(0deg); } to { transform: rotateY(-178deg); } }
-.msh-front, .msh-back { position: absolute; inset: 0; backface-visibility: hidden; -webkit-backface-visibility: hidden; overflow: hidden; }
-.msh-front { background: #8f1a14; }
-.msh-back { transform: rotateY(180deg); background: #efe2c4 radial-gradient(circle, rgba(60, 20, 20, .18) 1.2px, transparent 1.6px) 0 0 / 8px 8px; }
+/* Shot 3: the impact frame, black with the figure and a burst of lines in gold. */
+.msh-i-impact { opacity: 0; background: #0a0405; animation: msh-i-impact .13s linear 1.3s forwards; }
+.msh-i-lines.ink { opacity: 1; animation: none; }
+.msh-i-lines.ink line { stroke: #ffc531; }
+.msh-i-hero.ink { opacity: 1; animation: none; transform: translate(8vw, -6vh) scale(1.6) rotate(-4deg); }
+@keyframes msh-i-impact { 0%, 99% { opacity: 1; } 100% { opacity: 0; } }
+
+/* Shot 4: the sound-effect slam, in steps. */
+.msh-i-pow { position: absolute; left: 50%; top: 50%; width: min(56vmin, 500px); aspect-ratio: 1; translate: -50% -50%; opacity: 0;
+  animation: msh-i-pow .5s steps(5, end) 1.43s forwards, msh-i-gone .2s ease-in 2.05s forwards; }
+.msh-i-pow svg { display: block; width: 100%; height: 100%; }
+@keyframes msh-i-pow { 0% { opacity: 1; transform: scale(2.6) rotate(-14deg); } 60% { opacity: 1; transform: scale(.92) rotate(4deg); } 100% { opacity: 1; transform: scale(1) rotate(-3deg); } }
+
+/* Shots 5 and 6: a diagonal panel cut opens onto our cover, which pushes in, catches a rim light and racks out of focus. */
+.msh-i-cover { display: grid; place-items: center; background: radial-gradient(120% 90% at 50% 45%, #5a1410, #12050a 72%);
+  clip-path: polygon(52% 0, 52% 0, 48% 100%, 48% 100%); animation: msh-i-cut .38s cubic-bezier(.7, 0, .2, 1) 2s forwards; }
+@keyframes msh-i-cut { to { clip-path: polygon(-40% 0, 140% 0, 140% 100%, -40% 100%); } }
+.msh-book { --h: min(76svh, 126vw); position: relative; height: var(--h); width: calc(var(--h) * 2 / 3); }
+.msh-i-cover .msh-book { animation: msh-i-coverpush 1.35s ease-out 2s both; }
+@keyframes msh-i-coverpush {
+  0% { scale: .94; filter: drop-shadow(0 26px 40px rgba(0, 0, 0, .6)); }
+  60% { filter: drop-shadow(0 0 26px rgba(255, 197, 49, .7)) drop-shadow(0 26px 40px rgba(0, 0, 0, .6)); }
+  100% { scale: 1.12; filter: blur(3px) drop-shadow(0 0 40px rgba(255, 197, 49, .9)); }
+}
+.msh-front { position: absolute; inset: 0; overflow: hidden; background: #8f1a14; }
+.msh-front svg { display: block; width: 100%; height: 100%; }
 
 /* Cover text. Sizes follow the book's height, so it scales on every screen. */
 .msh-front > span, .msh-front > b { position: absolute; font-family: var(--f-d); text-transform: uppercase; color: #1b0a0a; line-height: 1; }
@@ -118,11 +154,12 @@ html[data-set="msh"] .phases.flip b { animation-timing-function: steps(3, end); 
 .msh-tag { left: 0; right: 0; top: 31%; text-align: center; font-size: calc(var(--h) * .034); letter-spacing: .08em; color: #fff3c4 !important; text-shadow: calc(var(--h) * .004) calc(var(--h) * .005) 0 #1b0a0a; }
 .msh-when { left: 5%; right: 5%; bottom: 3%; padding: 1.4% 2%; background: #ffc531; border: calc(var(--h) * .005) solid #1b0a0a; font-size: calc(var(--h) * .026); letter-spacing: .06em; text-align: center; }
 
-/* The flash of light. A soft one as the page turns, then the flood that covers the move into the page. */
-.msh-flash { position: absolute; inset: 0; z-index: 2; opacity: 0; pointer-events: none; background: radial-gradient(circle at 50% 50%, #fff 0%, #fff3c4 34%, #ffc531 70%, rgba(255, 197, 49, 0) 100%); animation: msh-flash 3.4s linear both; }
-@keyframes msh-flash { 0%, 52% { opacity: 0; } 59% { opacity: .9; } 68% { opacity: .12; } 88% { opacity: .12; } 95%, 100% { opacity: 1; } }
+/* Shot 7: the whiteout. The page changes under it. */
+.msh-i-flash { position: absolute; inset: 0; z-index: 2; opacity: 0; pointer-events: none; background: radial-gradient(circle at 50% 50%, #fff 0 38%, #fff3c4 60%, rgba(255, 197, 49, 0) 85%); animation: msh-i-flash .7s ease-in 3.2s forwards; }
+@keyframes msh-i-flash { 0% { opacity: 0; transform: scale(.4); } 60% { opacity: 1; } 100% { opacity: 1; transform: scale(3); } }
 
-@media (max-width: 700px) { .msh-intro::before, .msh-intro::after { height: 6vh; } }
+@media (max-width: 700px) { .msh-intro::before, .msh-intro::after { height: 6vh; } .msh-i-hero { width: 70vw; } }
+
 
 /* ---- The hammer that follows the pointer -------------------------------------- */
 /* Our own plain hammer, hung from its strap on the pointer so it swings behind it. */

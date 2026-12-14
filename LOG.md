@@ -3,6 +3,28 @@
 Newest entry first. One entry per working session: what was done, what was
 decided, what is next.
 
+## Marvel Super Heroes opening, re-cut in an anime style
+
+The old opening was a cover that turned like a page onto three panels. Re-cut with the
+same anime techniques as the others, all in generic comic-book language and our own
+drawings (no Marvel names, logos, costumes or heroes). Shot list:
+design/msh-opening-shot-list.md.
+
+- A held night panel with a caption; our caped silhouette leaps across with two smear
+  ghosts and concentration lines; one gold-on-black impact frame; a "WHAM!" starburst
+  slams in on steps while the camera shakes on twos; a diagonal panel cut onto our
+  cover, which pushes in, catches a gold rim light and racks out of focus; a
+  gold-white whiteout under which the theme changes.
+- The lines and the burst come from fixed seeds, so every run is the same. The eggs'
+  bursts still vary (the pow egg showed "BAM!" and cleaned itself up).
+- Fixed while checking: the burst showed over the first panel before its moment; it
+  now stays hidden until the slam.
+- Checked: frames on desktop and phone, a real-time run (the cover left at 4.5 s with
+  the theme on), Escape skips it in about 0.6 s, reduced motion shows no opening and
+  no eggs, no console errors, clean build. Not checked: smoothness on a slow phone.
+
+Built and checked; waiting for approval to push.
+
 ## The Hobbit opening, re-cut in an anime style
 
 Third of the set openings re-cut, after Reality Fracture and Star Trek. The old one
